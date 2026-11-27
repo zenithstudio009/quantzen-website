@@ -89,7 +89,7 @@ export default function Footer() {
               <img
                 src="/quantnexus-logo.png"
                 alt="QuantNexus Technology Private Limited logo"
-                width="32"
+                width="60"
                 height="32"
                 loading="lazy"
                 decoding="async"
