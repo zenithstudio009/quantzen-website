@@ -6,40 +6,30 @@ const MARQUEE_ICONS = [
   {
     src: "/badge-iso9001.png",
     alt: "ISO 9001:2015 Certified",
-    className: "h-14 sm:h-16 w-auto",
+    className: "h-[84px] sm:h-24 w-auto",
   },
   {
     src: "/badge-iso27001.png",
     alt: "ISO/IEC 27001:2022 Certified",
-    className: "h-14 sm:h-16 w-auto",
+    className: "h-[84px] sm:h-24 w-auto",
   },
   {
     src: "/badge-patent.png",
     alt: "Indian Patent Pending 202641078837",
-    className: "h-14 sm:h-16 w-auto",
+    className: "h-[84px] sm:h-24 w-auto",
   },
   {
     src: "/badge-dpiit.png",
     alt: "DPIIT Startup India Recognized (Certificate No. DIPP285619)",
-    className: "h-14 sm:h-16 w-auto",
-  },
-  {
-    src: "/Logo.png",
-    alt: "QuantZen",
-    className: "h-13 sm:h-15 w-auto",
-  },
-  {
-    src: "/badge-qn.png",
-    alt: "QuantNexus",
-    className: "h-12 sm:h-14 w-auto",
+    className: "h-[84px] sm:h-24 w-auto",
   },
 ];
 
 function MarqueeTrackSet({ keyPrefix }) {
-  // Duplicate core items twice per half so wide viewports never show empty gaps
-  const items = [...MARQUEE_ICONS, ...MARQUEE_ICONS];
+  // Repeat 3x per half so wide viewports never show empty gaps
+  const items = [...MARQUEE_ICONS, ...MARQUEE_ICONS, ...MARQUEE_ICONS];
   return (
-    <div className="flex items-center shrink-0 gap-14 sm:gap-20 pr-14 sm:pr-20">
+    <div className="flex items-center shrink-0 gap-16 sm:gap-24 pr-16 sm:pr-24">
       {items.map((item, idx) => (
         <img
           key={`${keyPrefix}-${idx}`}
