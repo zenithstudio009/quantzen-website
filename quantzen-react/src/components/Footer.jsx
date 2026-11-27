@@ -82,18 +82,6 @@ export default function Footer() {
             <p className="mt-2.5 font-mono text-[12px] text-slate-500">
               Indian Patent Application No.: 202641078837 | Patent Pending
             </p>
-            <div className="mt-3 space-y-1 font-mono text-[11.5px] text-slate-500">
-              <p>HSR Layout, Bengaluru, Karnataka, India</p>
-              <p>
-                <a href="mailto:ashish.janghel@quantzenpqc.com" className="hover:text-indigo-600">
-                  ashish.janghel@quantzenpqc.com
-                </a>{" "}
-                ·{" "}
-                <a href="tel:+918147875359" className="hover:text-indigo-600">
-                  +91 8147875359
-                </a>
-              </p>
-            </div>
 
             <div className="mt-5 flex items-center gap-2.5">
               <a

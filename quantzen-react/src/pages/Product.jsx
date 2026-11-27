@@ -76,7 +76,7 @@ const roadmapExtensions = [
     body: "Architecture review across Chip Concept & Blueprint, Security Architecture, RTL/IP Guidance, Verification & Validation, and Silicon Readiness for future PQC-ready silicon.",
   },
   {
-    tag: "2028–2029 Ecosystem Horizon",
+    tag: "2028-2029 Ecosystem Horizon",
     title: "SI Migration Workbench & Supplier Attestation",
     body: "Multi-client system-integrator migration workbench and two-sided supplier compliance attestation portals building atop the core QuantZen™ Verify → Route → Prove engine.",
   },

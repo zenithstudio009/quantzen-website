@@ -89,7 +89,7 @@ export default function QtoZSection() {
       <div className="relative mx-auto max-w-[880px] px-6">
         <div className="mb-16 flex flex-col items-center text-center">
           <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
-            A–Z of security · Q–Z of QuantZen™
+            A-Z of security · Q-Z of QuantZen™
           </span>
           <h2 className="mt-3.5 max-w-[700px] text-[34px] font-bold text-slate-900 max-[860px]:text-[27px]">
             Your{" "}

@@ -142,8 +142,8 @@ const threatStats = [
     icon: IconAlert,
   },
   {
-    fig: "5–15 yrs",
-    cap: "is the typical manual rip-and-replace cycle across PKI, HSMs, APIs, and embedded firmware—longer than 2026–2030 mandates allow.",
+    fig: "5-15 yrs",
+    cap: "is the typical manual rip-and-replace cycle across PKI, HSMs, APIs, and embedded firmware—longer than 2026-2030 mandates allow.",
     src: "Enterprise migration timelines",
     bg: "#E7FBF6",
     chip: "#D2F5EA",
@@ -196,7 +196,7 @@ const deadlines = [
     body: "Products with digital elements must meet lifecycle vulnerability management, SBOM/CBOM transparency, and crypto-agility requirements across long device lifetimes.",
   },
   {
-    date: "2030–2031",
+    date: "2030-2031",
     jur: "US · EU · UAE",
     hot: false,
     title: "Federal key establishment & signature mandates",
@@ -256,7 +256,7 @@ export default function WhyNow() {
               verifiable compliance mandates from CRQC hardware forecasts. Sensitive
               banking, payment, and OEM data harvested today must be protected across{" "}
               <span className="font-semibold text-gray-900">
-                multi-decade confidentiality horizons and concrete 2026–2031 transition gates.
+                multi-decade confidentiality horizons and concrete 2026-2031 transition gates.
               </span>
             </p>
 
@@ -322,7 +322,7 @@ export default function WhyNow() {
                     color: "#1D4ED8",
                   }}
                 >
-                  Financial, KYC &amp; OEM data shelf-life → 10–20+ yrs
+                  Financial, KYC &amp; OEM data shelf-life → 10-20+ yrs
                 </div>
 
                 <div
@@ -335,7 +335,7 @@ export default function WhyNow() {
                     color: "#4338CA",
                   }}
                 >
-                  CRQC risk modeling + NIST 2030–2031 deprecation
+                  CRQC risk modeling + NIST 2030-2031 deprecation
                 </div>
 
                 <div
@@ -436,7 +436,7 @@ export default function WhyNow() {
           <div className="flex flex-col items-center text-center mb-12">
             <SectionLabel>Regulatory &amp; Standards Horizon</SectionLabel>
             <h2 className="max-w-[760px] text-[34px] max-[860px]:text-[27px] max-[420px]:text-[22px] font-bold text-gray-950 leading-snug">
-              Global <Shimmer>compliance mandates</Shimmer> driving 2026–2031 action.
+              Global <Shimmer>compliance mandates</Shimmer> driving 2026-2031 action.
             </h2>
             <p className="mt-4.5 max-w-[680px] text-lg max-[420px]:text-[15px] text-slate-600 leading-relaxed">
               Verified regulatory frameworks across India, the United States, the European Union,

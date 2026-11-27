@@ -50,18 +50,21 @@ const leadership = [
   {
     name: "Ashish Janghel",
     role: "Founder & PQC Security Engineer",
+    photo: "/team-ashish.jpg",
     bio: "Inventor of QuantZen™ and Indian Patent Application No. 202641078837. Leads core cryptographic intelligence, CBOM engineering, and banking sector delivery.",
     linkedin: "https://www.linkedin.com/in/ashish-janghel/",
   },
   {
     name: "Adrian Hernandez",
     role: "CTO (Hardware / Semiconductor) & Strategic Advisor",
+    photo: "/team-adrian.jpg",
     bio: "Leads embedded OEM, semiconductor lifecycle advisory, and global corporate and PQC technology partner strategy from the United States.",
     linkedin: "https://www.linkedin.com/in/iotexpert/",
   },
   {
     name: "Nitish Naik",
     role: "Chief Marketing Officer",
+    photo: "/team-nitish.jpg",
     bio: "Leads banking, fintech, and enterprise go-to-market strategy, core-banking ecosystem relationships, and partner channel growth.",
     linkedin: "https://www.linkedin.com/in/nitish-naik-044b5377/",
   },
@@ -224,6 +227,13 @@ export default function About() {
                 className="rounded-2xl border border-slate-200 bg-white p-6 flex flex-col justify-between shadow-[0_4px_18px_rgba(99,102,241,0.05)]"
               >
                 <div>
+                  <div className="mb-5 h-56 w-full overflow-hidden rounded-xl border border-slate-100 bg-slate-900">
+                    <img
+                      src={person.photo}
+                      alt={`${person.name} - ${person.role}`}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
                   <h3 className="text-[18px] font-bold text-slate-900">{person.name}</h3>
                   <p className="mt-1 font-mono text-[11.5px] font-semibold text-indigo-600">{person.role}</p>
                   <p className="mt-3 text-[13.5px] leading-relaxed text-slate-600">{person.bio}</p>

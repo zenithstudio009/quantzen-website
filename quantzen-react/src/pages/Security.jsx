@@ -11,7 +11,7 @@ const SKY_SOLID = "rgba(56,131,217,1)";
 const modelCards = [
   {
     title: "Harvest Now, Decrypt Later",
-    body: "Encrypted banking, identity, and API traffic captured today can be stored and decrypted later—making data with 10–20+ year confidentiality lifetimes vulnerable now.",
+    body: "Encrypted banking, identity, and API traffic captured today can be stored and decrypted later—making data with 10-20+ year confidentiality lifetimes vulnerable now.",
   },
   {
     title: "Shor's, Grover's & Buffer Friction",

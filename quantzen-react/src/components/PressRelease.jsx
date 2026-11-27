@@ -24,7 +24,7 @@ const SLIDES = [
   },
   {
     id: "regulatory-readiness",
-    date: "2026–2027 COMPLIANCE HORIZON",
+    date: "2026-2027 COMPLIANCE HORIZON",
     heading: "Preparing Financial & Embedded Infrastructure for RBI Q-SAFE, DPDP Rules & CNSA 2.0",
     paragraphs: [
       "With RBI Q-SAFE (May 2026), NSA CNSA 2.0 procurement gates (Jan 2027), DPDP Rules enforcement (May 2027), and the EU Cyber Resilience Act (Dec 2027), enterprises require verifiable cryptographic inventories now.",

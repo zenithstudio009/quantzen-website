@@ -15,7 +15,7 @@ export const useCases = [
     tag: "EMBEDDED & IOT",
     availability: "Software Today · 2027+ Extensions",
     problem:
-      "Connected devices ship for 7–15+ year field lifecycles with C/C++ firmware, fixed-size byte buffers, legacy PRNGs, and tight memory or packet budgets.",
+      "Connected devices ship for 7-15+ year field lifecycles with C/C++ firmware, fixed-size byte buffers, legacy PRNGs, and tight memory or packet budgets.",
     whyQuantum:
       "NSA CNSA 2.0 (Jan 1, 2027 procurement gate) and the EU Cyber Resilience Act (Dec 11, 2027) require lifecycle vulnerability management, SBOM/CBOM transparency, and crypto-agility across firmware.",
     howWeHelp:
