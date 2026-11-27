@@ -139,6 +139,11 @@ async function runTests() {
       const hrefs = [...rootSplit.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)/gi)].map((m) => m[1]);
       for (const href of hrefs) {
         const cleanHref = href === "/" ? "/" : href.replace(/\/+$/, "");
+        if (cleanHref.endsWith(".pdf")) {
+          const pdfPath = path.join(distDir, cleanHref.replace(/^\/+/, ""));
+          assert.ok(fs.existsSync(pdfPath), `Missing PDF asset ${cleanHref} referenced on ${pathname}`);
+          continue;
+        }
         if (!knownRoutes.has(cleanHref)) {
           brokenLinks.push({ from: pathname, to: cleanHref });
         }
