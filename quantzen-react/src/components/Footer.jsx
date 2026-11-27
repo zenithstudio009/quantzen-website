@@ -120,7 +120,7 @@
 //         </div>
 
 //         <div className="mt-10 flex flex-wrap justify-between gap-4 border-t border-slate-200 pt-5.5 font-mono text-[12.5px] text-slate-500">
-//           <span>© 2026 Zenith Studio LLC. All Rights Reserved. QuantZen™ developed by Zenith Studio LLC are registered trademarks licensed under the Government of Ras Al Khaimah, United Arab Emirates. All content, including but not limited to text, code, software, graphics, trademarks, visual identity, SDK , Logo documentation, and digital assets, is the exclusive intellectual property of Zenith Studio LLC. Unauthorised reproduction, distribution, modification, reverse engineering, or republication, in whole or in part, without prior written permission, is strictly prohibited and may result in legal action under applicable UAE Federal Copyright Law No. 7 of 2002 (as amended) and relevant international treaties.</span>
+//           <span>© 2026 QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762). All Rights Reserved. QuantZen™ developed by QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) are registered trademarks licensed under the Government of Ras Al Khaimah, United Arab Emirates. All content, including but not limited to text, code, software, graphics, trademarks, visual identity, SDK , Logo documentation, and digital assets, is the exclusive intellectual property of QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762). Unauthorised reproduction, distribution, modification, reverse engineering, or republication, in whole or in part, without prior written permission, is strictly prohibited and may result in legal action under applicable UAE Federal Copyright Law No. 7 of 2002 (as amended) and relevant international treaties.</span>
 //           <span> Patent filed application no : 202641078837</span>
 //         </div>
 //       </Wrap>
@@ -273,9 +273,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap justify-between gap-4 border-t border-slate-200 pt-5.5 font-mono text-[12.5px] text-slate-500">
-          <span>© 2026 Zenith Studio LLC. All Rights Reserved. QuantZen™ developed by Zenith Studio LLC are registered trademarks licensed under the Government of Ras Al Khaimah, United Arab Emirates. All content, including but not limited to text, code, software, graphics, trademarks, visual identity, SDK , Logo documentation, and digital assets, is the exclusive intellectual property of Zenith Studio LLC. Unauthorised reproduction, distribution, modification, reverse engineering, or republication, in whole or in part, without prior written permission, is strictly prohibited and may result in legal action under applicable UAE Federal Copyright Law No. 7 of 2002 (as amended) and relevant international treaties.</span>
-          <span> Patent filed application no : 202641078837</span>
+        <div className="mt-10 flex flex-col gap-3 border-t border-slate-200 pt-5.5 font-mono text-[12.5px] leading-relaxed text-slate-500">
+          <p>
+            QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) is a Bengaluru-based deep-tech cybersecurity company developing QuantZen™, a Post-Quantum Cryptography and Autonomous AI Intelligence cybersecurity Platform.
+          </p>
+          <p>
+            The company focuses on banking, fintech, telecom, semiconductor, IoT, and critical infrastructure sectors, addressing both present-day cyber threats and emerging quantum-computing risks.
+          </p>
+          <p>
+            With proprietary technology developed in-house, ISO 9001 and ISO 27001 certifications, DPIIT recognition, and a pending Indian patent application (202641078837), QuantNexus aims to build globally scalable, indigenous cybersecurity infrastructure from Karnataka.
+          </p>
         </div>
       </Wrap>
     </footer>

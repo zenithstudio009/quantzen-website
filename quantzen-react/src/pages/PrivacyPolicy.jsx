@@ -80,7 +80,7 @@ const sections = [
     number: "01",
     title: "Introduction",
     body: [
-      { type: "p", text: "Welcome to QuantZen™, a product developed by Zenith Studio LLC, a company incorporated in the United Arab Emirates." },
+      { type: "p", text: "Welcome to QuantZen™, a product developed by QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762), a company incorporated in the United Arab Emirates." },
       { type: "p", text: "QuantZen™ is committed to protecting your privacy and handling your personal information responsibly. This Privacy Policy explains how we collect, use, disclose, and protect information when you visit our website or communicate with us." },
       { type: "p", text: "By accessing our website, you agree to the practices described in this Privacy Policy." },
     ],
@@ -93,7 +93,7 @@ const sections = [
       {
         type: "info",
         rows: [
-          ["Company", "Zenith Studio LLC"],
+          ["Company", "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762)"],
           ["Trade License No.", "17003626"],
           ["Jurisdiction", "RAKEZ, Ras Al Khaimah Economic Zone, United Arab Emirates"],
           ["Email", "support@quantzenpqc.com"],
@@ -256,7 +256,7 @@ const sections = [
       {
         type: "info",
         rows: [
-          ["Company", "Zenith Studio LLC"],
+          ["Company", "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762)"],
           ["Trade License", "17003626"],
           ["Jurisdiction", "Ras Al Khaimah Economic Zone, United Arab Emirates"],
           ["Email", "support@quantzenpqc.com"],
@@ -406,7 +406,7 @@ export default function PrivacyPolicy() {
             <SectionLabel>Legal</SectionLabel>
             <GradientHeading highlight="Privacy Policy">How we handle your</GradientHeading>
             <p className="mt-4.5 max-w-[680px] text-lg text-slate-500 leading-relaxed">
-              QuantZen™ is built by Zenith Studio LLC to protect information the way it protects
+              QuantZen™ is built by QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) to protect information the way it protects
               every request that passes through it. This page explains what we collect, why we
               collect it, and the choices you have.
             </p>

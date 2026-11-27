@@ -145,7 +145,7 @@ const sections = [
     number: "02",
     title: "About QuantZen™",
     body: [
-      { type: "p", text: "QuantZen™ is a cybersecurity technology platform developed by Zenith Studio LLC." },
+      { type: "p", text: "QuantZen™ is a cybersecurity technology platform developed by QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762)." },
       { type: "p", text: "The website provides information about our products, technology, partnerships, research, and services." },
     ],
   },
@@ -154,7 +154,7 @@ const sections = [
     number: "03",
     title: "Intellectual Property",
     body: [
-      { type: "p", text: "Unless otherwise stated, all content including the following is the intellectual property of Zenith Studio LLC." },
+      { type: "p", text: "Unless otherwise stated, all content including the following is the intellectual property of QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762)." },
       {
         type: "list",
         items: ["QuantZen™", "Logos", "Graphics", "Architecture diagrams", "Product descriptions", "Whitepapers", "Documentation", "Source materials", "Website design"],
@@ -216,7 +216,7 @@ const sections = [
     number: "10",
     title: "Limitation of Liability",
     body: [
-      { type: "p", text: "To the maximum extent permitted by law, Zenith Studio LLC shall not be liable for any of the following arising from use of this website." },
+      { type: "p", text: "To the maximum extent permitted by law, QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) shall not be liable for any of the following arising from use of this website." },
       {
         type: "list",
         items: ["Indirect damages", "Consequential damages", "Business interruption", "Loss of profits", "Data loss", "Cyber incidents involving third party systems"],
@@ -255,7 +255,7 @@ const sections = [
     number: "14",
     title: "Changes to Terms",
     body: [
-      { type: "p", text: "Zenith Studio LLC may revise these Terms at any time." },
+      { type: "p", text: "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) may revise these Terms at any time." },
       { type: "p", text: "Continued use of the website constitutes acceptance of the revised Terms." },
     ],
   },
@@ -267,7 +267,7 @@ const sections = [
       {
         type: "info",
         rows: [
-          ["Company", "Zenith Studio LLC"],
+          ["Company", "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762)"],
           ["Trade License No.", "17003626"],
           ["Address", "FDCW2371, Compass Building, Al Shohada Road, Al Hamra Industrial Zone FZ, Ras Al Khaimah, United Arab Emirates"],
           ["Email", "support@quantzenpqc.com"],
@@ -460,7 +460,7 @@ export default function TermsOfUse() {
             <SectionLabel>Legal</SectionLabel>
             <GradientHeading highlight="Terms of Use">The agreement behind your</GradientHeading>
             <p className="mt-4.5 max-w-[680px] text-lg text-slate-500 leading-relaxed">
-              These Terms govern your use of the QuantZen™ website, operated by Zenith Studio LLC.
+              These Terms govern your use of the QuantZen™ website, operated by QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762).
               Please read them carefully before browsing our platform, documentation, or requesting a demo.
             </p>
             <span

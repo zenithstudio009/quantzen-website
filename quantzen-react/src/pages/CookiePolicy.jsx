@@ -228,7 +228,7 @@ export default function CookiePolicy() {
               work on QuantZen™.
             </h1>
             <p className="mt-4.5 max-w-[680px] text-lg text-slate-500 leading-relaxed">
-              This policy explains how Zenith Studio LLC ("QuantZen™", "we", "our", or "us")
+              This policy explains how QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) ("QuantZen™", "we", "our", or "us")
               uses cookies and similar technologies on{" "}
               <a
                 href="https://www.quantzenpqc.com"
@@ -458,7 +458,7 @@ export default function CookiePolicy() {
             </div>
             <h2 className="text-[19px] font-bold text-white mb-1.5">Questions about this policy?</h2>
             <p className="text-[13.5px] text-white/85 leading-[1.6] mb-5">
-              Zenith Studio LLC reach out and we'll get back to you.
+              QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) reach out and we'll get back to you.
             </p>
             <a
               href="mailto:support@quantzenpqc.com"
