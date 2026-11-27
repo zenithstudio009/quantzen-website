@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ShieldCheck, ArrowRight, FileCheck2, Cpu, Landmark } from "lucide-react";
+import { QuantZenMark } from "./QuantZenMark";
 
 const readinessMilestones = [
   {
@@ -57,9 +58,9 @@ export default function QuantumReadinessSection() {
         </h2>
 
         <p className="mt-3 max-w-[680px] text-[15px] leading-relaxed text-slate-600 max-[600px]:text-[14px]">
-          Rather than guessing a single calendar date, QuantZen™ separates verifiable
+          Rather than guessing a single calendar date, <QuantZenMark /> separates verifiable
           regulatory transition gates from cryptographically relevant quantum computer
-          (CRQC) resource modeling — so enterprises can inventory cryptography, eliminate
+          (CRQC) resource modeling - so enterprises can inventory cryptography, eliminate
           agility bottlenecks, and prove compliance inside their own perimeter.
         </p>
 

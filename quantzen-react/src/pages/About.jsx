@@ -3,6 +3,7 @@ import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import AtomDivider from "../components/AtomDivider";
 import CtaBand from "../components/CtaBand";
+import { QuantZenMark } from "../components/QuantZenMark";
 
 const valueMissionCards = [
   {
@@ -155,7 +156,7 @@ export default function About() {
               </h1>
               <p className="mx-auto mt-5 max-w-[680px] text-lg leading-relaxed text-slate-600">
                 Headquartered in HSR Layout, Bengaluru, QuantNexus Technology Private Limited
-                is the deep-technology innovation lab behind <strong>QuantZen™</strong>—our unified
+                is the deep-technology innovation lab behind <strong><QuantZenMark /></strong>-our unified
                 Post-Quantum Cryptography and Autonomous AI Intelligence cybersecurity platform.
               </p>
             </div>

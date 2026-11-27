@@ -1,5 +1,6 @@
 import ArchDiagram from "./ArchDiagram";
 import { ShieldCheck, Cpu, Cloud, Code2, Lock } from "lucide-react";
+import { QuantZenMark } from "./QuantZenMark";
 
 const platformFlowNodes = [
   {
@@ -96,8 +97,8 @@ export default function ThreeLayerSection() {
             across every layer.
           </h2>
           <p className="mt-4.5 max-w-[660px] text-lg leading-relaxed text-gray-600">
-            QuantZen™ spans application code, cloud infrastructure, and embedded firmware
-            from one unified workflow—executing locally inside client-controlled perimeters
+            <QuantZenMark /> spans application code, cloud infrastructure, and embedded firmware
+            from one unified workflow-executing locally inside client-controlled perimeters
             with zero disruption to core systems.
           </p>
         </div>

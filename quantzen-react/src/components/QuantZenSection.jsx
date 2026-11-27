@@ -2,6 +2,7 @@ import Section from "./Section";
 import Wrap from "./Wrap";
 import Card from "./Card";
 import { ShieldCheck, RefreshCw, SearchCode, Landmark, Bot } from "lucide-react";
+import { QuantZenMark } from "./QuantZenMark";
 
 const keyPoints = [
   {
@@ -44,7 +45,7 @@ export default function QuantZenSection() {
       <Wrap className="relative">
         <div className="mb-14 flex flex-col items-center text-center">
           <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
-            Introducing QuantZen™
+            Introducing <QuantZenMark />
           </span>
           <h2 className="mt-3.5 max-w-[760px] text-[34px] font-bold text-slate-900 max-[860px]:text-[27px]">
             Verify → Route →{" "}
@@ -61,7 +62,7 @@ export default function QuantZenSection() {
             in one sovereign platform
           </h2>
           <p className="mt-4.5 max-w-[660px] text-lg leading-relaxed text-gray-600">
-            QuantZen™ combines cryptographic intelligence, crypto-agile migration routing,
+            <QuantZenMark /> combines cryptographic intelligence, crypto-agile migration routing,
             and continuous compliance proof—without requiring enterprises to rip-and-replace
             existing applications or legacy infrastructure.
           </p>
@@ -108,7 +109,7 @@ export default function QuantZenSection() {
 
         <div className="mb-6 flex items-center gap-3 max-[860px]:justify-center">
           <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-indigo-500">
-            Why QuantNexus &amp; QuantZen™
+            Why QuantNexus &amp; <QuantZenMark />
           </span>
           <span className="h-px flex-1 bg-slate-200 max-[860px]:hidden" />
         </div>

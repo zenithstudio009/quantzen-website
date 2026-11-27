@@ -2,6 +2,7 @@ import PageMeta from "../components/PageMeta";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import CtaBand from "../components/CtaBand";
+import { QuantZenMark } from "../components/QuantZenMark";
 
 const verifiedFactSheet = [
   ["Company", "QuantNexus Technology Private Limited"],
@@ -36,7 +37,7 @@ export default function Press() {
             </div>
 
             <h1 className="mt-8 max-w-[780px] text-[30px] font-semibold leading-[1.2] tracking-tight text-slate-900 sm:text-[38px]">
-              QuantNexus Advances QuantZen™: The Post-Quantum Cryptography and Autonomous AI Intelligence Cybersecurity Platform
+              QuantNexus Advances <QuantZenMark />: The Post-Quantum Cryptography and Autonomous AI Intelligence Cybersecurity Platform
             </h1>
             <p className="mt-4 max-w-[700px] text-[17px] leading-relaxed text-slate-600">
               Headquartered in Bengaluru, India, QuantNexus Technology Private Limited pairs
@@ -48,13 +49,13 @@ export default function Press() {
               <p>
                 QuantNexus Technology Private Limited (<span className="font-mono text-[14px]">CIN: U63999KA2026PTC222762</span>)
                 is building sovereign, indigenous cybersecurity infrastructure from Karnataka. Its
-                flagship platform, <strong>QuantZen™</strong>, addresses both immediate application
+                flagship platform, <strong><QuantZenMark /></strong>, addresses both immediate application
                 and key-custody vulnerabilities and the multi-year transition to NIST-standardized
                 Post-Quantum Cryptography (ML-KEM, ML-DSA, and SLH-DSA).
               </p>
               <p>
-                Rather than restricting security to surface-level certificate checks, QuantZen™
-                executes inside client-controlled and air-gapped perimeters: generating CycloneDX
+                Rather than restricting security to surface-level certificate checks, <QuantZenMark />
+                {" "}executes inside client-controlled and air-gapped perimeters: generating CycloneDX
                 Cryptographic Bills of Materials (CBOM) across 6 programming languages, compiled
                 binaries, 11 AWS cloud services, and live Linux eBPF wire traffic.
               </p>
@@ -62,14 +63,14 @@ export default function Press() {
               <div className="my-8 rounded-r-lg border-l-[3px] border-indigo-500 bg-sky-50/70 py-5 pl-6 pr-5">
                 <p className="text-[18px] font-medium italic leading-snug text-slate-800">
                   &ldquo;Regulatory deadlines such as RBI Q-SAFE, DPDP Rules, NSA CNSA 2.0, and the
-                  EU Cyber Resilience Act demand proof, not guesswork. QuantZen™ gives institutions
+                  EU Cyber Resilience Act demand proof, not guesswork. <QuantZenMark /> gives institutions
                   full visibility into cryptographic debt and a sandboxed, non-disruptive path to
                   quantum-safe assurance.&rdquo;
                 </p>
               </div>
 
               <p>
-                QuantZen™ includes fixed-buffer crypto-agility analysis (<span className="font-mono text-[14px]">/cbom/agility</span>),
+                <QuantZenMark /> includes fixed-buffer crypto-agility analysis (<span className="font-mono text-[14px]">/cbom/agility</span>),
                 secret custody provenance (<span className="font-mono text-[14px]">/cbom/provenance</span>),
                 fail-closed <span className="font-mono text-[14px]">bubblewrap</span> migration sandboxes,
                 IBM Qiskit resource estimation, a 24/7 SSRF-safe Autonomous Red Agent, and SHA-256

@@ -5,6 +5,7 @@ import CtaBand from "../components/CtaBand";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import AtomDivider from "../components/AtomDivider";
+import { QuantZenMark } from "../components/QuantZenMark";
 
 const productArchNodes = [
   { id: "source", title: "Source, Binaries & Cloud Estates", detail: "6-language AST · .jar/.so/.dll/.exe · 11 AWS adapters", label: "Verify · Local & private", icon: "ti-code", highlight: false },
@@ -253,7 +254,7 @@ export default function Product() {
 
         <div className="relative z-10 mx-auto max-w-[820px] flex flex-col items-center text-center">
           <span className="mb-4 inline-flex items-center gap-[6px] rounded-full border border-indigo-500/30 bg-indigo-500/15 px-4 py-[5px] text-[11px] font-semibold uppercase tracking-widest text-indigo-200">
-            The QuantZen™ Platform
+            The <QuantZenMark /> Platform
           </span>
           <h1 className="text-[32px] sm:text-[40px] font-bold text-white leading-tight">
             <span
@@ -264,7 +265,7 @@ export default function Product() {
                 animation: "shimmer 3s linear infinite",
               }}
             >
-              QuantZen™
+              <QuantZenMark tmClassName="text-sky-300" />
             </span>{" "}
             Post-Quantum &amp; Autonomous AI Intelligence Platform
           </h1>
@@ -314,7 +315,7 @@ export default function Product() {
               in one sovereign engine
             </h2>
             <p className="mt-3 max-w-[660px] text-[15.5px] leading-relaxed text-slate-600">
-              Every module below is implemented and tested in software within QuantZen™—operating
+              Every module below is implemented and tested in software within <QuantZenMark />-operating
               locally without transmitting source code or private secrets outside your environment.
             </p>
           </div>

@@ -1,17 +1,27 @@
-import { useState, useRef, useEffect } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useState, useEffect, useCallback } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { navLinks } from "../data/navLinks";
+import { QuantZenMark } from "./QuantZenMark";
 
 const SOCIAL_LINKS = {
   x: "https://x.com/quant_zen",
   linkedin: "https://www.linkedin.com/company/quantzen009/",
 };
 
+const SECURE_KEYS = [
+  ...navLinks.map((link, idx) => ({
+    ...link,
+    keyChar: String(idx + 1),
+  })),
+  { path: "/press", label: "Press", keyChar: "8" },
+  { path: "/contact", label: "Request Demo", keyChar: "9", isCta: true },
+];
+
 function XIcon() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" aria-hidden="true">
       <path
-        fill="#2563eb"
+        fill="currentColor"
         d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
       />
     </svg>
@@ -20,9 +30,9 @@ function XIcon() {
 
 function LinkedInIcon() {
   return (
-    <svg viewBox="0 0 382 382" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg viewBox="0 0 382 382" className="w-3.5 h-3.5" aria-hidden="true">
       <path
-        fill="#0077B7"
+        fill="currentColor"
         d="M347.445,0H34.555C15.471,0,0,15.471,0,34.555v312.889C0,366.529,15.471,382,34.555,382h312.889
 	C366.529,382,382,366.529,382,347.444V34.555C382,15.471,366.529,0,347.445,0z M118.207,329.844c0,5.554-4.502,10.056-10.056,10.056
 	H65.345c-5.554,0-10.056-4.502-10.056-10.056V150.403c0-5.554,4.502-10.056,10.056-10.056h42.806
@@ -37,415 +47,308 @@ function LinkedInIcon() {
   );
 }
 
-function SocialLinks({ className = "" }) {
+function KeyCapIcon({ size = 14 }) {
   return (
-    <div className={`qz-socials ${className}`}>
-      <a
-        href={SOCIAL_LINKS.x}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="qz-social-btn"
-        aria-label="Follow QuantZen on X"
-      >
-        <XIcon />
-      </a>
-      <a
-        href={SOCIAL_LINKS.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="qz-social-btn qz-social-btn--linkedin"
-        aria-label="Follow QuantZen on LinkedIn"
-      >
-        <LinkedInIcon />
-      </a>
-    </div>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="11" width="11" height="10" rx="2" />
+      <path d="M7 11V7a4 4 0 0 1 8 0v1" />
+      <path d="M14 15h7" />
+      <path d="M19 15v3" />
+    </svg>
   );
 }
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
-  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
-  const navRef = useRef(null);
-  const itemRefs = useRef({});
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [pressedKey, setPressedKey] = useState(null);
   const location = useLocation();
+  const navigate = useNavigate();
 
-  const closeMenu = () => setOpen(false);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
+
+  const triggerKeyNav = useCallback(
+    (item) => {
+      setPressedKey(item.keyChar);
+      navigate(item.path);
+      closeMobile();
+      window.setTimeout(() => {
+        setPressedKey((cur) => (cur === item.keyChar ? null : cur));
+      }, 220);
+    },
+    [navigate, closeMobile]
+  );
 
   useEffect(() => {
-    const updatePill = () => {
-      const activeLink = navLinks.find((l) => {
-        if (l.path === "/") return location.pathname === "/";
-        return location.pathname.startsWith(l.path);
-      });
-      if (!activeLink) {
-        setPillStyle((s) => ({ ...s, opacity: 0 }));
+    const handleKeyDown = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      const tag = document.activeElement?.tagName;
+      if (
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT" ||
+        document.activeElement?.isContentEditable
+      ) {
         return;
       }
-      const el = itemRefs.current[activeLink.path];
-      const nav = navRef.current;
-      if (!el || !nav) return;
-      const navRect = nav.getBoundingClientRect();
-      const elRect = el.getBoundingClientRect();
-      setPillStyle({ left: elRect.left - navRect.left, width: elRect.width, opacity: 1 });
+      const match = SECURE_KEYS.find((k) => k.keyChar === e.key);
+      if (match) {
+        e.preventDefault();
+        triggerKeyNav(match);
+      }
     };
 
-    updatePill();
-    window.addEventListener("resize", updatePill);
-    return () => window.removeEventListener("resize", updatePill);
-  }, [location.pathname]);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [triggerKeyNav]);
+
+  const isRouteActive = (path) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname.startsWith(path);
+  };
 
   return (
     <>
       <style>{`
-        .qz-header {
-          position: sticky;
-          top: 0;
-          z-index: 50;
-          background: #ffffff;
-          border-bottom: 1px solid #e5e7eb;
-          box-shadow: 0 1px 12px rgba(99,102,241,0.08);
+        .sk-rail {
+          background: linear-gradient(180deg, #070b16 0%, #0b1122 55%, #070b16 100%);
+          border-right: 1px solid rgba(99, 102, 241, 0.22);
+          box-shadow: 4px 0 28px rgba(2, 6, 23, 0.55), inset -1px 0 0 rgba(56, 189, 248, 0.08);
         }
 
-        .qz-wrap {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 0 24px;
-          display: flex;
-          height: 68px;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px;
-        }
-
-        .qz-logo {
+        .sk-keycap {
+          position: relative;
           display: flex;
           align-items: center;
           gap: 10px;
-          text-decoration: none;
-          flex-shrink: 0;
-          cursor: pointer;
-        }
-        .qz-logo img {
-          width: 38px;
-          height: 38px;
-          object-fit: contain;
+          width: 100%;
+          padding: 9px 11px;
           border-radius: 10px;
-        }
-        .qz-logo-stack {
-          display: flex;
-          flex-direction: column;
-          line-height: 1.05;
-        }
-        .qz-logo-name {
-          font-size: 19px;
-          font-weight: 800;
-          letter-spacing: -0.03em;
-          color: #111827;
-          white-space: nowrap;
-        }
-        .qz-logo-name sup {
-          font-size: 12px;
-          font-weight: 800;
-          color: #4f46e5;
-          vertical-align: super;
-          letter-spacing: 0;
-        }
-        .qz-logo-sub {
-          font-size: 10px;
-          font-weight: 600;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          color: #64748b;
-          white-space: nowrap;
-        }
-
-        .qz-nav {
-          display: flex;
-          align-items: center;
-          gap: 2px;
-          position: relative;
-        }
-        @media (max-width: 980px) { .qz-nav { display: none; } }
-
-        .qz-pill {
-          position: absolute;
-          top: 50%;
-          transform: translateY(-50%);
-          height: 34px;
-          border-radius: 8px;
-          background: linear-gradient(135deg, rgba(99,102,241,0.10), rgba(14,165,233,0.10));
-          border: 1px solid rgba(99,102,241,0.28);
-          pointer-events: none;
-          transition: left 0.28s cubic-bezier(0.34,1.26,0.64,1),
-                      width 0.28s cubic-bezier(0.34,1.26,0.64,1),
-                      opacity 0.18s ease;
-          box-shadow: 0 2px 12px rgba(99,102,241,0.14);
-        }
-
-        .qz-nav a:not(.qz-cta):not(.qz-social-btn) {
-          position: relative;
-          z-index: 1;
-          display: inline-flex;
-          align-items: center;
-          padding: 7px 12px;
-          border-radius: 8px;
-          font-size: 13.5px;
-          font-weight: 500;
-          color: #4b5563;
+          background: linear-gradient(180deg, #131c33 0%, #0d1426 100%);
+          border: 1px solid rgba(148, 163, 184, 0.16);
+          box-shadow: 0 3px 0 #030712, 0 5px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+          color: #cbd5e1;
           text-decoration: none;
-          white-space: nowrap;
-          transition: color 0.18s ease;
+          transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
           cursor: pointer;
         }
-        .qz-nav a:not(.qz-cta):not(.qz-social-btn):hover { color: #111827; }
-        .qz-nav a:not(.qz-cta):not(.qz-social-btn).active {
-          color: #4f46e5;
-          font-weight: 600;
+
+        .sk-keycap:hover {
+          border-color: rgba(56, 189, 248, 0.42);
+          color: #f8fafc;
+          background: linear-gradient(180deg, #17233f 0%, #101930 100%);
         }
 
-        .qz-cta {
-          display: inline-flex;
-          align-items: center;
-          padding: 9px 16px;
-          border-radius: 9px;
-          background: linear-gradient(135deg, #0ea5e9, #6366f1);
-          color: #fff !important;
-          font-size: 13.5px;
-          font-weight: 600;
-          text-decoration: none;
-          white-space: nowrap;
-          border: none;
-          cursor: pointer;
-          box-shadow: 0 4px 18px rgba(99,102,241,0.30), inset 0 1px 0 rgba(255,255,255,0.14);
-          transition: transform 0.18s ease, box-shadow 0.18s ease;
-          margin-left: 8px;
-        }
-        .qz-cta:hover {
-          transform: translateY(-1px);
-          box-shadow: 0 6px 28px rgba(99,102,241,0.42), inset 0 1px 0 rgba(255,255,255,0.18);
+        .sk-keycap:active,
+        .sk-keycap.sk-pressed {
+          transform: translateY(2px);
+          box-shadow: 0 1px 0 #030712, 0 2px 6px rgba(56, 189, 248, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
 
-        .qz-socials {
-          display: flex;
-          align-items: center;
-          gap: 6px;
+        .sk-keycap.sk-active {
+          background: linear-gradient(180deg, #1a2849 0%, #111c36 100%);
+          border-color: rgba(56, 189, 248, 0.55);
+          color: #ffffff;
+          box-shadow: 0 2px 0 #030712, 0 0 18px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(125, 211, 252, 0.22);
         }
-        .qz-nav .qz-socials {
-          margin-left: 8px;
+
+        .sk-keycap-cta {
+          background: linear-gradient(180deg, #4f46e5 0%, #3730a3 100%);
+          border-color: rgba(129, 140, 248, 0.65);
+          color: #ffffff;
+          box-shadow: 0 3px 0 #1e1b4b, 0 6px 18px rgba(79, 70, 229, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.24);
         }
-        .qz-social-btn {
+
+        .sk-keycap-cta:hover {
+          background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+          border-color: rgba(165, 180, 252, 0.85);
+          color: #ffffff;
+        }
+
+        .sk-badge {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 34px;
-          height: 34px;
+          width: 24px;
+          height: 24px;
           flex-shrink: 0;
-          border-radius: 999px;
-          border: 1px solid rgba(99,102,241,0.24);
-          background: #ffffff;
-          color: #2563eb;
-          cursor: pointer;
-          text-decoration: none;
-          transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-        }
-        .qz-social-btn svg { width: 16px; height: 16px; }
-        .qz-social-btn:hover {
-          border-color: #6366f1;
-          background: rgba(99,102,241,0.06);
-          transform: translateY(-1px);
-          box-shadow: 0 4px 14px rgba(99,102,241,0.16);
-        }
-        .qz-social-btn--linkedin {
-          border-radius: 9px;
-          background: #ffffff;
-          border-color: #e5e7eb;
-        }
-        .qz-social-btn--linkedin svg {
-          width: 18px;
-          height: 18px;
-          border-radius: 4px;
-        }
-        .qz-social-btn--linkedin:hover {
-          border-color: #0a66c2;
-          box-shadow: 0 4px 14px rgba(10,102,194,0.20);
+          border-radius: 6px;
+          font-family: var(--font-mono);
+          font-size: 11px;
+          font-weight: 700;
+          background: #070b16;
+          color: #94a3b8;
+          border: 1px solid rgba(148, 163, 184, 0.22);
+          box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+          transition: all 0.18s ease;
         }
 
-        .qz-socials--bar { display: none; }
-        @media (max-width: 980px) {
-          .qz-socials--bar { display: flex; margin-left: auto; }
+        .sk-keycap:hover .sk-badge {
+          color: #38bdf8;
+          border-color: rgba(56, 189, 248, 0.45);
         }
 
-        .qz-burger {
-          display: none;
-          align-items: center;
-          justify-content: center;
-          width: 40px;
-          height: 38px;
-          border-radius: 9px;
-          border: 1px solid #e5e7eb;
-          background: transparent;
-          cursor: pointer;
-          flex-direction: column;
-          gap: 5px;
-          padding: 0;
-          flex-shrink: 0;
-          transition: border-color 0.18s ease, background 0.18s ease;
+        .sk-keycap.sk-active .sk-badge {
+          background: rgba(56, 189, 248, 0.16);
+          color: #38bdf8;
+          border-color: rgba(56, 189, 248, 0.6);
+          box-shadow: 0 0 10px rgba(56, 189, 248, 0.28);
         }
-        .qz-burger:hover {
-          border-color: #6366f1;
-          background: rgba(99,102,241,0.05);
-        }
-        @media (max-width: 980px) { .qz-burger { display: flex; } }
-        .qz-burger span {
-          display: block;
-          width: 18px;
-          height: 1.8px;
-          background: #374151;
-          border-radius: 2px;
-          transition: transform 0.22s ease, opacity 0.22s ease, width 0.22s ease;
-          transform-origin: center;
-        }
-        .qz-burger.open span { background: #6366f1; }
-        .qz-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-        .qz-burger.open span:nth-child(2) { opacity: 0; width: 0; }
-        .qz-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-        .qz-mobile-menu {
-          display: none;
-          overflow: hidden;
-          max-height: 0;
-          transition: max-height 0.32s cubic-bezier(0.4,0,0.2,1), opacity 0.22s ease;
-          opacity: 0;
-          border-bottom: 1px solid #e5e7eb;
-          background: #ffffff;
-          box-shadow: 0 4px 16px rgba(99,102,241,0.08);
-        }
-        .qz-mobile-menu.open {
-          max-height: 520px;
-          opacity: 1;
-        }
-        @media (max-width: 980px) { .qz-mobile-menu { display: block; } }
-        .qz-mobile-inner {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 10px 20px 18px;
-          display: flex;
-          flex-direction: column;
-          gap: 2px;
-        }
-        .qz-mobile-menu a:not(.qz-mobile-cta) {
-          display: block;
-          padding: 10px 14px;
-          border-radius: 9px;
-          font-size: 14px;
-          font-weight: 500;
-          color: #4b5563;
-          text-decoration: none;
-          transition: background 0.15s ease, color 0.15s ease;
-        }
-        .qz-mobile-menu a:not(.qz-mobile-cta):hover {
-          background: rgba(99,102,241,0.07);
-          color: #4f46e5;
-        }
-        .qz-mobile-menu a:not(.qz-mobile-cta).active {
-          background: rgba(99,102,241,0.09);
-          color: #4f46e5;
-          font-weight: 600;
-        }
-        .qz-mobile-cta {
-          margin-top: 8px;
-          display: block;
-          padding: 12px 18px;
-          border-radius: 10px;
-          background: linear-gradient(135deg, #0ea5e9, #6366f1);
-          color: #fff !important;
-          font-size: 14px;
-          font-weight: 600;
-          text-align: center;
-          text-decoration: none;
-          box-shadow: 0 4px 18px rgba(99,102,241,0.28);
+        .sk-keycap-cta .sk-badge {
+          background: rgba(15, 23, 42, 0.45);
+          color: #e0e7ff;
+          border-color: rgba(255, 255, 255, 0.28);
         }
       `}</style>
 
-      <header className="qz-header">
-        <div className="qz-wrap">
-          <Link to="/" className="qz-logo" onClick={closeMenu}>
-            <img src="/Logo.png" alt="QuantZen™ logo" />
-            <div className="qz-logo-stack">
-              <span className="qz-logo-name">
-                QuantZen<sup>™</sup>
-              </span>
-              <span className="qz-logo-sub">by QuantNexus</span>
-            </div>
+      {/* Mobile Top Bar (< 1024px) */}
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 h-[60px] bg-[#070b16]/95 backdrop-blur-md border-b border-indigo-500/20 px-4 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-2.5 no-underline" onClick={closeMobile}>
+          <img src="/Logo.png" alt="QuantZen logo" className="w-8 h-8 object-contain rounded-lg" />
+          <div className="flex flex-col leading-none">
+            <span className="text-[16px] font-extrabold tracking-tight text-white">
+              <QuantZenMark />
+            </span>
+            <span className="text-[9px] font-semibold tracking-[0.08em] uppercase text-slate-400">
+              by QuantNexus
+            </span>
+          </div>
+        </Link>
+
+        <div className="flex items-center gap-2">
+          <Link
+            to="/contact"
+            onClick={closeMobile}
+            className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold no-underline shadow-sm"
+          >
+            Demo
           </Link>
-
-          <nav className="qz-nav" ref={navRef} aria-label="Main navigation">
-            <span
-              className="qz-pill"
-              style={{
-                left: pillStyle.left,
-                width: pillStyle.width,
-                opacity: pillStyle.opacity,
-              }}
-              aria-hidden="true"
-            />
-
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.path}
-                to={link.path}
-                ref={(el) => {
-                  itemRefs.current[link.path] = el;
-                }}
-                className={({ isActive }) => (isActive ? "active" : "")}
-              >
-                {link.label}
-              </NavLink>
-            ))}
-
-            <SocialLinks />
-
-            <Link to="/contact" className="qz-cta" onClick={closeMenu}>
-              Request a Demo
-            </Link>
-          </nav>
-
-          <SocialLinks className="qz-socials--bar" />
-
           <button
             type="button"
-            className={`qz-burger${open ? " open" : ""}`}
-            aria-label="Toggle navigation menu"
-            aria-expanded={open}
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => setMobileOpen((o) => !o)}
+            aria-label="Toggle Secure Key navigation"
+            aria-expanded={mobileOpen}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/90 text-slate-200 text-xs font-mono"
           >
-            <span />
-            <span />
-            <span />
+            <KeyCapIcon size={13} />
+            <span>{mobileOpen ? "CLOSE" : "KEYS"}</span>
           </button>
         </div>
       </header>
 
-      <div className={`qz-mobile-menu${open ? " open" : ""}`} aria-hidden={!open}>
-        <div className="qz-mobile-inner">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) => (isActive ? "active" : "")}
-              onClick={closeMenu}
-            >
-              {link.label}
-            </NavLink>
-          ))}
-          <Link to="/press" onClick={closeMenu}>
-            Press &amp; Credentials
+      {/* Mobile Backdrop */}
+      {mobileOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-xs"
+          onClick={closeMobile}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Left-Side Secure Key Sidebar (Desktop fixed + Mobile slide-over) */}
+      <aside
+        aria-label="Secure Key Navigation"
+        className={`sk-rail fixed top-0 left-0 bottom-0 z-50 w-[240px] flex flex-col justify-between p-4 transition-transform duration-200 ease-out ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+        }`}
+      >
+        <div className="flex flex-col gap-4 overflow-y-auto pr-0.5">
+          {/* Brand Module */}
+          <Link
+            to="/"
+            onClick={closeMobile}
+            className="flex items-center gap-2.5 no-underline pb-3 border-b border-slate-800/90"
+          >
+            <img
+              src="/Logo.png"
+              alt="QuantZen logo"
+              className="w-9 h-9 object-contain rounded-xl bg-white/5 p-1 border border-slate-700/60"
+            />
+            <div className="flex flex-col leading-tight">
+              <span className="text-[18px] font-extrabold tracking-tight text-white">
+                <QuantZenMark tmClassName="text-sky-400" />
+              </span>
+              <span className="text-[9.5px] font-semibold tracking-[0.08em] uppercase text-slate-400">
+                by QuantNexus
+              </span>
+            </div>
           </Link>
-          <Link to="/contact" className="qz-mobile-cta" onClick={closeMenu}>
-            Request a Demo
-          </Link>
+
+          {/* Secure Key Status Header */}
+          <div className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#04070f] border border-slate-800/90">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.08em] uppercase text-emerald-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Secure Key
+            </span>
+            <span className="font-mono text-[9.5px] text-slate-400 uppercase tracking-wider">
+              Press 1-9
+            </span>
+          </div>
+
+          {/* Keycap Navigation List */}
+          <nav className="flex flex-col gap-2" aria-label="Main navigation">
+            {SECURE_KEYS.map((item) => {
+              const active = isRouteActive(item.path);
+              const pressed = pressedKey === item.keyChar;
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => triggerKeyNav(item)}
+                  className={`sk-keycap ${item.isCta ? "sk-keycap-cta mt-1" : ""} ${
+                    active && !item.isCta ? "sk-active" : ""
+                  } ${pressed ? "sk-pressed" : ""}`}
+                >
+                  <span className="sk-badge" aria-hidden="true">
+                    {item.keyChar}
+                  </span>
+                  <span className="text-[13px] font-semibold tracking-tight flex-1 truncate">
+                    {item.label}
+                  </span>
+                  {active && !item.isCta && (
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </NavLink>
+              );
+            })}
+          </nav>
         </div>
-      </div>
+
+        {/* Bottom Hardware Footer */}
+        <div className="pt-3 border-t border-slate-800/90 flex flex-col gap-2.5">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-[10px] text-slate-500 uppercase tracking-wider">
+              1-Key Access
+            </span>
+            <div className="flex items-center gap-1.5">
+              <a
+                href={SOCIAL_LINKS.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow QuantZen on X"
+                className="w-7 h-7 rounded-md bg-slate-900 border border-slate-700/70 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400/50 transition-colors"
+              >
+                <XIcon />
+              </a>
+              <a
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow QuantZen on LinkedIn"
+                className="w-7 h-7 rounded-md bg-slate-900 border border-slate-700/70 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400/50 transition-colors"
+              >
+                <LinkedInIcon />
+              </a>
+            </div>
+          </div>
+          <p className="font-mono text-[9.5px] text-slate-500 leading-snug m-0">
+            ISO 9001:2015 · Patent App. 202641078837
+          </p>
+        </div>
+      </aside>
     </>
   );
 }

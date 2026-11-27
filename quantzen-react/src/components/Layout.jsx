@@ -10,12 +10,14 @@ export default function Layout() {
   }, [location.pathname]);
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-[#080B16]">
       <Header />
-      <main className="animate-fade" key={location.pathname}>
-        <Outlet />
-      </main>
-      <Footer />
-    </>
+      <div className="lg:pl-[240px] pt-[60px] lg:pt-0 flex-1 flex flex-col min-w-0">
+        <main className="animate-fade flex-1" key={location.pathname}>
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
+    </div>
   );
 }

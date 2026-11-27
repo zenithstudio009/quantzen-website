@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
+import { QuantZenMark } from "./QuantZenMark";
 
 const INDIGO = "rgba(99,102,241,0.42)";
 const SKY = "rgba(186,230,253,0.9)";
@@ -223,8 +224,8 @@ export default function ActivePilots() {
             and 2027+ extensions.
           </h2>
           <p className="mt-4 max-w-[650px] text-[15.5px] leading-relaxed text-slate-600">
-            QuantZen™ separates implemented software engines tested in-house from upcoming
-            hardware and partner-triggered expansion tracks—engaging enterprises across banking,
+            <QuantZenMark /> separates implemented software engines tested in-house from upcoming
+            hardware and partner-triggered expansion tracks-engaging enterprises across banking,
             fintech, and embedded systems via scoped pilots and on-premises onboarding.
           </p>
         </div>

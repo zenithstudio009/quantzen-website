@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
+import { QuantZenMark } from "./QuantZenMark";
 
 const SLIDES = [
   {
@@ -219,7 +220,7 @@ function PlatformDarkCard() {
       >
         <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-3 sm:pb-4">
           <h4 className="text-base sm:text-lg font-bold text-gray-900 leading-snug">
-            QuantZen™: Verify → Route → Prove Architecture
+            <QuantZenMark />: Verify → Route → Prove Architecture
           </h4>
           <p className="text-[11px] sm:text-xs text-gray-500 mt-2 flex items-center flex-wrap gap-1.5">
             <span className="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded font-medium">
@@ -233,9 +234,9 @@ function PlatformDarkCard() {
           <div className="pointer-events-none absolute -top-16 -left-16 w-[220px] h-[220px] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,.55)_0%,transparent_70%)]" />
           <div className="pointer-events-none absolute -bottom-16 -right-16 w-[220px] h-[220px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,.4)_0%,transparent_70%)]" />
 
-          <img src="/Logo.png" alt="QuantZen™" className="w-14 h-14 mb-2.5 relative z-10" />
+          <img src="/Logo.png" alt="QuantZen" className="w-14 h-14 mb-2.5 relative z-10" />
           <div className="text-white text-xl sm:text-2xl font-bold relative z-10">
-            QuantZen<sup className="text-xs align-super">™</sup>
+            <QuantZenMark tmClassName="text-sky-300" />
           </div>
           <p className="text-sky-200 text-[11px] sm:text-xs tracking-[0.16em] mt-2 font-mono uppercase relative z-10 text-center">
             PQC + AUTONOMOUS AI INTELLIGENCE
@@ -309,9 +310,9 @@ function ArchitectureDarkCard() {
       >
         <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
           <div className="flex items-center gap-3">
-            <img src="/Logo.png" alt="QuantZen™" className="w-10 h-10 object-contain" />
+            <img src="/Logo.png" alt="QuantZen" className="w-10 h-10 object-contain" />
             <div>
-              <p className="text-white font-bold text-base">QuantZen™ Readiness Matrix</p>
+              <p className="text-white font-bold text-base"><QuantZenMark /> Readiness Matrix</p>
               <p className="text-xs font-mono text-slate-400">Built &amp; Tested Software Capabilities</p>
             </div>
           </div>

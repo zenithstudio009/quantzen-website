@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Wrap from "./Wrap";
 import QuantumReadinessSection from "./QuantumReadinessSection";
 import AtomDivider from "./AtomDivider";
+import { QuantZenMark } from "./QuantZenMark";
 
 function XIcon(props) {
   return (
@@ -63,10 +64,8 @@ export default function Footer() {
           <div className="max-w-[380px]">
             <div className="flex flex-wrap items-center gap-4">
               <Link to="/" className="flex items-center gap-[10px] font-disp text-[19px] font-semibold tracking-[-0.01em] text-slate-900 no-underline">
-                <img src="/Logo.png" alt="QuantZen™ logo" className="h-[30px] w-auto object-contain" />
-                <span>
-                  QuantZen<span className="align-super text-[10px] text-indigo-600">™</span>
-                </span>
+                <img src="/Logo.png" alt="QuantZen logo" className="h-[30px] w-auto object-contain" />
+                <QuantZenMark tmClassName="text-indigo-600" />
               </Link>
               <span className="h-5 w-px bg-slate-200" aria-hidden="true" />
               <img
@@ -146,7 +145,7 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-slate-200 pt-5.5 font-mono text-[12.5px] leading-relaxed text-slate-500">
           <p>
-            QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) is a Bengaluru-based deep-tech cybersecurity company developing QuantZen™, a Post-Quantum Cryptography and Autonomous AI Intelligence cybersecurity Platform. The company focuses on banking, fintech, telecom, semiconductor, IoT, and critical infrastructure sectors, addressing both present-day cyber threats and emerging quantum-computing risks. With proprietary technology developed in-house, ISO 9001 and ISO 27001 certifications, DPIIT recognition, and a pending Indian patent application (202641078837), QuantNexus aims to build globally scalable, indigenous cybersecurity infrastructure from Karnataka.
+            QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) is a Bengaluru-based deep-tech cybersecurity company developing <QuantZenMark />, a Post-Quantum Cryptography and Autonomous AI Intelligence cybersecurity Platform. The company focuses on banking, fintech, telecom, semiconductor, IoT, and critical infrastructure sectors, addressing both present-day cyber threats and emerging quantum-computing risks. With proprietary technology developed in-house, ISO 9001 and ISO 27001 certifications, DPIIT recognition, and a pending Indian patent application (202641078837), QuantNexus aims to build globally scalable, indigenous cybersecurity infrastructure from Karnataka.
           </p>
         </div>
       </Wrap>

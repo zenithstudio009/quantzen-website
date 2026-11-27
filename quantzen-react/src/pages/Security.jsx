@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import PageMeta from "../components/PageMeta";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
+import { QuantZenMark } from "../components/QuantZenMark";
 
 const INDIGO = "rgba(99,102,241,0.42)";
 const SKY = "rgba(186,230,253,0.9)";
@@ -327,8 +328,8 @@ export default function Security() {
               from source &amp; firmware to live traffic.
             </h1>
             <p className="mt-4.5 max-w-[700px] text-lg text-slate-600 leading-relaxed">
-              True quantum resilience requires more than swapping TLS ciphers. QuantZen™
-              secures{" "}
+              True quantum resilience requires more than swapping TLS ciphers. <QuantZenMark />
+              {" "}secures{" "}
               <span className="font-semibold text-gray-900">
                 cryptographic discovery, key custody provenance, buffer agility, and live AI verification
               </span>{" "}

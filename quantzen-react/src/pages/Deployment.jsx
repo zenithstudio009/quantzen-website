@@ -1,6 +1,7 @@
 import PageMeta from "../components/PageMeta";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
+import { QuantZenMark } from "../components/QuantZenMark";
 
 const deploymentModels = [
   {
@@ -156,8 +157,8 @@ export default function Deployment() {
               .
             </h1>
             <p className="mt-4.5 max-w-[660px] text-lg leading-relaxed text-gray-600">
-              QuantZen™ deploys locally across air-gapped banking environments, on-premises
-              clusters, isolated OEM pipelines, and private cloud VPCs—ensuring source code,
+              <QuantZenMark /> deploys locally across air-gapped banking environments, on-premises
+              clusters, isolated OEM pipelines, and private cloud VPCs-ensuring source code,
               firmware binaries, and key inventories stay under your control.
             </p>
           </div>

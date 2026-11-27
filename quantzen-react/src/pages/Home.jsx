@@ -8,6 +8,7 @@ import QtoZSection from "../components/QtoZSection";
 import GlobeSection from "../components/GlobeSection";
 import PressRelease from "../components/PressRelease";
 import QuantZenSection from "../components/QuantZenSection";
+import { QuantZenMark } from "../components/QuantZenMark";
 import ThreeLayerSection from "../components/ThreeLayerSection";
 import NewsletterSection from "../components/NewsletterSection";
 import CustomerJourney from "../components/CustomerJourney";
@@ -102,7 +103,7 @@ export default function Home() {
             </h2>
             <p className="mt-4.5 max-w-[700px] text-lg leading-relaxed text-gray-600">
               Modern enterprise systems rely on RSA and ECC foundations alongside custom
-              cryptographic buffers and key stores. QuantZen™ bridges immediate cybersecurity
+              cryptographic buffers and key stores. <QuantZenMark /> bridges immediate cybersecurity
               assurance with verifiable post-quantum readiness across five core risk drivers.
             </p>
           </div>
@@ -141,7 +142,7 @@ export default function Home() {
 
           <div className="mb-6 mt-16 flex items-center gap-3 max-[860px]:justify-center">
             <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-indigo-500">
-              Where QuantZen™ Applies
+              Where <QuantZenMark /> Applies
             </span>
             <span className="h-px flex-1 bg-slate-200 max-[860px]:hidden" />
           </div>

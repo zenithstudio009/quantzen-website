@@ -3,6 +3,7 @@ import {
   ShieldCheck, Rocket, Lock, Fingerprint, Link2,
   BadgeCheck, Sparkles, ShieldPlus, Compass, EyeOff,
 } from "lucide-react";
+import { QuantZenMark } from "./QuantZenMark";
 
 const items = [
   { letter: "Q", word: "Quantum-Safe", icon: <ShieldCheck size={18} />, body: "NIST-standardized post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA) and hybrid schemes engineered for long-term resilience." },
@@ -89,7 +90,7 @@ export default function QtoZSection() {
       <div className="relative mx-auto max-w-[880px] px-6">
         <div className="mb-16 flex flex-col items-center text-center">
           <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
-            A-Z of security · Q-Z of QuantZen™
+            A-Z of security · Q-Z of <QuantZenMark />
           </span>
           <h2 className="mt-3.5 max-w-[700px] text-[34px] font-bold text-slate-900 max-[860px]:text-[27px]">
             Your{" "}
@@ -103,7 +104,7 @@ export default function QtoZSection() {
             >
               Q to Z
             </span>{" "}
-            of QuantZen™
+            of <QuantZenMark />
           </h2>
           <p className="mt-4.5 max-w-[580px] text-lg leading-relaxed text-gray-600">
             Ten engineering principles unifying Post-Quantum Cryptography and Autonomous

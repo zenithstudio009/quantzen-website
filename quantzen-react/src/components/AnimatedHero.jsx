@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { QuantZenMark } from "./QuantZenMark";
 
 const PI2 = Math.PI * 2;
 
@@ -38,11 +39,90 @@ const FEATURE_CARDS = [
 ];
 
 const CREDENTIALS = [
-  "ISO 9001:2015 Certified (No. E20260852167)",
-  "ISO 27001 Aligned",
-  "DPIIT Startup Recognition",
-  "National Quantum Mission Aligned",
+  {
+    title: "ISO 9001:2015 Certified",
+    sub: "Cert. No. E20260852167",
+  },
+  {
+    title: "ISO 27001 Aligned",
+    sub: "Information Security Controls",
+  },
+  {
+    title: "DPIIT Startup Recognition",
+    sub: "Govt. of India Recognized",
+  },
+  {
+    title: "National Quantum Mission Aligned",
+    sub: "Sovereign PQC Research",
+  },
 ];
+
+function Iso9001Badge() {
+  return (
+    <div className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-indigo-200/80 shadow-xs">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#EEF2FF" stroke="#4F46E5" strokeWidth="1.8" />
+        <circle cx="20" cy="20" r="14" stroke="#6366F1" strokeWidth="1" strokeDasharray="2 2" />
+        <text x="20" y="17.5" textAnchor="middle" fill="#312E81" fontSize="6.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+          ISO
+        </text>
+        <text x="20" y="25" textAnchor="middle" fill="#4F46E5" fontSize="6.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+          9001
+        </text>
+        <path d="M15 29.5L18.5 32.5L25.5 27" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <div className="text-left leading-tight">
+        <p className="text-[11px] font-bold text-slate-900 m-0">ISO 9001:2015 Certified</p>
+        <p className="text-[10px] font-mono text-indigo-700 m-0">No. E20260852167</p>
+      </div>
+    </div>
+  );
+}
+
+function Iso27001Badge() {
+  return (
+    <div className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-teal-200/80 shadow-xs">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path
+          d="M20 3L33 8V19C33 27.5 27.2 34.2 20 37C12.8 34.2 7 27.5 7 19V8L20 3Z"
+          fill="#F0FDFA"
+          stroke="#0D9488"
+          strokeWidth="1.8"
+        />
+        <text x="20" y="17.5" textAnchor="middle" fill="#134E4A" fontSize="6.2" fontWeight="800" fontFamily="system-ui, sans-serif">
+          ISO
+        </text>
+        <text x="20" y="24.5" textAnchor="middle" fill="#0D9488" fontSize="6.2" fontWeight="800" fontFamily="system-ui, sans-serif">
+          27001
+        </text>
+        <path d="M15.5 28.5L18.5 31L24.5 26" stroke="#0D9488" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <div className="text-left leading-tight">
+        <p className="text-[11px] font-bold text-slate-900 m-0">ISO 27001 Aligned</p>
+        <p className="text-[10px] font-mono text-teal-700 m-0">ISMS Security</p>
+      </div>
+    </div>
+  );
+}
+
+function PatentPendingBadge() {
+  return (
+    <div className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-amber-50/70 border border-amber-300/80 shadow-xs">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#FFFBEB" stroke="#D97706" strokeWidth="1.8" />
+        <circle cx="20" cy="20" r="14" stroke="#F59E0B" strokeWidth="1" strokeDasharray="2 2" />
+        <path d="M20 9.5L22.2 14L27 14.7L23.5 18.1L24.3 22.9L20 20.6L15.7 22.9L16.5 18.1L13 14.7L17.8 14L20 9.5Z" fill="#F59E0B" />
+        <text x="20" y="31" textAnchor="middle" fill="#92400E" fontSize="5.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+          PATENT
+        </text>
+      </svg>
+      <div className="text-left leading-tight">
+        <p className="text-[11px] font-bold text-slate-900 m-0">Patent Pending</p>
+        <p className="text-[10px] font-mono text-amber-800 m-0">App. No. 202641078837</p>
+      </div>
+    </div>
+  );
+}
 
 function ShieldCheckIcon() {
   return (
@@ -444,8 +524,8 @@ export default function AnimatedHero() {
 
             <p style={styles.sub} className="hero-fade hero-sub" data-delay="2">
               Developed by <strong style={{ color: "#e2e8f0" }}>QuantNexus Technology Private Limited</strong>,{" "}
-              <strong style={{ color: "#e2e8f0" }}>QuantZen™</strong> unifies cryptographic discovery (CBOM),
-              fixed-buffer crypto-agility analysis, sandboxed NIST PQC migration, and 24/7 autonomous AI security verification across applications, cloud infrastructure, and embedded firmware—without replacing existing systems.
+              <strong style={{ color: "#e2e8f0" }}><QuantZenMark /></strong> unifies cryptographic discovery (CBOM),
+              fixed-buffer crypto-agility analysis, sandboxed NIST PQC migration, and 24/7 autonomous AI security verification across applications, cloud infrastructure, and embedded firmware-without replacing existing systems.
             </p>
 
             <div style={styles.btns} className="hero-fade hero-btns" data-delay="3">
@@ -463,19 +543,47 @@ export default function AnimatedHero() {
           </div>
         </div>
 
-        <div style={styles.credBar} className="hero-fade" data-delay="4">
-          <div style={styles.credBrand}>
-            <img
-              src="/quantnexus-logo.png"
-              alt="QuantNexus Technology Private Limited"
-              style={styles.credLogo}
-            />
+        <div
+          className="hero-fade mb-6 rounded-2xl bg-white/95 border border-slate-200/80 shadow-[0_14px_40px_rgba(0,0,0,0.28)] p-5 text-left"
+          data-delay="4"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-200/90">
+            <div className="flex items-center gap-3.5">
+              <img
+                src="/quantnexus-logo.png"
+                alt="QuantNexus Technology Private Limited"
+                className="h-10 w-auto object-contain shrink-0"
+              />
+              <div>
+                <p className="text-sm font-bold text-slate-900 m-0 leading-snug">
+                  QuantNexus Technology Private Limited
+                </p>
+                <p className="text-[11px] font-mono text-slate-500 m-0 mt-0.5">
+                  CIN: U63999KA2026PTC222762 · Sovereign PQC &amp; Agentic AI
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Iso9001Badge />
+              <Iso27001Badge />
+              <PatentPendingBadge />
+            </div>
           </div>
-          <div style={styles.credPills}>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
             {CREDENTIALS.map((cred) => (
-              <span key={cred} style={styles.credPill}>
-                {cred}
-              </span>
+              <div
+                key={cred.title}
+                className="flex flex-col justify-center rounded-xl bg-indigo-50/70 border border-indigo-200/60 px-3.5 py-2.5"
+              >
+                <span className="text-[12px] font-bold text-slate-900 leading-tight">
+                  {cred.title}
+                </span>
+                <span className="text-[11px] font-mono text-indigo-700 mt-0.5">
+                  {cred.sub}
+                </span>
+              </div>
             ))}
           </div>
         </div>

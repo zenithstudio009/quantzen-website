@@ -3,6 +3,7 @@ import PageMeta from "../components/PageMeta";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import AtomDivider from "../components/AtomDivider";
+import { QuantZenMark } from "../components/QuantZenMark";
 
 const INDIGO = "rgba(99,102,241,0.42)";
 const SKY = "rgba(186,230,253,0.9)";
@@ -563,7 +564,7 @@ export default function WhyNow() {
                 transition: "opacity 0.6s ease-out 0.12s, transform 0.6s ease-out 0.12s",
               }}
             >
-              <div className="text-[11px] font-semibold uppercase tracking-[.14em] text-indigo-200">QuantZen™ Platform</div>
+              <div className="text-[11px] font-semibold uppercase tracking-[.14em] text-indigo-200"><QuantZenMark tmClassName="text-sky-200" /> Platform</div>
               <div className="mt-3 text-[26px] sm:text-[32px] font-bold tracking-tight leading-tight text-white">
                 Verify → Route → Prove
               </div>

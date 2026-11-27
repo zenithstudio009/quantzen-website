@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import GlobeAnimation from "./GlobeAnimation";
+import { QuantZenMark } from "./QuantZenMark";
 
 function GlobeKeyframes() {
   return (
@@ -47,7 +48,7 @@ export default function GlobeSection() {
             Inventory, migrate, and prove quantum resilience across your stack
           </h3>
           <p className="mt-3.5 max-w-[440px] text-[14px] leading-relaxed text-slate-300">
-            QuantZen™ operates inside your private or air-gapped perimeter—combining
+            <QuantZenMark /> operates inside your private or air-gapped perimeter-combining
             CycloneDX CBOM, sandboxed PQC migration, and 24/7 autonomous AI security
             verification for banking, embedded OEM, telecom, and critical infrastructure.
           </p>
