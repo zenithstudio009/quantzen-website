@@ -7,6 +7,7 @@ export const SITE_CONFIG = {
   gstin: "29AABCQ2904R1ZX",
   patentAppNo: "202641078837",
   iso9001CertNo: "E20260852167",
+  iso27001CertNo: "ECI/2608/4684",
   dpiitCertNo: "DIPP285619",
   email: "ashish.janghel@quantzenpqc.com",
   phone: "+91-8147875359",

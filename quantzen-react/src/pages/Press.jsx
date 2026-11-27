@@ -11,7 +11,8 @@ const verifiedFactSheet = [
   ["Canonical Product", "QuantZen™"],
   ["Patent Filing", "Indian Patent Application No. 202641078837 (Patent Pending)"],
   ["Quality Certification", "ISO 9001:2015 (Certificate No. E20260852167, Audittech Certification Pvt. Ltd., valid through Aug 18, 2029)"],
-  ["Security & Recognition", "ISO 27001 aligned · DPIIT Startup Recognition (DIPP285619) · National Quantum Mission (NQM) aligned"],
+  ["Information Security", "ISO/IEC 27001:2022 (Certificate No. ECI/2608/4684, Euroswiss Certification Inc., valid through Aug 19, 2029)"],
+  ["Startup & Mission Alignment", "DPIIT Startup Recognition (DIPP285619) · National Quantum Mission (NQM) aligned"],
   ["Headquarters", "HSR Layout, Bengaluru, Karnataka, India"],
   ["Press & Inquiries", "ashish.janghel@quantzenpqc.com · +91 8147875359"],
 ];
@@ -81,8 +82,9 @@ export default function Press() {
               </p>
               <p>
                 In August 2026, QuantNexus received ISO 9001:2015 certification (Certificate No.{" "}
-                <span className="font-mono text-[14px]">E20260852167</span>), reinforcing quality
-                governance alongside ISO 27001 alignment, DPIIT Startup Recognition (
+                <span className="font-mono text-[14px]">E20260852167</span>) and ISO/IEC 27001:2022
+                certification (Certificate No. <span className="font-mono text-[14px]">ECI/2608/4684</span>),
+                reinforcing quality and information-security governance alongside DPIIT Startup Recognition (
                 <span className="font-mono text-[14px]">DIPP285619</span>), and Indian
                 Patent Application No. <span className="font-mono text-[14px]">202641078837</span>.
               </p>

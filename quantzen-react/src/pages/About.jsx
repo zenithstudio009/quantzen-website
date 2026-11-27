@@ -36,9 +36,9 @@ const credentials = [
     detail: "Audittech Certification Pvt. Ltd. (Issued Aug 19, 2026 · Valid to Aug 18, 2029)",
   },
   {
-    label: "ISO 27001 & DPIIT",
-    value: "DPIIT Cert. No. DIPP285619",
-    detail: "Govt. of India DPIIT Startup Recognition (valid through June 2036) & ISO 27001-aligned ISMS controls",
+    label: "ISO/IEC 27001:2022 & DPIIT",
+    value: "Cert. No. ECI/2608/4684 · DIPP285619",
+    detail: "ISO/IEC 27001:2022 ISMS (Euroswiss Certification Inc., valid to Aug 19, 2029) & DPIIT Startup Recognition (valid to June 19, 2036)",
   },
   {
     label: "Intellectual Property",

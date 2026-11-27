@@ -181,7 +181,7 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-slate-200 pt-5.5 font-mono text-[12.5px] leading-relaxed text-slate-500">
           <p>
-            QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) is a Bengaluru-based deep-tech cybersecurity company developing <QuantZenMark />, a Post-Quantum Cryptography and Autonomous AI Intelligence cybersecurity platform. The company focuses on banking, fintech, telecom, semiconductor, IoT, and critical infrastructure sectors, addressing both present-day cyber threats and emerging quantum-computing risks. With proprietary technology developed in-house, ISO 9001:2015 certification (E20260852167), ISO 27001-aligned information security controls, DPIIT Startup Recognition (DIPP285619), and a pending Indian patent application (202641078837), QuantNexus builds globally scalable, indigenous cybersecurity infrastructure from Karnataka.
+            QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) is a Bengaluru-based deep-tech cybersecurity company developing <QuantZenMark />, a Post-Quantum Cryptography and Autonomous AI Intelligence cybersecurity platform. The company focuses on banking, fintech, telecom, semiconductor, IoT, and critical infrastructure sectors, addressing both present-day cyber threats and emerging quantum-computing risks. With proprietary technology developed in-house, ISO 9001:2015 (E20260852167) and ISO/IEC 27001:2022 (ECI/2608/4684) certifications, DPIIT Startup Recognition (DIPP285619), and a pending Indian patent application (202641078837), QuantNexus builds globally scalable, indigenous cybersecurity infrastructure from Karnataka.
           </p>
         </div>
       </Wrap>

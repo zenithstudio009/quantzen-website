@@ -128,10 +128,10 @@ async function runTests() {
         JSON.parse(m[1]);
       }
 
-      // Verify no unverified certification claim or confidential markers leak into HTML
+      // Verify verified certificate IDs appear in footer and no confidential markers leak into HTML
       assert.ok(
-        !/ISO 9001 and ISO 27001 certifications/i.test(html),
-        `Unverified ISO 27001 certification claim found on ${pathname}`
+        /E20260852167/.test(html) && /ECI\/2608\/4684/.test(html) && /DIPP285619/.test(html),
+        `Expected verified ISO 9001, ISO 27001, and DPIIT certificate IDs on ${pathname}`
       );
       assert.ok(!/Nayak Credit|Pre-Seed|Sun Icon Ventures/i.test(html), `Confidential fundraising/contract text leaked on ${pathname}`);
 

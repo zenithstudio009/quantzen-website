@@ -184,7 +184,7 @@ const sections = [
     number: "08",
     title: "Data Security",
     body: [
-      { type: "p", text: "QuantNexus Technology Private Limited implements administrative, technical, and organizational safeguards aligned with our ISO 9001:2015 quality management and ISO 27001 information security practices." },
+      { type: "p", text: "QuantNexus Technology Private Limited implements administrative, technical, and organizational safeguards certified under ISO 9001:2015 (Certificate No. E20260852167) quality management and ISO/IEC 27001:2022 (Certificate No. ECI/2608/4684) information security management standards." },
       { type: "p", text: "No internet transmission can be guaranteed to be completely secure; avoid sending sensitive or confidential material before executing an NDA." },
     ],
   },

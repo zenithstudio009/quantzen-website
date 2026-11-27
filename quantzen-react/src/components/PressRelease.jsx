@@ -18,7 +18,7 @@ const SLIDES = [
     date: "AUGUST 2026 · CERT. NO. E20260852167",
     heading: "QuantNexus Achieves ISO 9001:2015 Quality Certification & Expands Indigenous PQC Lab",
     paragraphs: [
-      "QuantNexus Technology Private Limited received ISO 9001:2015 certification (Certificate No. E20260852167, valid through August 2029) alongside ISO 27001 alignment and DPIIT startup recognition.",
+      "QuantNexus Technology Private Limited received ISO 9001:2015 (Cert. No. E20260852167) and ISO/IEC 27001:2022 (Cert. No. ECI/2608/4684) certifications valid through August 2029 alongside DPIIT startup recognition (DIPP285619).",
       "Aligned with India's National Quantum Mission (NQM), the HSR Layout cybersecurity lab focuses on indigenous, enterprise-grade protection for banking, fintech, embedded OEM, and critical infrastructure environments.",
     ],
     card: "isoLight",
@@ -285,7 +285,7 @@ function IsoLightCard() {
               ISO 9001:2015 · E20260852167
             </span>
             <span className="rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-[11px] font-semibold text-sky-700">
-              ISO 27001 Aligned
+              ISO/IEC 27001:2022 · ECI/2608/4684
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-semibold text-emerald-700">
               DPIIT Recognized

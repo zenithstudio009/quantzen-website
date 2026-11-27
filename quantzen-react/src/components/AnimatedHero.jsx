@@ -40,8 +40,8 @@ function Iso27001Badge() {
         </text>
       </svg>
       <div className="text-left leading-tight">
-        <span className="block text-[11px] font-semibold text-slate-900">ISO 27001 Aligned</span>
-        <span className="block text-[10px] font-mono text-slate-500">ISMS Security</span>
+        <span className="block text-[11px] font-semibold text-slate-900">ISO/IEC 27001:2022</span>
+        <span className="block text-[10px] font-mono text-slate-500">No. ECI/2608/4684</span>
       </div>
     </div>
   );
