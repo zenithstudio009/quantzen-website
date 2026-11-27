@@ -26,10 +26,10 @@ const MARQUEE_ICONS = [
 ];
 
 function MarqueeTrackSet({ keyPrefix }) {
-  // Repeat 3x per half so wide viewports never show empty gaps
-  const items = [...MARQUEE_ICONS, ...MARQUEE_ICONS, ...MARQUEE_ICONS];
+  // Repeat 2x per half (wide horizontal HQ banners) so wide viewports never show empty gaps
+  const items = [...MARQUEE_ICONS, ...MARQUEE_ICONS];
   return (
-    <div className="flex items-center shrink-0 gap-16 sm:gap-24 pr-16 sm:pr-24">
+    <div className="flex items-center shrink-0 gap-10 sm:gap-14 pr-10 sm:pr-14">
       {items.map((item, idx) => (
         <img
           key={`${keyPrefix}-${idx}`}
@@ -55,7 +55,7 @@ export default function AnimatedHero() {
         .qz-marquee-track {
           display: flex;
           width: max-content;
-          animation: qz-marquee-ltr 32s linear infinite;
+          animation: qz-marquee-ltr 38s linear infinite;
           will-change: transform;
         }
         .qz-marquee-wrap:hover .qz-marquee-track {
@@ -79,7 +79,7 @@ export default function AnimatedHero() {
         }}
       />
 
-      <div className="relative mx-auto max-w-[1160px] px-6 sm:px-10 pt-8 sm:pt-10 pb-8">
+      <div className="relative mx-auto max-w-[1160px] px-6 sm:px-10 pt-6 sm:pt-8 pb-6">
         {/* Top-Right Cybersecurity Paper CTA */}
         <div className="flex justify-end mb-5">
           <a
@@ -186,7 +186,7 @@ export default function AnimatedHero() {
 
         {/* Wiz-Style Left-to-Right Animated Icon Scroller (Icons Only, No Wordings) */}
         <div
-          className="mt-10 pt-7 border-t border-slate-200/80"
+          className="mt-7 pt-5 border-t border-slate-200/80"
           aria-label="Certifications and Credentials"
         >
           <div className="qz-marquee-wrap relative overflow-hidden">
