@@ -250,7 +250,7 @@ export default function Header() {
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
             aria-label="Toggle Secure Key navigation"
-            aria-expanded={open}
+            aria-expanded={mobileOpen}
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 text-slate-800 text-xs font-mono"
           >
             <KeyCapIcon size={13} />
