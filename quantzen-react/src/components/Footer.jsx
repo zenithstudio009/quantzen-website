@@ -273,15 +273,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-slate-200 pt-5.5 font-mono text-[12.5px] leading-relaxed text-slate-500">
+        <div className="mt-10 border-t border-slate-200 pt-5.5 font-mono text-[12.5px] leading-relaxed text-slate-500">
           <p>
-            QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) is a Bengaluru-based deep-tech cybersecurity company developing QuantZen™, a Post-Quantum Cryptography and Autonomous AI Intelligence cybersecurity Platform.
-          </p>
-          <p>
-            The company focuses on banking, fintech, telecom, semiconductor, IoT, and critical infrastructure sectors, addressing both present-day cyber threats and emerging quantum-computing risks.
-          </p>
-          <p>
-            With proprietary technology developed in-house, ISO 9001 and ISO 27001 certifications, DPIIT recognition, and a pending Indian patent application (202641078837), QuantNexus aims to build globally scalable, indigenous cybersecurity infrastructure from Karnataka.
+            QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) is a Bengaluru-based deep-tech cybersecurity company developing QuantZen™, a Post-Quantum Cryptography and Autonomous AI Intelligence cybersecurity Platform. The company focuses on banking, fintech, telecom, semiconductor, IoT, and critical infrastructure sectors, addressing both present-day cyber threats and emerging quantum-computing risks. With proprietary technology developed in-house, ISO 9001 and ISO 27001 certifications, DPIIT recognition, and a pending Indian patent application (202641078837), QuantNexus aims to build globally scalable, indigenous cybersecurity infrastructure from Karnataka.
           </p>
         </div>
       </Wrap>
