@@ -2,62 +2,54 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { QuantZenMark } from "./QuantZenMark";
 
-function Iso9001Badge() {
-  return (
-    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs">
-      <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" fill="#EEF2FF" stroke="#4F46E5" strokeWidth="2.2" />
-        <text x="20" y="18" textAnchor="middle" fill="#312E81" fontSize="8" fontWeight="800" fontFamily="system-ui, sans-serif">
-          ISO
-        </text>
-        <text x="20" y="27" textAnchor="middle" fill="#4F46E5" fontSize="8" fontWeight="800" fontFamily="system-ui, sans-serif">
-          9001
-        </text>
-      </svg>
-      <div className="text-left leading-tight">
-        <span className="block text-[11px] font-semibold text-slate-900">ISO 9001:2015 Certified</span>
-        <span className="block text-[10px] font-mono text-slate-500">No. E20260852167</span>
-      </div>
-    </div>
-  );
-}
+const MARQUEE_ICONS = [
+  {
+    src: "/badge-iso9001.png",
+    alt: "ISO 9001:2015 Certified",
+    className: "h-14 sm:h-16 w-auto",
+  },
+  {
+    src: "/badge-iso27001.png",
+    alt: "ISO/IEC 27001:2022 Certified",
+    className: "h-14 sm:h-16 w-auto",
+  },
+  {
+    src: "/badge-patent.png",
+    alt: "Indian Patent Pending 202641078837",
+    className: "h-14 sm:h-16 w-auto",
+  },
+  {
+    src: "/badge-dpiit.png",
+    alt: "DPIIT Startup India Recognized (Certificate No. DIPP285619)",
+    className: "h-14 sm:h-16 w-auto",
+  },
+  {
+    src: "/Logo.png",
+    alt: "QuantZen",
+    className: "h-13 sm:h-15 w-auto",
+  },
+  {
+    src: "/badge-qn.png",
+    alt: "QuantNexus",
+    className: "h-12 sm:h-14 w-auto",
+  },
+];
 
-function Iso27001Badge() {
+function MarqueeTrackSet({ keyPrefix }) {
+  // Duplicate core items twice per half so wide viewports never show empty gaps
+  const items = [...MARQUEE_ICONS, ...MARQUEE_ICONS];
   return (
-    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs">
-      <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path
-          d="M20 3L33 8V19C33 27.5 27.2 34.2 20 37C12.8 34.2 7 27.5 7 19V8L20 3Z"
-          fill="#F0FDFA"
-          stroke="#0D9488"
-          strokeWidth="2.2"
+    <div className="flex items-center shrink-0 gap-14 sm:gap-20 pr-14 sm:pr-20">
+      {items.map((item, idx) => (
+        <img
+          key={`${keyPrefix}-${idx}`}
+          src={item.src}
+          alt={item.alt}
+          loading="lazy"
+          decoding="async"
+          className={`${item.className} object-contain shrink-0 select-none mix-blend-multiply transition-transform duration-200 hover:scale-105`}
         />
-        <text x="20" y="18" textAnchor="middle" fill="#134E4A" fontSize="7.5" fontWeight="800" fontFamily="system-ui, sans-serif">
-          ISO
-        </text>
-        <text x="20" y="26.5" textAnchor="middle" fill="#0D9488" fontSize="7.2" fontWeight="800" fontFamily="system-ui, sans-serif">
-          27001
-        </text>
-      </svg>
-      <div className="text-left leading-tight">
-        <span className="block text-[11px] font-semibold text-slate-900">ISO/IEC 27001:2022</span>
-        <span className="block text-[10px] font-mono text-slate-500">No. ECI/2608/4684</span>
-      </div>
-    </div>
-  );
-}
-
-function PatentPendingBadge() {
-  return (
-    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-amber-200/90 shadow-2xs">
-      <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" fill="#FFFBEB" stroke="#D97706" strokeWidth="2.2" />
-        <path d="M20 10L22.5 15.2L28.2 16L24.1 20L25.1 25.7L20 23L14.9 25.7L15.9 20L11.8 16L17.5 15.2L20 10Z" fill="#F59E0B" />
-      </svg>
-      <div className="text-left leading-tight">
-        <span className="block text-[11px] font-semibold text-slate-900">Patent Pending</span>
-        <span className="block text-[10px] font-mono text-amber-700">App. No. 202641078837</span>
-      </div>
+      ))}
     </div>
   );
 }
@@ -65,6 +57,28 @@ function PatentPendingBadge() {
 export default function AnimatedHero() {
   return (
     <section className="relative overflow-hidden bg-white border-b border-slate-100">
+      <style>{`
+        @keyframes qz-marquee-ltr {
+          0% { transform: translateX(-50%); }
+          100% { transform: translateX(0%); }
+        }
+        .qz-marquee-track {
+          display: flex;
+          width: max-content;
+          animation: qz-marquee-ltr 32s linear infinite;
+          will-change: transform;
+        }
+        .qz-marquee-wrap:hover .qz-marquee-track {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .qz-marquee-track {
+            animation: none;
+            transform: translateX(0%);
+          }
+        }
+      `}</style>
+
       {/* Subtle Clean Ambient Tint */}
       <div
         aria-hidden="true"
@@ -75,7 +89,7 @@ export default function AnimatedHero() {
         }}
       />
 
-      <div className="relative mx-auto max-w-[1160px] px-6 sm:px-10 pt-10 sm:pt-14 pb-10">
+      <div className="relative mx-auto max-w-[1160px] px-6 sm:px-10 pt-10 sm:pt-14 pb-8">
         {/* Clean 2-Column Wiz-Style Hero */}
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
           {/* Left Column: Crisp Headline + Value Prop + Dual CTA */}
@@ -88,16 +102,15 @@ export default function AnimatedHero() {
             </div>
 
             <h1 className="font-disp text-[34px] sm:text-[44px] lg:text-[46px] font-bold tracking-[-0.03em] leading-[1.1] text-slate-950 m-0">
-              The Post-Quantum Cryptography &amp;{" "}
+              The Autonomous Agentic AI Platform for{" "}
               <span
                 className="bg-clip-text text-transparent"
                 style={{
                   backgroundImage: "linear-gradient(135deg, #4f46e5, #0284c7, #0d9488)",
                 }}
               >
-                Autonomous AI Intelligence
-              </span>{" "}
-              Platform
+                Post-Quantum Cybersecurity.
+              </span>
             </h1>
 
             <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.65] text-slate-600 max-w-[540px]">
@@ -167,34 +180,26 @@ export default function AnimatedHero() {
           </div>
         </div>
 
-        {/* Clean Single-Row Enterprise Trust & Certification Bar (Zero Duplication) */}
-        <div className="mt-10 pt-6 border-t border-slate-200/80 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
-          <div className="flex items-center gap-3 shrink-0">
-            <img
-              src="/quantnexus-logo.png"
-              alt="QuantNexus Technology Private Limited"
-              className="h-8 w-auto object-contain"
+        {/* Wiz-Style Left-to-Right Animated Icon Scroller (Icons Only, No Wordings) */}
+        <div
+          className="mt-10 pt-7 border-t border-slate-200/80"
+          aria-label="Certifications and Credentials"
+        >
+          <div className="qz-marquee-wrap relative overflow-hidden">
+            {/* Left & Right Soft Edge Fade Masks */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-24 bg-gradient-to-r from-white to-transparent"
             />
-            <div className="text-left leading-tight">
-              <p className="text-[13px] font-bold text-slate-900 m-0">
-                QuantNexus Technology Private Limited
-              </p>
-              <p className="text-[10.5px] font-mono text-slate-500 m-0">
-                CIN: U63999KA2026PTC222762
-              </p>
-            </div>
-          </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-24 bg-gradient-to-l from-white to-transparent"
+            />
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Iso9001Badge />
-            <Iso27001Badge />
-            <PatentPendingBadge />
-            <span className="inline-flex items-center px-3 py-2 rounded-full bg-slate-50 border border-slate-200/90 text-[11px] font-semibold text-slate-700">
-              DPIIT Startup Recognition
-            </span>
-            <span className="inline-flex items-center px-3 py-2 rounded-full bg-slate-50 border border-slate-200/90 text-[11px] font-semibold text-slate-700">
-              National Quantum Mission Aligned
-            </span>
+            <div className="qz-marquee-track items-center py-1">
+              <MarqueeTrackSet keyPrefix="set-a" />
+              <MarqueeTrackSet keyPrefix="set-b" />
+            </div>
           </div>
         </div>
       </div>

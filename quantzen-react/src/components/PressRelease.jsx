@@ -288,7 +288,7 @@ function IsoLightCard() {
               ISO/IEC 27001:2022 · ECI/2608/4684
             </span>
             <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-semibold text-emerald-700">
-              DPIIT Recognized
+              DPIIT Recognized · DIPP285619
             </span>
           </div>
         </div>

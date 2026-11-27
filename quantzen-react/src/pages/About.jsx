@@ -38,7 +38,7 @@ const credentials = [
   {
     label: "ISO/IEC 27001:2022 & DPIIT",
     value: "Cert. No. ECI/2608/4684 · DIPP285619",
-    detail: "ISO/IEC 27001:2022 ISMS (Euroswiss Certification Inc., valid to Aug 19, 2029) & DPIIT Startup Recognition (valid to June 19, 2036)",
+    detail: "ISO/IEC 27001:2022 ISMS (Euroswiss Certification Inc., valid to Aug 19, 2029) & DPIIT Startup Recognition (issued Sept 29, 2026, valid to June 19, 2036; IT Services)",
   },
   {
     label: "Intellectual Property",

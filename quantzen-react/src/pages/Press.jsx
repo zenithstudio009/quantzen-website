@@ -12,7 +12,7 @@ const verifiedFactSheet = [
   ["Patent Filing", "Indian Patent Application No. 202641078837 (Patent Pending)"],
   ["Quality Certification", "ISO 9001:2015 (Certificate No. E20260852167, Audittech Certification Pvt. Ltd., valid through Aug 18, 2029)"],
   ["Information Security", "ISO/IEC 27001:2022 (Certificate No. ECI/2608/4684, Euroswiss Certification Inc., valid through Aug 19, 2029)"],
-  ["Startup & Mission Alignment", "DPIIT Startup Recognition (DIPP285619) · National Quantum Mission (NQM) aligned"],
+  ["Startup & Mission Alignment", "DPIIT Startup Recognition (Cert. No. DIPP285619, issued Sept 29, 2026, valid through June 19, 2036) · National Quantum Mission (NQM) aligned"],
   ["Headquarters", "HSR Layout, Bengaluru, Karnataka, India"],
   ["Press & Inquiries", "ashish.janghel@quantzenpqc.com · +91 8147875359"],
 ];
