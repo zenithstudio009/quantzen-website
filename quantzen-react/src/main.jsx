@@ -1,13 +1,25 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
-import './styles/global.css'
-import App from './App.jsx'
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import "./styles/global.css";
+import App from "./App.jsx";
 
-createRoot(document.getElementById('root')).render(
+const container = document.getElementById("root");
+const hasPrerenderedMarkup =
+  container &&
+  container.firstElementChild !== null &&
+  !container.innerHTML.includes("<!--SSR_OUTLET-->");
+
+const appTree = (
   <StrictMode>
     <BrowserRouter>
       <App />
     </BrowserRouter>
-  </StrictMode>,
-)
+  </StrictMode>
+);
+
+if (hasPrerenderedMarkup) {
+  hydrateRoot(container, appTree);
+} else {
+  createRoot(container).render(appTree);
+}

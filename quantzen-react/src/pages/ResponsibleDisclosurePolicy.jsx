@@ -222,8 +222,11 @@ export default function ResponsibleDisclosurePolicy() {
   return (
     <>
       <PageMeta
-        title="Responsible Disclosure Policy"
-        description="Responsible Disclosure Policy for QuantZen™ and QuantNexus Technology Private Limited."
+        path="/responsibledisclosurepolicy"
+        title="Responsible Disclosure Policy | QuantZen™ by QuantNexus"
+        exactTitle={true}
+        description="Security vulnerability reporting and responsible disclosure policy for QuantNexus Technology Private Limited and QuantZen."
+        breadcrumbs={[{ name: "Responsible Disclosure", path: "/responsibledisclosurepolicy" }]}
       />
 
       <Section className="!bg-white relative overflow-hidden">

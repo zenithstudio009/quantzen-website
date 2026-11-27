@@ -170,8 +170,11 @@ export default function CookiePolicy() {
   return (
     <>
       <PageMeta
-        title="Cookie Policy"
-        description="Cookie Policy of QuantNexus Technology Private Limited for www.quantzenpqc.com."
+        path="/cookie"
+        title="Cookie Policy | QuantZen™ by QuantNexus"
+        exactTitle={true}
+        description="Cookie Policy detailing essential cookies and optional analytics preferences on www.quantzenpqc.com."
+        breadcrumbs={[{ name: "Cookie Policy", path: "/cookie" }]}
       />
 
       <Section className="!bg-white relative overflow-hidden">

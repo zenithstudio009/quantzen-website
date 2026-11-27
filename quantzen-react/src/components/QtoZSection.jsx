@@ -8,7 +8,7 @@ import { QuantZenMark } from "./QuantZenMark";
 const items = [
   { letter: "Q", word: "Quantum-Safe", icon: <ShieldCheck size={18} />, body: "NIST-standardized post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA) and hybrid schemes engineered for long-term resilience." },
   { letter: "R", word: "Risk & Resource Modeled", icon: <Rocket size={18} />, body: "IBM Qiskit StatevectorSampler and Gidney-Ekera resource estimation separate regulatory compliance gates from CRQC hardware forecasts." },
-  { letter: "S", word: "Sovereign & Private", icon: <Lock size={18} />, body: "Runs inside client-controlled, on-premises, or air-gapped perimeters so source code, firmware binaries, and keys stay local." },
+  { letter: "S", word: "Self-Hosted & Private", icon: <Lock size={18} />, body: "Runs inside client-controlled, on-premises, or air-gapped perimeters so source code, firmware binaries, and keys stay local." },
   { letter: "T", word: "Three-Layer Architecture", icon: <Fingerprint size={18} />, body: "Unified security intelligence spanning hardware/embedded firmware, cloud/PKI infrastructure, and application/API layers." },
   { letter: "U", word: "Unified CBOM Discovery", icon: <Link2 size={18} />, body: "6-language Tree-sitter AST, offline binary inspection, 11-service AWS discovery, and eBPF probing exported to CycloneDX CBOM." },
   { letter: "V", word: "Verifiable Audit Chain", icon: <BadgeCheck size={18} />, body: "SHA-256 hash-chained audit trails and 19-framework compliance mapping produce defensible evidence for auditors and regulators." },

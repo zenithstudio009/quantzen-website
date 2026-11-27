@@ -79,11 +79,11 @@ export const useCases = [
   {
     title: "Government & Critical Infrastructure",
     tag: "CRITICAL INFRA",
-    availability: "Sovereign On-Premises",
+    availability: "Private On-Premises",
     problem:
-      "Public digital infrastructure, energy/OT utilities, and inter-agency platforms demand strict data sovereignty and multi-decade security.",
+      "Public digital infrastructure, energy/OT utilities, and inter-agency platforms demand strict data residency and multi-decade security.",
     whyQuantum:
-      "National records carry the longest secrecy requirements and align with sovereign mandates such as India's National Quantum Mission (NQM).",
+      "National records carry the longest secrecy requirements and align with national mandates such as India's National Quantum Mission (NQM).",
     howWeHelp:
       "Fully offline, air-gapped on-premises deployment with CycloneDX CBOM inventory, IBM Qiskit CRQC risk modeling, and immutable SHA-256 audit chains.",
   },

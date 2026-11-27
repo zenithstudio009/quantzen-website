@@ -204,8 +204,11 @@ export default function ExportControl() {
   return (
     <>
       <PageMeta
-        title="Export Control & Cryptography Notice"
-        description="Export Control & Cryptography Compliance Notice for QuantZen™ by QuantNexus Technology Private Limited."
+        path="/exportcontrol"
+        title="Export Control Notice | QuantZen™ by QuantNexus"
+        exactTitle={true}
+        description="Export control and cryptographic software compliance notice for QuantZen by QuantNexus Technology Private Limited."
+        breadcrumbs={[{ name: "Export Control", path: "/exportcontrol" }]}
       />
 
       <Section className="!bg-white relative overflow-hidden">

@@ -16,10 +16,10 @@ const SLIDES = [
   {
     id: "iso-certification",
     date: "AUGUST 2026 · CERT. NO. E20260852167",
-    heading: "QuantNexus Achieves ISO 9001:2015 Quality Certification & Expands Sovereign PQC Lab",
+    heading: "QuantNexus Achieves ISO 9001:2015 Quality Certification & Expands Indigenous PQC Lab",
     paragraphs: [
       "QuantNexus Technology Private Limited received ISO 9001:2015 certification (Certificate No. E20260852167, valid through August 2029) alongside ISO 27001 alignment and DPIIT startup recognition.",
-      "Aligned with India's National Quantum Mission (NQM), the HSR Layout cybersecurity lab focuses on sovereign, indigenous protection for banking, fintech, embedded OEM, and critical infrastructure environments.",
+      "Aligned with India's National Quantum Mission (NQM), the HSR Layout cybersecurity lab focuses on indigenous, enterprise-grade protection for banking, fintech, embedded OEM, and critical infrastructure environments.",
     ],
     card: "isoLight",
   },
@@ -149,7 +149,7 @@ export default function PressRelease() {
           Verified Milestones
         </h2>
         <p className="text-gray-500 text-base sm:text-lg px-2">
-          Sovereign deep-tech cybersecurity engineering from Bengaluru, India
+          Indigenous deep-tech cybersecurity engineering from Bengaluru, India
         </p>
 
         <div className="mt-5 flex items-center justify-center gap-2">

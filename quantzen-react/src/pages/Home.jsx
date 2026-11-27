@@ -66,8 +66,11 @@ export default function Home() {
   return (
     <>
       <PageMeta
-        title="Home"
-        description="QuantZen™ by QuantNexus Technology Private Limited — The Post-Quantum Cryptography and Autonomous AI Intelligence cybersecurity platform across applications, cloud infrastructure, and firmware."
+        path="/"
+        title="Post Quantum Cryptography & Agentic AI Platform | QuantZen"
+        exactTitle={true}
+        description="Discover cryptographic risks, assess quantum readiness and plan PQC migration with QuantZen's agentic AI cybersecurity and cryptographic intelligence platform."
+        schemaType="SoftwareApplication"
       />
 
       <AnimatedHero />

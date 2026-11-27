@@ -293,8 +293,11 @@ export default function Security() {
   return (
     <>
       <PageMeta
-        title="Security"
-        description="QuantZen™ security model: CycloneDX CBOM, key custody & CWE-338 detection, fail-closed bubblewrap PQC migration, Autonomous Red Agent, and SHA-256 audit chains."
+        path="/security"
+        title="Security Architecture: CBOM, Sandbox & Red Agent | QuantZen"
+        exactTitle={true}
+        description="QuantZen security model: CycloneDX CBOM, key custody & CWE-338 detection, fail-closed bubblewrap PQC migration, Autonomous Red Agent, and SHA-256 audit chains."
+        breadcrumbs={[{ name: "Security", path: "/security" }]}
       />
 
       <Section className="!bg-white relative overflow-hidden">

@@ -1,0 +1,178 @@
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { ROUTE_META, SITE_CONFIG } from "../src/seo/routeMeta.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, "..");
+const distDir = path.join(rootDir, "dist");
+
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".svg": "image/svg+xml",
+  ".json": "application/json",
+};
+
+function startStaticServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const reqPath = (req.url || "/").split("?")[0];
+      let target = path.join(distDir, reqPath === "/" ? "index.html" : reqPath);
+      if (fs.existsSync(target) && fs.statSync(target).isDirectory()) {
+        target = path.join(target, "index.html");
+      } else if (!fs.existsSync(target) && !path.extname(target)) {
+        target = path.join(distDir, reqPath, "index.html");
+      }
+
+      if (!fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+        const nf = path.join(distDir, "404.html");
+        res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+        res.end(fs.existsSync(nf) ? fs.readFileSync(nf) : "Not Found");
+        return;
+      }
+
+      const ext = path.extname(target);
+      res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
+      res.end(fs.readFileSync(target));
+    });
+    server.listen(0, "127.0.0.1", () => {
+      const addr = server.address();
+      resolve({ server, baseUrl: `http://127.0.0.1:${addr.port}` });
+    });
+  });
+}
+
+function stripTags(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function runTests() {
+  assert.ok(fs.existsSync(distDir), "dist/ directory must exist. Run npm run build first.");
+  const robotsPath = path.join(distDir, "robots.txt");
+  const sitemapPath = path.join(distDir, "sitemap.xml");
+  assert.ok(fs.existsSync(robotsPath), "dist/robots.txt missing");
+  assert.ok(fs.existsSync(sitemapPath), "dist/sitemap.xml missing");
+
+  const robotsTxt = fs.readFileSync(robotsPath, "utf-8");
+  assert.match(robotsTxt, /Sitemap:\s*https:\/\/www\.quantzenpqc\.com\/sitemap\.xml/);
+
+  const sitemapXml = fs.readFileSync(sitemapPath, "utf-8");
+  const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(
+    locs.length,
+    ROUTE_META.filter((r) => !r.noindex).length,
+    "sitemap.xml URL count must match indexable ROUTE_META count"
+  );
+
+  const { server, baseUrl } = await startStaticServer();
+  const seenTitles = new Map();
+  const seenDescs = new Map();
+  const knownRoutes = new Set(ROUTE_META.map((r) => r.path));
+  let brokenLinks = [];
+
+  try {
+    // 1. Verify every sitemap URL returns HTTP 200 and meets technical SEO invariants
+    for (const loc of locs) {
+      const urlObj = new URL(loc);
+      assert.equal(`${urlObj.protocol}//${urlObj.host}`, SITE_CONFIG.domain, `Invalid sitemap host: ${loc}`);
+      const pathname = urlObj.pathname === "/" ? "/" : urlObj.pathname.replace(/\/+$/, "");
+
+      const resp = await fetch(`${baseUrl}${pathname}`);
+      assert.equal(resp.status, 200, `Expected HTTP 200 for ${pathname}, got ${resp.status}`);
+      const html = await resp.text();
+
+      const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/);
+      assert.ok(titleMatch && titleMatch[1].trim().length > 10, `Missing/short title on ${pathname}`);
+      const title = titleMatch[1].trim();
+      assert.ok(!seenTitles.has(title), `Duplicate title "${title}" on ${pathname} and ${seenTitles.get(title)}`);
+      seenTitles.set(title, pathname);
+
+      const descMatch = html.match(/<meta\s+name="description"\s+content="([\s\S]*?)"\s*\/>/);
+      assert.ok(descMatch && descMatch[1].trim().length > 40, `Missing/short meta description on ${pathname}`);
+      const desc = descMatch[1].trim();
+      assert.ok(!seenDescs.has(desc), `Duplicate meta description on ${pathname} and ${seenDescs.get(desc)}`);
+      seenDescs.set(desc, pathname);
+
+      const canonMatch = html.match(/<link\s+rel="canonical"\s+href="([\s\S]*?)"\s*\/>/);
+      assert.ok(canonMatch && canonMatch[1] === loc, `Canonical mismatch on ${pathname}: got ${canonMatch?.[1]} expected ${loc}`);
+
+      const robotsMatch = html.match(/<meta\s+name="robots"\s+content="([\s\S]*?)"\s*\/>/);
+      assert.ok(robotsMatch && robotsMatch[1].includes("index"), `Unexpected noindex on ${pathname}`);
+
+      // Verify crawlable body content inside #root
+      const rootSplit = html.split('<div id="root">')[1] || "";
+      const visibleWords = stripTags(rootSplit).split(" ").filter(Boolean);
+      assert.ok(visibleWords.length >= 120, `Thin SSR content (${visibleWords.length} words) on ${pathname}`);
+
+      // Verify single H1 in SSR output
+      const h1Matches = [...rootSplit.matchAll(/<h1[\s>]/gi)];
+      assert.equal(h1Matches.length, 1, `Expected exactly 1 <h1> on ${pathname}, found ${h1Matches.length}`);
+
+      // Verify JSON-LD parses cleanly
+      const jsonLdMatches = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+      assert.ok(jsonLdMatches.length >= 3, `Expected JSON-LD schemas on ${pathname}`);
+      for (const m of jsonLdMatches) {
+        JSON.parse(m[1]);
+      }
+
+      // Verify no unverified certification claim or confidential markers leak into HTML
+      assert.ok(
+        !/ISO 9001 and ISO 27001 certifications/i.test(html),
+        `Unverified ISO 27001 certification claim found on ${pathname}`
+      );
+      assert.ok(!/Nayak Credit|Pre-Seed|Sun Icon Ventures/i.test(html), `Confidential fundraising/contract text leaked on ${pathname}`);
+
+      // Check internal <a href="..."> links inside rendered HTML
+      const hrefs = [...rootSplit.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)/gi)].map((m) => m[1]);
+      for (const href of hrefs) {
+        const cleanHref = href === "/" ? "/" : href.replace(/\/+$/, "");
+        if (!knownRoutes.has(cleanHref)) {
+          brokenLinks.push({ from: pathname, to: cleanHref });
+        }
+      }
+
+      // Check local image src="/..." assets exist in dist/
+      const imgSrcs = [...rootSplit.matchAll(/<img\b[^>]*\bsrc="(\/[^"#?]*)/gi)].map((m) => m[1]);
+      for (const src of imgSrcs) {
+        const assetPath = path.join(distDir, src.replace(/^\/+/, ""));
+        assert.ok(fs.existsSync(assetPath), `Missing image asset ${src} referenced on ${pathname}`);
+      }
+    }
+
+    assert.equal(brokenLinks.length, 0, `Broken internal links found: ${JSON.stringify(brokenLinks)}`);
+
+    // 2. Verify unknown routes return HTTP 404 + noindex (no Soft 404)
+    const nfResp = await fetch(`${baseUrl}/this-route-does-not-exist-seo-qa`);
+    assert.equal(nfResp.status, 404, `Expected HTTP 404 for unknown route, got ${nfResp.status}`);
+    const nfHtml = await nfResp.text();
+    assert.match(nfHtml, /<meta\s+name="robots"\s+content="noindex,\s*nofollow"/);
+
+    // 3. Verify contact form markup remains functional on /contact
+    const contactHtml = fs.readFileSync(path.join(distDir, "contact", "index.html"), "utf-8");
+    assert.match(contactHtml, /id="contact-org"/);
+    assert.match(contactHtml, /id="contact-email"/);
+    assert.match(contactHtml, /id="contact-interest"/);
+
+    console.log(`[seo-audit-test] PASS: Verified ${locs.length} canonical routes (HTTP 200), unique titles/descriptions, JSON-LD, internal links, 404 handling, and content compliance.`);
+  } finally {
+    server.close();
+  }
+}
+
+runTests().catch((err) => {
+  console.error("[seo-audit-test] FAIL:", err);
+  process.exit(1);
+});

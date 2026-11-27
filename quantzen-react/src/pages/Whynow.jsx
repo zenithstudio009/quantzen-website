@@ -229,8 +229,11 @@ export default function WhyNow() {
   return (
     <>
       <PageMeta
-        title="Why Now"
-        description="Evidence-based quantum readiness timelines: RBI Q-SAFE, DPDP Rules May 2027, NSA CNSA 2.0, EU CRA Dec 2027, and NIST IR 8547."
+        path="/whynow"
+        title="Why Now: PQC Compliance Deadlines & HNDL Risk | QuantZen"
+        exactTitle={true}
+        description="Evidence-based quantum readiness timelines: RBI Q-SAFE, DPDP Rules May 2027, NSA CNSA 2.0, EU Cyber Resilience Act Dec 2027, and NIST IR 8547."
+        breadcrumbs={[{ name: "Why Now", path: "/whynow" }]}
       />
 
       <Section className="!bg-white relative overflow-hidden">

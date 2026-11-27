@@ -180,8 +180,11 @@ export default function UseCases() {
   return (
     <>
       <PageMeta
-        title="Use Cases"
-        description="Industry applications of QuantZen™ across banking & fintech, embedded IoT OEMs, cloud platforms, telecom, semiconductor advisory, and critical infrastructure."
+        path="/use-cases"
+        title="Post-Quantum Cybersecurity Use Cases by Sector | QuantZen"
+        exactTitle={true}
+        description="Industry applications of QuantZen across banking & fintech, embedded IoT OEMs, cloud platforms, telecom, semiconductor advisory, and critical infrastructure."
+        breadcrumbs={[{ name: "Use Cases", path: "/use-cases" }]}
       />
 
       <Section className="bg-white">
@@ -205,7 +208,7 @@ export default function UseCases() {
               from banking to silicon.
             </h1>
             <p className="mt-4.5 max-w-[700px] text-lg text-slate-600">
-              One sovereign Verify → Route → Prove architecture covering active software
+              One unified Verify → Route → Prove architecture covering active software
               capabilities today alongside clearly scoped 2027+ firmware and semiconductor
               advisory tracks.
             </p>

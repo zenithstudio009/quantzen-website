@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Mail } from "lucide-react";
+import { trackEvent } from "../lib/analytics";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
@@ -29,6 +30,7 @@ export default function NewsletterSection() {
 
       setStatus("success");
       setFeedback(data.message || "Subscribed successfully.");
+      trackEvent("newsletter_subscribe", { source: "intelligence_brief" });
       setEmail("");
     } catch (err) {
       setStatus("error");

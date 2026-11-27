@@ -436,8 +436,11 @@ export default function TermsOfUse() {
   return (
     <>
       <PageMeta
-        title="Terms of Use"
-        description="Terms of Use for www.quantzenpqc.com, operated by QuantNexus Technology Private Limited (CIN: U63999KA2026PTC222762)."
+        path="/termsofuse"
+        title="Terms of Use | QuantZen™ by QuantNexus"
+        exactTitle={true}
+        description="Website Terms of Use governing www.quantzenpqc.com, operated by QuantNexus Technology Private Limited."
+        breadcrumbs={[{ name: "Terms of Use", path: "/termsofuse" }]}
       />
 
       <Section className="!bg-white relative overflow-hidden">

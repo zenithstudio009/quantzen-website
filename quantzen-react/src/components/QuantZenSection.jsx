@@ -22,7 +22,7 @@ const keyPoints = [
   },
   {
     icon: <Landmark size={17} />,
-    title: "Air-Gapped & On-Premises Sovereignty",
+    title: "Air-Gapped & On-Premises Control",
     body: "Operates entirely inside client-controlled environments—ideal for offline banking setups and isolated OEM build pipelines with zero secret leakage.",
   },
   {
@@ -59,7 +59,7 @@ export default function QuantZenSection() {
             >
               Prove
             </span>{" "}
-            in one sovereign platform
+            in one unified platform
           </h2>
           <p className="mt-4.5 max-w-[660px] text-lg leading-relaxed text-gray-600">
             <QuantZenMark /> combines cryptographic intelligence, crypto-agile migration routing,

@@ -384,8 +384,11 @@ export default function PrivacyPolicy() {
   return (
     <>
       <PageMeta
-        title="Privacy Policy"
+        path="/privacypolicy"
+        title="Privacy Policy | QuantZen™ by QuantNexus"
+        exactTitle={true}
         description="Privacy Policy of QuantNexus Technology Private Limited (CIN: U63999KA2026PTC222762) for www.quantzenpqc.com."
+        breadcrumbs={[{ name: "Privacy Policy", path: "/privacypolicy" }]}
       />
 
       <Section className="!bg-white relative overflow-hidden">

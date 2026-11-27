@@ -11,7 +11,7 @@ const verifiedFactSheet = [
   ["Canonical Product", "QuantZen™"],
   ["Patent Filing", "Indian Patent Application No. 202641078837 (Patent Pending)"],
   ["Quality Certification", "ISO 9001:2015 (Certificate No. E20260852167, Audittech Certification Pvt. Ltd., valid through Aug 18, 2029)"],
-  ["Security & Recognition", "ISO 27001 aligned · DPIIT Startup Recognition · National Quantum Mission (NQM) aligned"],
+  ["Security & Recognition", "ISO 27001 aligned · DPIIT Startup Recognition (DIPP285619) · National Quantum Mission (NQM) aligned"],
   ["Headquarters", "HSR Layout, Bengaluru, Karnataka, India"],
   ["Press & Inquiries", "ashish.janghel@quantzenpqc.com · +91 8147875359"],
 ];
@@ -20,8 +20,11 @@ export default function Press() {
   return (
     <>
       <PageMeta
-        title="Press & Credentials"
-        description="Official QuantNexus Technology Private Limited press brief, corporate credentials, ISO 9001:2015 certification, and QuantZen™ patent notice."
+        path="/press"
+        title="Press Brief & Corporate Credentials | QuantNexus"
+        exactTitle={true}
+        description="Official QuantNexus Technology Private Limited press brief, corporate credentials, ISO 9001:2015 certification (E20260852167), DPIIT DIPP285619, and QuantZen patent notice."
+        breadcrumbs={[{ name: "Press & Credentials", path: "/press" }]}
       />
 
       <Section className="bg-white">
@@ -48,7 +51,7 @@ export default function Press() {
             <div className="mt-10 space-y-5 text-[15.5px] leading-[1.75] text-slate-700">
               <p>
                 QuantNexus Technology Private Limited (<span className="font-mono text-[14px]">CIN: U63999KA2026PTC222762</span>)
-                is building sovereign, indigenous cybersecurity infrastructure from Karnataka. Its
+                is building indigenous cybersecurity infrastructure from Karnataka. Its
                 flagship platform, <strong><QuantZenMark /></strong>, addresses both immediate application
                 and key-custody vulnerabilities and the multi-year transition to NIST-standardized
                 Post-Quantum Cryptography (ML-KEM, ML-DSA, and SLH-DSA).
@@ -79,7 +82,8 @@ export default function Press() {
               <p>
                 In August 2026, QuantNexus received ISO 9001:2015 certification (Certificate No.{" "}
                 <span className="font-mono text-[14px]">E20260852167</span>), reinforcing quality
-                governance alongside ISO 27001 alignment, DPIIT Startup Recognition, and Indian
+                governance alongside ISO 27001 alignment, DPIIT Startup Recognition (
+                <span className="font-mono text-[14px]">DIPP285619</span>), and Indian
                 Patent Application No. <span className="font-mono text-[14px]">202641078837</span>.
               </p>
             </div>

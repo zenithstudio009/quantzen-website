@@ -1,4 +1,19 @@
 import { Fragment, useEffect, useRef } from "react";
+import { Award, Code2, Laptop, Search, Server, Shield } from "lucide-react";
+
+const ICON_MAP = {
+  "ti-device-laptop": Laptop,
+  "ti-search": Search,
+  "ti-shield-lock": Shield,
+  "ti-certificate": Award,
+  "ti-code": Code2,
+  "ti-server": Server,
+};
+
+function DiagramNodeIcon({ name, highlight }) {
+  const Icon = ICON_MAP[name] || Shield;
+  return <Icon size={20} strokeWidth={2} color={highlight ? "#4B4FDB" : "#475569"} aria-hidden="true" />;
+}
 
 const defaultNodes = [
   { id: "assets", title: "Source, Binaries, Cloud & Firmware", detail: "6-lang AST · .so/.jar/.exe · AWS", label: "Inside your perimeter", icon: "ti-device-laptop", highlight: false },
@@ -306,7 +321,7 @@ export default function ArchDiagram({ nodes: nodesProp, eyebrow = "Platform arch
                   <span className="arch-index">{String(i + 1).padStart(2, "0")}</span>
                   {node.highlight && <span className="arch-badge">QuantZen™</span>}
                   <div className="arch-icon">
-                    <i className={`ti ${node.icon || "ti-shield-lock"}`} />
+                    <DiagramNodeIcon name={node.icon} highlight={node.highlight} />
                   </div>
                   <div className="arch-text-col">
                     <div className="arch-name" title={node.title}>

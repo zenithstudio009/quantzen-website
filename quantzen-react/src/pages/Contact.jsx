@@ -3,6 +3,7 @@ import PageMeta from "../components/PageMeta";
 import Button from "../components/Button";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
+import { trackEvent } from "../lib/analytics";
 
 const contactItems = [
   {
@@ -213,6 +214,7 @@ export default function Contact() {
 
       setSubmitted(true);
       setShowThankYou(true);
+      trackEvent("demo_request_submit", { interest_category: form.interest });
       setForm({
         organization: "",
         email: "",
@@ -231,8 +233,11 @@ export default function Contact() {
   return (
     <>
       <PageMeta
-        title="Contact"
-        description="Contact QuantNexus Technology Private Limited in HSR Layout, Bengaluru for QuantZen™ demos, pilots, CBOM assessments, and enterprise deployments."
+        path="/contact"
+        title="Request a Demo or Quantum Readiness Assessment | QuantZen"
+        exactTitle={true}
+        description="Contact QuantNexus Technology Private Limited in Bengaluru for QuantZen demos, private perimeter pilots, CBOM assessments, and enterprise PQC evaluations."
+        breadcrumbs={[{ name: "Contact", path: "/contact" }]}
       />
 
       <Section className="bg-white">

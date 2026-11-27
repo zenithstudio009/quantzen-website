@@ -16,10 +16,10 @@ const valueMissionCards = [
   },
   {
     title: "Core Positioning",
-    body: "An Indian deep-technology cybersecurity and post-quantum cryptography (PQC) innovation lab delivering sovereign Verify → Route → Prove infrastructure across hardware/firmware, cloud infrastructure, and applications.",
+    body: "An Indian deep-technology cybersecurity and post-quantum cryptography (PQC) innovation lab delivering unified Verify → Route → Prove infrastructure across hardware/firmware, cloud infrastructure, and applications.",
   },
   {
-    title: "Sovereign Operations",
+    title: "Private-Perimeter Operations",
     body: "Operates locally within client-controlled environments—including offline, air-gapped banking setups and isolated OEM build pipelines—without requiring rip-and-replace of existing systems.",
   },
 ];
@@ -37,8 +37,8 @@ const credentials = [
   },
   {
     label: "ISO 27001 & DPIIT",
-    value: "Information Security & Startup Recognition",
-    detail: "ISO 27001 aligned practices and DPIIT Startup Recognition",
+    value: "DPIIT Cert. No. DIPP285619",
+    detail: "Govt. of India DPIIT Startup Recognition (valid through June 2036) & ISO 27001-aligned ISMS controls",
   },
   {
     label: "Intellectual Property",
@@ -89,7 +89,7 @@ const disciplines = [
   },
   {
     code: "EV",
-    title: "Three-Layer Sovereign Assurance",
+    title: "Three-Layer Cryptographic Assurance",
     body: "SHA-256 hash-chained audit records, IBM Qiskit CRQC resource modeling, and 19-framework regulatory evidence running privately inside your perimeter.",
   },
 ];
@@ -113,8 +113,12 @@ export default function About() {
   return (
     <>
       <PageMeta
-        title="About QuantNexus"
-        description="About QuantNexus Technology Private Limited (CIN: U63999KA2026PTC222762), Bengaluru-based deep-tech cybersecurity company developing QuantZen™."
+        path="/about"
+        title="Post-Quantum Cryptography Company | QuantNexus Technology"
+        exactTitle={true}
+        description="About QuantNexus Technology Private Limited (CIN: U63999KA2026PTC222762), Bengaluru-based deep-tech cybersecurity company developing QuantZen."
+        breadcrumbs={[{ name: "About QuantNexus", path: "/about" }]}
+        schemaType="Person"
       />
 
       <Section className="bg-white">
@@ -150,7 +154,7 @@ export default function About() {
                     animation: "shimmer 3s linear infinite",
                   }}
                 >
-                  sovereign cybersecurity
+                  indigenous cybersecurity
                 </span>{" "}
                 infrastructure from Karnataka.
               </h1>
@@ -231,7 +235,11 @@ export default function About() {
                   <div className="mb-5 h-56 w-full overflow-hidden rounded-xl border border-slate-100 bg-slate-900">
                     <img
                       src={person.photo}
-                      alt={`${person.name} - ${person.role}`}
+                      alt={`${person.name}, ${person.role} at QuantNexus`}
+                      width="240"
+                      height="260"
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-top"
                     />
                   </div>
@@ -272,7 +280,7 @@ export default function About() {
                     animation: "shimmer 3s linear infinite",
                   }}
                 >
-                  sovereign platform
+                  unified platform
                 </span>
                 .
               </h2>

@@ -1,27 +1,5 @@
-import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { QuantZenMark } from "./QuantZenMark";
-
-const PI2 = Math.PI * 2;
-
-const ORBITS = [
-  { rx: 200, ry: 66, tilt: 0, spd: 0.0105, col: [56, 189, 248], label: "VERIFY" },
-  { rx: 240, ry: 80, tilt: 58, spd: 0.0078, col: [129, 140, 248], label: "ROUTE" },
-  { rx: 274, ry: 92, tilt: 116, spd: 0.0058, col: [52, 211, 153], label: "PROVE" },
-];
-
-const SHIELD_R = 46;
-
-function rgba(c, a) {
-  return `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-}
-
-function pt(rx, ry, deg, a) {
-  const t = (deg * Math.PI) / 180;
-  const lx = rx * Math.cos(a);
-  const ly = ry * Math.sin(a);
-  return [lx * Math.cos(t) - ly * Math.sin(t), lx * Math.sin(t) + ly * Math.cos(t)];
-}
 
 const FEATURE_CARDS = [
   {
@@ -53,7 +31,7 @@ const CREDENTIALS = [
   },
   {
     title: "National Quantum Mission Aligned",
-    sub: "Sovereign PQC Research",
+    sub: "Indigenous PQC Research",
   },
 ];
 
@@ -107,7 +85,7 @@ function Iso27001Badge() {
 
 function PatentPendingBadge() {
   return (
-    <div className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-amber-50/70 border border-amber-300/80 shadow-xs">
+    <div className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-amber-50/80 border border-amber-300/80 shadow-xs">
       <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <circle cx="20" cy="20" r="18" fill="#FFFBEB" stroke="#D97706" strokeWidth="1.8" />
         <circle cx="20" cy="20" r="14" stroke="#F59E0B" strokeWidth="1" strokeDasharray="2 2" />
@@ -179,13 +157,13 @@ function StatusCard() {
 
       <div style={styles.scGateway}>
         <div style={styles.scGatewayGlow} />
-        <p style={styles.scGatewayLabel}>SOVEREIGN CONTROL PLANE</p>
+        <p style={styles.scGatewayLabel}>PRIVATE CONTROL PLANE</p>
         <p style={styles.scGatewayTitle}>
           <span style={styles.scLiveDot} />
           Private Perimeter Ready
         </p>
         <p style={styles.scGatewayDesc}>
-          Operates locally inside air-gapped and private cloud environments—code, firmware binaries, and keys never leave your trust boundary.
+          Operates locally inside air-gapped and private cloud environments-code, firmware binaries, and keys never leave your trust boundary.
         </p>
       </div>
 
@@ -206,300 +184,33 @@ function StatusCard() {
 }
 
 export default function AnimatedHero() {
-  const canvasRef = useRef(null);
-  const stateRef = useRef(null);
-  const rafRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
-    const reduced =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const state = {
-      W: 0,
-      H: 0,
-      T: 0,
-      lanes: ORBITS.map(() => ({
-        packets: [
-          { a: Math.random() * PI2, trail: [] },
-          { a: Math.random() * PI2 + Math.PI, trail: [] },
-        ],
-      })),
-      pulses: [],
-      dust: Array.from({ length: 55 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        vx: (Math.random() - 0.5) * 0.00016,
-        vy: (Math.random() - 0.5) * 0.00016,
-        r: Math.random() * 0.85 + 0.25,
-        a: Math.random() * 0.13 + 0.04,
-        ph: Math.random() * PI2,
-        c: Math.random() < 0.5 ? [56, 189, 248] : [129, 140, 248],
-      })),
-    };
-    stateRef.current = state;
-
-    function resize() {
-      const el = canvas.parentElement;
-      state.W = canvas.width = el ? el.offsetWidth : window.innerWidth;
-      state.H = canvas.height = el ? el.offsetHeight : window.innerHeight;
-      state.lanes.forEach((l) => l.packets.forEach((pk) => (pk.trail = [])));
-    }
-    resize();
-
-    const cx = () => state.W * 0.5;
-    const cy = () => state.H * 0.36;
-
-    function drawBg() {
-      ctx.fillStyle = "#030712";
-      ctx.fillRect(0, 0, state.W, state.H);
-      const g = ctx.createRadialGradient(
-        cx(),
-        cy(),
-        0,
-        cx(),
-        cy(),
-        Math.min(state.W, state.H) * 0.6
-      );
-      g.addColorStop(0, "rgba(14,24,70,0.9)");
-      g.addColorStop(0.5, "rgba(7,14,40,0.5)");
-      g.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, state.W, state.H);
-    }
-
-    function drawDust() {
-      state.dust.forEach((p) => {
-        p.x = (p.x + p.vx + 1) % 1;
-        p.y = (p.y + p.vy + 1) % 1;
-        const f = 0.5 + 0.5 * Math.sin(state.T * 0.014 + p.ph);
-        ctx.save();
-        ctx.globalAlpha = p.a * f;
-        ctx.fillStyle = rgba(p.c, 1);
-        ctx.beginPath();
-        ctx.arc(p.x * state.W, p.y * state.H, p.r, 0, PI2);
-        ctx.fill();
-        ctx.restore();
-      });
-    }
-
-    function drawShield(x, y) {
-      const r = SHIELD_R + Math.sin(state.T * 0.02) * 2;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.strokeStyle = "rgba(186,230,253,0.28)";
-      ctx.lineWidth = 1;
-      for (let i = 0; i < 6; i++) {
-        const a0 = (i / 6) * PI2 + state.T * 0.0015;
-        const a1 = ((i + 1) / 6) * PI2 + state.T * 0.0015;
-        ctx.beginPath();
-        ctx.moveTo(r * Math.cos(a0), r * Math.sin(a0));
-        ctx.lineTo(r * Math.cos(a1), r * Math.sin(a1));
-        ctx.stroke();
-      }
-      ctx.strokeStyle = "rgba(56,189,248,0.14)";
-      ctx.beginPath();
-      for (let i = 0; i <= 6; i++) {
-        const a = (i / 6) * PI2 - state.T * 0.001;
-        const px = r * 0.7 * Math.cos(a);
-        const py = r * 0.7 * Math.sin(a);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function drawPulses(x, y) {
-      const pulses = state.pulses;
-      for (let i = pulses.length - 1; i >= 0; i--) {
-        const p = pulses[i];
-        const age = state.T - p.startT;
-        const life = 46;
-        if (age > life) {
-          pulses.splice(i, 1);
-          continue;
-        }
-        const f = age / life;
-        const r = SHIELD_R + f * 60;
-        ctx.save();
-        ctx.globalAlpha = (1 - f) * 0.55;
-        ctx.strokeStyle = rgba(p.col, 1);
-        ctx.lineWidth = 1.4 * (1 - f * 0.6);
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, PI2);
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
-
-    function drawOrbits() {
-      const x = cx(),
-        y = cy();
-      ORBITS.forEach((o, i) => {
-        const lane = state.lanes[i];
-
-        ctx.save();
-        ctx.strokeStyle = rgba(o.col, 0.1);
-        ctx.lineWidth = 0.6;
-        ctx.beginPath();
-        for (let j = 0; j <= 240; j++) {
-          const a = (j / 240) * PI2;
-          const [dx, dy] = pt(o.rx, o.ry, o.tilt, a);
-          if (j === 0) ctx.moveTo(x + dx, y + dy);
-          else ctx.lineTo(x + dx, y + dy);
-        }
-        ctx.closePath();
-        ctx.stroke();
-        ctx.restore();
-
-        lane.packets.forEach((pk) => {
-          const prevA = pk.a;
-          pk.a += o.spd;
-
-          const crossedTop = prevA % PI2 < Math.PI && pk.a % PI2 >= Math.PI;
-          if (crossedTop) state.pulses.push({ startT: state.T, col: o.col });
-
-          const [dx, dy] = pt(o.rx, o.ry, o.tilt, pk.a);
-          const ex = x + dx,
-            ey = y + dy;
-          pk.trail.push({ x: ex, y: ey });
-          if (pk.trail.length > 34) pk.trail.shift();
-
-          const len = pk.trail.length;
-          for (let j = 2; j < len; j++) {
-            const f = j / len;
-            ctx.save();
-            ctx.globalAlpha = f * f * 0.8;
-            ctx.strokeStyle = rgba(o.col, 1);
-            ctx.lineWidth = f * f * 2.6;
-            ctx.lineCap = "round";
-            ctx.beginPath();
-            ctx.moveTo(pk.trail[j - 1].x, pk.trail[j - 1].y);
-            ctx.lineTo(pk.trail[j].x, pk.trail[j].y);
-            ctx.stroke();
-            ctx.restore();
-          }
-
-          const hg = ctx.createRadialGradient(ex, ey, 0, ex, ey, 13);
-          hg.addColorStop(0, rgba(o.col, 0.5));
-          hg.addColorStop(1, "rgba(0,0,0,0)");
-          ctx.save();
-          ctx.fillStyle = hg;
-          ctx.beginPath();
-          ctx.arc(ex, ey, 13, 0, PI2);
-          ctx.fill();
-          ctx.restore();
-
-          ctx.save();
-          ctx.translate(ex, ey);
-          ctx.rotate(pk.a * 1.4);
-          const sg = ctx.createRadialGradient(-0.6, -0.6, 0, 0, 0, 4.5);
-          sg.addColorStop(0, "rgba(255,255,255,1)");
-          sg.addColorStop(0.55, rgba(o.col, 0.9));
-          sg.addColorStop(1, "rgba(0,0,0,0)");
-          ctx.fillStyle = sg;
-          ctx.fillRect(-3.1, -3.1, 6.2, 6.2);
-          ctx.restore();
-        });
-      });
-    }
-
-    function drawNucleus() {
-      const x = cx(),
-        y = cy();
-      const p = 1 + 0.04 * Math.sin(state.T * 0.03);
-
-      [
-        [160, 0.012],
-        [110, 0.022],
-        [70, 0.045],
-        [38, 0.1],
-        [18, 0.22],
-      ].forEach(([r, a]) => {
-        const g = ctx.createRadialGradient(x, y, 0, x, y, r * p);
-        g.addColorStop(0, `rgba(56,189,248,${a * 2})`);
-        g.addColorStop(0.5, `rgba(99,102,241,${a})`);
-        g.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.save();
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(x, y, r * p, 0, PI2);
-        ctx.fill();
-        ctx.restore();
-      });
-
-      drawPulses(x, y);
-      drawShield(x, y);
-
-      const cg = ctx.createRadialGradient(x - 3, y - 3, 0, x, y, 12 * p);
-      cg.addColorStop(0, "rgba(255,255,255,1)");
-      cg.addColorStop(0.3, "rgba(186,230,253,1)");
-      cg.addColorStop(0.7, "rgba(56,189,248,0.9)");
-      cg.addColorStop(1, "rgba(14,116,144,0.4)");
-      ctx.save();
-      ctx.fillStyle = cg;
-      ctx.beginPath();
-      ctx.arc(x, y, 12 * p, 0, PI2);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(186,230,253,0.22)";
-      ctx.lineWidth = 0.8;
-      ctx.beginPath();
-      ctx.arc(x, y, 20 * p, 0, PI2);
-      ctx.stroke();
-      ctx.restore();
-
-      ctx.save();
-      ctx.strokeStyle = "rgba(56,189,248,0.09)";
-      ctx.lineWidth = 0.5;
-      ctx.setLineDash([6, 20]);
-      ctx.lineDashOffset = -((state.T * 0.2) % 100);
-      ctx.beginPath();
-      ctx.arc(x, y, 310, 0, PI2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.restore();
-    }
-
-    function frame() {
-      state.T++;
-      drawBg();
-      drawDust();
-      drawOrbits();
-      drawNucleus();
-      rafRef.current = requestAnimationFrame(frame);
-    }
-
-    if (reduced) {
-      drawBg();
-      drawDust();
-      drawOrbits();
-      drawNucleus();
-    } else {
-      rafRef.current = requestAnimationFrame(frame);
-    }
-
-    const handleResize = () => resize();
-    window.addEventListener("resize", handleResize);
-
-    let ro;
-    if (window.ResizeObserver && canvas.parentElement) {
-      ro = new ResizeObserver(() => resize());
-      ro.observe(canvas.parentElement);
-    }
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      if (ro) ro.disconnect();
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, []);
-
   return (
     <div style={styles.wrapper}>
-      <canvas ref={canvasRef} style={styles.canvas} />
+      {/* Full-Section HQ Cybersecurity Background Illustration */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: "url('/hero-cyber-bg.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
+          backgroundRepeat: "no-repeat",
+          opacity: 0.34,
+          pointerEvents: "none",
+        }}
+      />
+      {/* Soft Light Readability Scrim */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(248,250,252,0.72) 50%, rgba(238,242,255,0.86) 100%)",
+          pointerEvents: "none",
+        }}
+      />
 
       <div style={styles.ui} className="hero-ui">
         <div style={styles.heroGrid} className="hero-grid">
@@ -507,7 +218,7 @@ export default function AnimatedHero() {
             <div style={styles.patent} className="hero-fade" data-delay="0">
               <span style={styles.pdot} className="pdot-anim" />
               <span style={styles.pt}>
-                Indian Patent Application No.: 202641078837 — Patent Pending
+                Indian Patent Application No.: 202641078837 - Patent Pending
               </span>
             </div>
 
@@ -523,8 +234,8 @@ export default function AnimatedHero() {
             </h1>
 
             <p style={styles.sub} className="hero-fade hero-sub" data-delay="2">
-              Developed by <strong style={{ color: "#e2e8f0" }}>QuantNexus Technology Private Limited</strong>,{" "}
-              <strong style={{ color: "#e2e8f0" }}><QuantZenMark /></strong> unifies cryptographic discovery (CBOM),
+              Developed by <strong style={{ color: "#0f172a" }}>QuantNexus Technology Private Limited</strong>,{" "}
+              <strong style={{ color: "#0f172a" }}><QuantZenMark tmClassName="text-indigo-600" /></strong> unifies cryptographic discovery (CBOM),
               fixed-buffer crypto-agility analysis, sandboxed NIST PQC migration, and 24/7 autonomous AI security verification across applications, cloud infrastructure, and embedded firmware-without replacing existing systems.
             </p>
 
@@ -544,7 +255,7 @@ export default function AnimatedHero() {
         </div>
 
         <div
-          className="hero-fade mb-6 rounded-2xl bg-white/95 border border-slate-200/80 shadow-[0_14px_40px_rgba(0,0,0,0.28)] p-5 text-left"
+          className="hero-fade mb-6 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_14px_40px_rgba(15,23,42,0.08)] p-5 text-left"
           data-delay="4"
         >
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-200/90">
@@ -559,7 +270,7 @@ export default function AnimatedHero() {
                   QuantNexus Technology Private Limited
                 </p>
                 <p className="text-[11px] font-mono text-slate-500 m-0 mt-0.5">
-                  CIN: U63999KA2026PTC222762 · Sovereign PQC &amp; Agentic AI
+                  CIN: U63999KA2026PTC222762 · Indigenous PQC &amp; Agentic AI
                 </p>
               </div>
             </div>
@@ -575,7 +286,7 @@ export default function AnimatedHero() {
             {CREDENTIALS.map((cred) => (
               <div
                 key={cred.title}
-                className="flex flex-col justify-center rounded-xl bg-indigo-50/70 border border-indigo-200/60 px-3.5 py-2.5"
+                className="flex flex-col justify-center rounded-xl bg-indigo-50/75 border border-indigo-200/70 px-3.5 py-2.5"
               >
                 <span className="text-[12px] font-bold text-slate-900 leading-tight">
                   {cred.title}
@@ -645,12 +356,13 @@ export default function AnimatedHero() {
         }
         .hero-btn:hover {
           transform: translateY(-2px);
-          box-shadow: 0 14px 40px rgba(91,33,182,0.34), inset 0 1px 0 rgba(255,255,255,0.22);
+          box-shadow: 0 14px 34px rgba(79,70,229,0.28), inset 0 1px 0 rgba(255,255,255,0.22);
         }
         .hero-btn-ghost:hover {
           transform: translateY(-2px);
-          border-color: rgba(125,211,252,0.55) !important;
-          background: rgba(15,23,42,0.75) !important;
+          border-color: #4f46e5 !important;
+          color: #3730a3 !important;
+          background: #ffffff !important;
         }
         .hero-btn-arrow {
           display: inline-block;
@@ -665,8 +377,8 @@ export default function AnimatedHero() {
         }
         .hero-card:hover {
           transform: translateY(-4px);
-          border-color: rgba(56,189,248,0.35) !important;
-          box-shadow: 0 16px 40px rgba(56,189,248,0.12) !important;
+          border-color: rgba(79,70,229,0.35) !important;
+          box-shadow: 0 16px 36px rgba(79,70,229,0.12) !important;
         }
 
         .hero-feature-row {
@@ -709,7 +421,7 @@ const styles = {
   wrapper: {
     width: "100%",
     minHeight: "clamp(580px, 84vh, 780px)",
-    background: "#030712",
+    background: "#ffffff",
     position: "relative",
     overflow: "hidden",
     display: "flex",
@@ -717,13 +429,7 @@ const styles = {
     justifyContent: "center",
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Inter', sans-serif",
     paddingBottom: "clamp(48px, 7vw, 76px)",
-  },
-  canvas: {
-    position: "absolute",
-    inset: 0,
-    width: "100%",
-    height: "100%",
-    pointerEvents: "none",
+    borderBottom: "1px solid #e2e8f0",
   },
   ui: {
     position: "relative",
@@ -758,16 +464,16 @@ const styles = {
     alignItems: "center",
     gap: "8px",
     padding: "6px 14px",
-    border: "1px solid rgba(251,191,36,0.35)",
+    border: "1px solid rgba(217,119,6,0.35)",
     borderRadius: "100px",
     marginBottom: "22px",
-    background: "rgba(245,158,11,0.12)",
+    background: "rgba(254,243,199,0.85)",
   },
   pdot: {
     width: "6px",
     height: "6px",
     borderRadius: "50%",
-    background: "#fbbf24",
+    background: "#d97706",
     display: "inline-block",
     animation: "blink 2s ease-in-out infinite",
   },
@@ -776,23 +482,23 @@ const styles = {
     fontWeight: 700,
     letterSpacing: "0.09em",
     textTransform: "uppercase",
-    color: "#fde68a",
+    color: "#92400e",
   },
   h1: {
     fontSize: "clamp(28px, 4.1vw, 46px)",
     fontWeight: 800,
     lineHeight: 1.12,
     letterSpacing: "-0.03em",
-    color: "#f8fafc",
+    color: "#0f172a",
     margin: "0 0 20px 0",
   },
   gradientText: {
-    backgroundImage: "linear-gradient(135deg,#38bdf8,#818cf8,#34d399,#38bdf8)",
+    backgroundImage: "linear-gradient(135deg,#4f46e5,#0ea5e9,#0d9488,#4f46e5)",
     backgroundSize: "200% 100%",
   },
   sub: {
     fontSize: "clamp(14.5px, 1.6vw, 16px)",
-    color: "rgba(203,213,225,0.88)",
+    color: "#334155",
     lineHeight: 1.75,
     margin: "0 0 30px",
     maxWidth: "570px",
@@ -817,7 +523,7 @@ const styles = {
     letterSpacing: "0.01em",
     cursor: "pointer",
     border: "none",
-    boxShadow: "0 8px 28px rgba(79,70,229,0.34),inset 0 1px 0 rgba(255,255,255,0.18)",
+    boxShadow: "0 8px 24px rgba(79,70,229,0.28),inset 0 1px 0 rgba(255,255,255,0.18)",
     transition: "transform .2s ease,box-shadow .2s ease",
   },
   bs: {
@@ -826,52 +532,13 @@ const styles = {
     gap: "8px",
     padding: "12px 22px",
     borderRadius: "10px",
-    background: "rgba(15,23,42,0.55)",
-    border: "1px solid rgba(148,163,184,0.32)",
-    color: "#e2e8f0",
+    background: "rgba(255,255,255,0.92)",
+    border: "1px solid #cbd5e1",
+    color: "#1e293b",
     fontSize: "13.5px",
     fontWeight: 600,
     cursor: "pointer",
-    transition: "transform .2s ease,border-color .2s ease,background .2s ease",
-  },
-  credBar: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "16px",
-    flexWrap: "wrap",
-    padding: "14px 20px",
-    marginBottom: "22px",
-    borderRadius: "16px",
-    background: "rgba(255,255,255,0.96)",
-    border: "1px solid rgba(148,163,184,0.22)",
-    boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
-  },
-  credBrand: {
-    display: "flex",
-    alignItems: "center",
-    gap: "10px",
-  },
-  credLogo: {
-    height: "36px",
-    width: "auto",
-    objectFit: "contain",
-  },
-  credPills: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "8px",
-    alignItems: "center",
-  },
-  credPill: {
-    fontSize: "11.5px",
-    fontWeight: 600,
-    color: "#1e293b",
-    background: "#eef2ff",
-    border: "1px solid rgba(99,102,241,0.22)",
-    padding: "5px 11px",
-    borderRadius: "999px",
-    whiteSpace: "nowrap",
+    transition: "transform .2s ease,border-color .2s ease,background .2s ease,color .2s ease",
   },
   cards: {
     display: "grid",
@@ -882,17 +549,17 @@ const styles = {
     borderRadius: "16px",
     padding: "20px 22px",
     textAlign: "left",
-    background: "rgba(15,23,42,0.7)",
-    border: "1px solid rgba(148,163,184,0.2)",
-    backdropFilter: "blur(12px)",
-    WebkitBackdropFilter: "blur(12px)",
-    boxShadow: "0 4px 20px rgba(0,0,0,0.25)",
+    background: "rgba(255,255,255,0.92)",
+    border: "1px solid #e2e8f0",
+    backdropFilter: "blur(10px)",
+    WebkitBackdropFilter: "blur(10px)",
+    boxShadow: "0 6px 22px rgba(15,23,42,0.06)",
     cursor: "default",
   },
   cardTitle: {
     fontSize: "15.5px",
     fontWeight: 700,
-    color: "#f1f5f9",
+    color: "#0f172a",
     margin: "0 0 8px",
     padding: 0,
     letterSpacing: "-0.01em",
@@ -900,7 +567,7 @@ const styles = {
   },
   cardDesc: {
     fontSize: "13px",
-    color: "rgba(203,213,225,0.82)",
+    color: "#475569",
     lineHeight: 1.6,
     margin: 0,
     padding: 0,
@@ -908,12 +575,12 @@ const styles = {
   statusCard: {
     width: "100%",
     maxWidth: "430px",
-    background: "#ffffff",
-    border: "1px solid rgba(91,33,182,0.12)",
+    background: "rgba(255,255,255,0.96)",
+    border: "1px solid rgba(99,102,241,0.18)",
     borderRadius: "24px",
     padding: "20px",
     textAlign: "left",
-    boxShadow: "0 20px 60px rgba(60,40,110,0.18)",
+    boxShadow: "0 20px 55px rgba(15,23,42,0.12)",
     display: "flex",
     flexDirection: "column",
     gap: "12px",

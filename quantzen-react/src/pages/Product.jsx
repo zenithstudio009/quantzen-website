@@ -237,8 +237,12 @@ export default function Product() {
   return (
     <>
       <PageMeta
-        title="Platform"
-        description="Explore QuantZen™ subsystems: 6-language CycloneDX CBOM discovery, fixed-buffer agility scoring, bubblewrap PQC migration, IBM Qiskit modeling, and 24/7 Autonomous Red Agent."
+        path="/product"
+        title="QuantZen Platform: Verify, Route & Prove Architecture"
+        exactTitle={true}
+        description="Explore QuantZen subsystems: 6-language CycloneDX CBOM discovery, fixed-buffer agility scoring, bubblewrap PQC migration, IBM Qiskit modeling, and 24/7 Autonomous Red Agent."
+        breadcrumbs={[{ name: "Platform", path: "/product" }]}
+        schemaType="SoftwareApplication"
       />
 
       <div className="relative overflow-hidden bg-[#07071a] py-16 px-6">
@@ -312,7 +316,7 @@ export default function Product() {
               >
                 Eight implemented subsystems
               </span>{" "}
-              in one sovereign engine
+              in one unified engine
             </h2>
             <p className="mt-3 max-w-[660px] text-[15.5px] leading-relaxed text-slate-600">
               Every module below is implemented and tested in software within <QuantZenMark />-operating

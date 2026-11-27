@@ -11,7 +11,7 @@ const deploymentModels = [
   },
   {
     title: "On-Premise",
-    body: "Deploy inside your own data centers with full sovereignty over keys, CBOMs, and audit logs.",
+    body: "Deploy inside your own data centers with full control over keys, CBOMs, and audit logs.",
     size: "col-span-2",
   },
   {
@@ -137,8 +137,11 @@ export default function Deployment() {
   return (
     <>
       <PageMeta
-        title="Deployment"
-        description="Deploy QuantZen™ in air-gapped banking setups, on-premises data centers, private cloud, Kubernetes, or sandboxed CI pipelines."
+        path="/deployment"
+        title="Air-Gapped & On-Premises PQC Deployment | QuantZen"
+        exactTitle={true}
+        description="Deploy QuantZen in air-gapped banking setups, on-premises data centers, private cloud, Kubernetes, or sandboxed CI pipelines with zero secret extraction."
+        breadcrumbs={[{ name: "Deployment", path: "/deployment" }]}
       />
       <Section className="relative overflow-hidden bg-white">
         <div className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full opacity-50" style={{ background: "radial-gradient(circle,rgba(196,181,253,.55),transparent 70%)", filter: "blur(72px)", animation: "blobPulse 7s ease-in-out infinite" }} />
@@ -147,7 +150,7 @@ export default function Deployment() {
         <Wrap className="relative z-10">
           <div className="mb-14 flex flex-col items-center text-center">
             <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
-              Sovereign Deployment
+              Private-Perimeter Deployment
             </span>
             <h1 className="mt-3.5 max-w-[760px] text-[34px] font-bold text-slate-900 max-[860px]:text-[27px]">
               Operates inside{" "}
