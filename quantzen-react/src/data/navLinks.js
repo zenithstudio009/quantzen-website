@@ -5,7 +5,5 @@ export const navLinks = [
   { path: "/security", label: "Security" },
   { path: "/use-cases", label: "Use Cases" },
   { path: "/deployment", label: "Deployment" },
-  // { path: "/press", label: "Press" }
-  // { path: "/about", label: "About" },
-  
+  { path: "/about", label: "About" },
 ];

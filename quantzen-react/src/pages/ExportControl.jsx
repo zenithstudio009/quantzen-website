@@ -6,9 +6,6 @@ import Section from "../components/Section";
 const INDIGO = "rgba(99,102,241,0.42)";
 const SKY = "rgba(186,230,253,0.9)";
 const INDIGO_SOLID = "rgba(99,102,241,1)";
-const SKY_SOLID = "rgba(56,131,217,1)";
-
-/* ---------- shared reveal hooks (same pattern as Security.jsx) ---------- */
 
 function useReveal() {
   const ref = useRef(null);
@@ -54,7 +51,7 @@ function useRevealList(count) {
       return io;
     });
     return () => observers.forEach((io) => io && io.disconnect());
-  }, []);
+  }, [count]);
   return [refs, visible];
 }
 
@@ -76,23 +73,11 @@ function SectionLabel({ children }) {
   );
 }
 
-/* ---------- icon set ---------- */
-
 function GlobeIcon({ color = "#fff" }) {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
       <circle cx="12" cy="12" r="8.5" stroke={color} strokeWidth="1.8" />
       <path d="M3.5 12h17M12 3.5c2.4 2.3 3.7 5.2 3.7 8.5s-1.3 6.2-3.7 8.5c-2.4-2.3-3.7-5.2-3.7-8.5S9.6 5.8 12 3.5z" stroke={color} strokeWidth="1.8" />
-    </svg>
-  );
-}
-
-function ClipboardCheckIcon({ color }) {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-      <rect x="5.5" y="4.5" width="13" height="16" rx="2" stroke={color} strokeWidth="1.8" />
-      <path d="M9 4.5V3.5a1.5 1.5 0 013 0v1M9 4.5a1.5 1.5 0 003 0" stroke={color} strokeWidth="1.8" />
-      <path d="M9 13l2 2 4-4.5" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -172,36 +157,34 @@ function MailIcon({ color }) {
   );
 }
 
-/* ---------- data ---------- */
-
 const complianceItems = [
   { icon: ScaleIcon, label: "Export regulations" },
   { icon: BanIcon, label: "Trade sanctions" },
   { icon: ImportIcon, label: "Import restrictions" },
-  { icon: TransferIcon, label: "Technology transfer regulations" },
+  { icon: TransferIcon, label: "Technology transfer rules" },
 ];
 
 const restrictedItems = [
-  "Exported in violation of applicable law.",
-  "Used by prohibited persons or entities.",
-  "Used for unlawful purposes.",
+  "Exported in violation of applicable Indian or destination-country law.",
+  "Used by prohibited persons or sanctioned entities.",
+  "Used for unlawful or unauthorized purposes.",
 ];
 
 const algorithms = [
   {
-    name: "ML-KEM",
+    name: "ML-KEM (FIPS 203)",
     tag: "Key encapsulation",
-    body: "Lattice-based key establishment standardized for post quantum confidentiality.",
+    body: "NIST-standardized module-lattice key encapsulation mechanism for post-quantum confidentiality.",
   },
   {
-    name: "ML-DSA",
+    name: "ML-DSA (FIPS 204)",
     tag: "Digital signatures",
-    body: "Lattice based signature scheme used to authenticate and sign requests.",
+    body: "NIST-standardized module-lattice digital signature algorithm for authentication and code/payload verification.",
   },
   {
-    name: "FALCON",
-    tag: "Digital signatures",
-    body: "Compact lattice based signature scheme, aligned with public post quantum standards.",
+    name: "SLH-DSA (FIPS 205)",
+    tag: "Hash-based signatures",
+    body: "Stateless hash-based signature standard offering conservative post-quantum assurance alongside lattice schemes.",
   },
 ];
 
@@ -210,8 +193,6 @@ const govItems = [
   { icon: StampIcon, label: "Export licensing" },
   { icon: BellIcon, label: "Regulatory notification" },
 ];
-
-/* ---------- page ---------- */
 
 export default function ExportControl() {
   const [introRef, introVisible] = useReveal();
@@ -222,9 +203,11 @@ export default function ExportControl() {
 
   return (
     <>
-      <PageMeta title="Export Control & Cryptography Notice" />
+      <PageMeta
+        title="Export Control & Cryptography Notice"
+        description="Export Control & Cryptography Compliance Notice for QuantZen™ by QuantNexus Technology Private Limited."
+      />
 
-      {/* ── Hero ── */}
       <Section className="!bg-white relative overflow-hidden">
         <div
           className="pointer-events-none absolute -top-[160px] left-1/2 -translate-x-1/2 w-[680px] h-[400px] rounded-full blur-[100px]"
@@ -253,29 +236,28 @@ export default function ExportControl() {
               >
                 crosses borders
               </span>{" "}
-              differently than software does.
+              differently than ordinary software.
             </h1>
-            <p className="mt-4.5 max-w-[680px] text-lg text-slate-500 leading-relaxed">
-              QuantZen™ develops software related to cryptographic technologies. Our
-              products, SDKs, technical documentation, and source code may be subject to
-              applicable export control and trade compliance laws in the jurisdictions
-              where we operate.
+            <p className="mt-4.5 max-w-[680px] text-lg text-slate-600 leading-relaxed">
+              QuantNexus Technology Private Limited develops QuantZen™ software incorporating
+              post-quantum cryptographic discovery, simulation, and migration capabilities.
+              Products and technical documentation may be subject to applicable export control
+              and trade compliance laws.
             </p>
           </div>
         </Wrap>
       </Section>
 
-      {/* ── Compliance ── */}
       <Section tight className="!bg-white">
         <Wrap>
           <div className="flex flex-col items-center text-center mb-9">
             <SectionLabel>Compliance</SectionLabel>
             <h2 className="max-w-[640px] text-[26px] max-[860px]:text-[22px] font-bold text-gray-950 leading-snug">
-              You're responsible for checking these first
+              Check local regulations before cross-border deployment
             </h2>
-            <p className="mt-2.5 max-w-[580px] text-[14.5px] text-slate-500 leading-relaxed">
-              Before downloading, accessing, or using QuantZen™ products, users are
-              responsible for complying with all applicable regulations below.
+            <p className="mt-2.5 max-w-[580px] text-[14.5px] text-slate-600 leading-relaxed">
+              Before deploying or transferring QuantZen™ software across jurisdictions, users
+              are responsible for complying with all applicable regulations below.
             </p>
           </div>
 
@@ -301,9 +283,7 @@ export default function ExportControl() {
                   >
                     <Icon color="#fff" />
                   </div>
-                  <span className="text-[13px] font-semibold text-gray-900 leading-snug break-words">
-                    {c.label}
-                  </span>
+                  <span className="text-[13px] font-semibold text-gray-900 leading-snug break-words">{c.label}</span>
                 </div>
               );
             })}
@@ -311,12 +291,7 @@ export default function ExportControl() {
         </Wrap>
       </Section>
 
-      {/* ── Restricted use ── */}
       <Section className="!bg-white relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute top-[8%] left-[-160px] w-[380px] h-[380px] rounded-full blur-[110px]"
-          style={{ background: `radial-gradient(circle, ${INDIGO} 0%, transparent 70%)` }}
-        />
         <Wrap className="relative">
           <div
             ref={restrRef}
@@ -335,11 +310,9 @@ export default function ExportControl() {
               </div>
               <h2 className="text-[18px] font-bold text-gray-950">Restricted use</h2>
             </div>
-            <p className="text-[13.5px] text-gray-600 leading-[1.6] mb-5">
-              QuantZen™ software may not be:
-            </p>
+            <p className="text-[13.5px] text-gray-600 leading-[1.6] mb-5">QuantZen™ software may not be:</p>
             <div className="grid grid-cols-3 gap-4 max-[720px]:grid-cols-1">
-              {restrictedItems.map((it, i) => (
+              {restrictedItems.map((it) => (
                 <div
                   key={it}
                   className="rounded-xl bg-white p-4 flex items-start gap-2.5"
@@ -354,7 +327,6 @@ export default function ExportControl() {
         </Wrap>
       </Section>
 
-      {/* ── Cryptographic technologies ── */}
       <Section className="!bg-white relative overflow-hidden">
         <div
           className="absolute inset-0"
@@ -362,9 +334,9 @@ export default function ExportControl() {
         />
         <Wrap className="relative">
           <div className="flex flex-col items-center text-center mb-12">
-            <SectionLabel>Cryptographic technologies</SectionLabel>
+            <SectionLabel>Cryptographic standards</SectionLabel>
             <h2 className="max-w-[760px] text-[34px] max-[860px]:text-[27px] font-bold text-gray-950 leading-snug">
-              Built on public{" "}
+              Built on standardized{" "}
               <span
                 className="bg-clip-text text-transparent"
                 style={{
@@ -373,14 +345,13 @@ export default function ExportControl() {
                   animation: "shimmer 3s linear infinite",
                 }}
               >
-                post-quantum
+                NIST post-quantum
               </span>{" "}
-              standards.
+              schemes.
             </h2>
-            <p className="mt-3.5 max-w-[600px] text-[15px] text-slate-500 leading-relaxed">
-              QuantZen™ incorporates modern cryptographic technologies aligned with
-              publicly available standards. Use of these technologies may be regulated
-              in certain jurisdictions.
+            <p className="mt-3.5 max-w-[600px] text-[15px] text-slate-600 leading-relaxed">
+              QuantZen™ supports publicly standardized algorithms whose cross-border use may be
+              subject to national cryptographic import/export rules.
             </p>
           </div>
 
@@ -425,7 +396,6 @@ export default function ExportControl() {
         </Wrap>
       </Section>
 
-      {/* ── Government restrictions ── */}
       <Section tight className="!bg-white">
         <Wrap>
           <div
@@ -449,9 +419,8 @@ export default function ExportControl() {
               <div>
                 <h2 className="text-[17px] font-bold text-gray-950 mb-1.5">Government restrictions</h2>
                 <p className="text-[13.5px] text-gray-600 leading-[1.7]">
-                  Certain countries may require the following before cryptographic
-                  software can be used. Users are responsible for determining
-                  applicable legal requirements.
+                  Certain jurisdictions may require approvals or notifications before cryptographic
+                  software can be imported or deployed. Users are responsible for local compliance.
                 </p>
               </div>
             </div>
@@ -477,7 +446,6 @@ export default function ExportControl() {
         </Wrap>
       </Section>
 
-      {/* ── Contact ── */}
       <Section className="!bg-white">
         <Wrap>
           <div
@@ -494,14 +462,14 @@ export default function ExportControl() {
               <MailIcon color="#fff" />
             </div>
             <h2 className="text-[19px] font-bold text-white mb-1.5">Export or compliance questions?</h2>
-            <p className="text-[13.5px] text-white/85 leading-[1.6] mb-5">
-              Reach out and we'll help point you in the right direction.
+            <p className="text-[13.5px] text-white/90 leading-[1.6] mb-5">
+              Reach out to QuantNexus Technology Private Limited and we will help direct your inquiry.
             </p>
             <a
-              href="mailto:support@quantzenpqc.com"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-[10px] text-[13.5px] font-semibold text-indigo-700 transition-transform duration-200 hover:-translate-y-[1px]"
+              href="mailto:ashish.janghel@quantzenpqc.com"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-[10px] text-[13.5px] font-semibold text-indigo-700 transition-transform duration-200 hover:-translate-y-[1px] no-underline"
             >
-              support@quantzenpqc.com
+              ashish.janghel@quantzenpqc.com
             </a>
           </div>
         </Wrap>

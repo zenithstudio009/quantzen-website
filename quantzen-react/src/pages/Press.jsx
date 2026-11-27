@@ -1,109 +1,118 @@
 import PageMeta from "../components/PageMeta";
-import Eyebrow from "../components/Eyebrow";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
+import CtaBand from "../components/CtaBand";
+
+const verifiedFactSheet = [
+  ["Company", "QuantNexus Technology Private Limited"],
+  ["CIN", "U63999KA2026PTC222762"],
+  ["GSTIN", "29AABCQ2904R1ZX"],
+  ["Canonical Product", "QuantZen™"],
+  ["Patent Filing", "Indian Patent Application No. 202641078837 (Patent Pending)"],
+  ["Quality Certification", "ISO 9001:2015 (Certificate No. E20260852167, Audittech Certification Pvt. Ltd., valid through Aug 18, 2029)"],
+  ["Security & Recognition", "ISO 27001 aligned · DPIIT Startup Recognition · National Quantum Mission (NQM) aligned"],
+  ["Headquarters", "HSR Layout, Bengaluru, Karnataka, India"],
+  ["Press & Inquiries", "ashish.janghel@quantzenpqc.com · +91 8147875359"],
+];
 
 export default function Press() {
   return (
     <>
-      <PageMeta title="Press" />
+      <PageMeta
+        title="Press & Credentials"
+        description="Official QuantNexus Technology Private Limited press brief, corporate credentials, ISO 9001:2015 certification, and QuantZen™ patent notice."
+      />
 
       <Section className="bg-white">
         <Wrap>
-          <div className="mx-auto max-w-[820px] bg-white px-6 py-14 sm:px-10">
-            {/* Masthead */}
-            <div className="flex items-center justify-between border-b border-slate-200 pb-5">
+          <div className="mx-auto max-w-[840px] bg-white px-4 py-8 sm:px-10">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-5">
               <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
-              Press release
-            </span>
-             
+                Official Press Brief &amp; Corporate Credentials
+              </span>
+              <span className="rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1 font-mono text-[10.5px] font-semibold text-indigo-700">
+                PATENT PENDING · 202641078837
+              </span>
             </div>
 
-            {/* Headline */}
-            <h1 className="mt-8 max-w-[760px] text-[32px] font-semibold leading-[1.2] tracking-tight text-slate-900 sm:text-[38px]">
-              QuantZen™ Announces Patent Pending Post Quantum Security
-              Platform for API Driven Infrastructure
+            <h1 className="mt-8 max-w-[780px] text-[30px] font-semibold leading-[1.2] tracking-tight text-slate-900 sm:text-[38px]">
+              QuantNexus Advances QuantZen™: The Post-Quantum Cryptography and Autonomous AI Intelligence Cybersecurity Platform
             </h1>
-            <p className="mt-4 max-w-[680px] text-[17px] leading-relaxed text-slate-500">
-              Company files an Indian patent application for a middleware
-              approach that protects API communications against quantum era
-              threats without replacing existing infrastructure.
+            <p className="mt-4 max-w-[700px] text-[17px] leading-relaxed text-slate-600">
+              Headquartered in Bengaluru, India, QuantNexus Technology Private Limited pairs
+              ISO 9001:2015 certified engineering processes with a unified Verify → Route → Prove
+              platform built for banking, fintech, embedded OEM, and critical infrastructure environments.
             </p>
 
-            {/* Body */}
             <div className="mt-10 space-y-5 text-[15.5px] leading-[1.75] text-slate-700">
               <p>
-                QuantZen™ today announced the launch of its patent pending
-                platform for post-quantum cryptographic protection of
-                API driven digital communication networks, and confirmed the
-                filing of an Indian patent application covering its core
-                technology.
+                QuantNexus Technology Private Limited (<span className="font-mono text-[14px]">CIN: U63999KA2026PTC222762</span>)
+                is building sovereign, indigenous cybersecurity infrastructure from Karnataka. Its
+                flagship platform, <strong>QuantZen™</strong>, addresses both immediate application
+                and key-custody vulnerabilities and the multi-year transition to NIST-standardized
+                Post-Quantum Cryptography (ML-KEM, ML-DSA, and SLH-DSA).
               </p>
               <p>
-                As organizations across banking, payments, telecommunications,
-                and government move critical operations onto API driven
-                infrastructure, the cryptography securing those communications
-                faces an approaching threat. Public key algorithms such as RSA
-                and elliptic curve cryptography the foundation of
-                today&rsquo;s transport security are vulnerable to future
-                quantum computers. Adversaries are already understood to be
-                conducting &ldquo;harvest now, decrypt later&rdquo;
-                operations, capturing encrypted traffic today to decrypt once
-                quantum capability matures.
+                Rather than restricting security to surface-level certificate checks, QuantZen™
+                executes inside client-controlled and air-gapped perimeters: generating CycloneDX
+                Cryptographic Bills of Materials (CBOM) across 6 programming languages, compiled
+                binaries, 11 AWS cloud services, and live Linux eBPF wire traffic.
               </p>
 
-              {/* Pull quote */}
               <div className="my-8 rounded-r-lg border-l-[3px] border-indigo-500 bg-sky-50/70 py-5 pl-6 pr-5">
-                <p className="text-[19px] font-medium italic leading-snug text-slate-800">
-                  &ldquo;Securing the post quantum transition cannot require
-                  every institution to rebuild its infrastructure. QuantZen
-                  protects the API traffic organizations already run, today,
-                  and gives them the agility to evolve as standards
-                  advance.&rdquo;
+                <p className="text-[18px] font-medium italic leading-snug text-slate-800">
+                  &ldquo;Regulatory deadlines such as RBI Q-SAFE, DPDP Rules, NSA CNSA 2.0, and the
+                  EU Cyber Resilience Act demand proof, not guesswork. QuantZen™ gives institutions
+                  full visibility into cryptographic debt and a sandboxed, non-disruptive path to
+                  quantum-safe assurance.&rdquo;
                 </p>
               </div>
 
               <p>
-                The QuantZen platform operates as a middleware security layer
-                at the API boundary. It intercepts API requests, applies
-                NIST standardized post quantum key establishment and digital
-                signatures, verifies authenticity and integrity before
-                requests reach backend systems, and records a tamper evident
-                audit trail all without modifying applications or API
-                gateways.
+                QuantZen™ includes fixed-buffer crypto-agility analysis (<span className="font-mono text-[14px]">/cbom/agility</span>),
+                secret custody provenance (<span className="font-mono text-[14px]">/cbom/provenance</span>),
+                fail-closed <span className="font-mono text-[14px]">bubblewrap</span> migration sandboxes,
+                IBM Qiskit resource estimation, a 24/7 SSRF-safe Autonomous Red Agent, and SHA-256
+                hash-chained audit trails across 19 regulatory frameworks.
               </p>
               <p>
-                The company&rsquo;s patent pending approach emphasizes four
-                capabilities its filing identifies as distinguishing:
-                quantum aware threat detection, ephemeral key handling with no
-                persistent storage, hybrid integration of post quantum
-                cryptography with quantum key distribution, and immutable
-                audit logging for regulated industries.
-              </p>
-              <p>
-                QuantZen&rsquo;s mission is to secure the world&rsquo;s
-                digital communications against quantum threats by making
-                post quantum protection deployable without disruption 
-                establishing a durable trust layer for the API driven systems
-                that critical industries depend on.
-              </p>
-              <p>
-                QuantZen is engaging with banks, telecom operators,
-                enterprises, and technology partners on demonstrations and
-                pilot programs. Organizations interested in participating can
-                contact the company through its website.
+                In August 2026, QuantNexus received ISO 9001:2015 certification (Certificate No.{" "}
+                <span className="font-mono text-[14px]">E20260852167</span>), reinforcing quality
+                governance alongside ISO 27001 alignment, DPIIT Startup Recognition, and Indian
+                Patent Application No. <span className="font-mono text-[14px]">202641078837</span>.
               </p>
             </div>
 
-            {/* Footer note */}
-            <div className="mt-10 flex items-start gap-2.5 border-t border-slate-200 pt-5">
-              <span className="mt-1 inline-flex shrink-0 items-center rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 font-mono text-[10.5px] tracking-[0.05em] text-indigo-600">
-                PATENT PENDING
-              </span>
-              <p className="font-mono text-[12px] leading-relaxed text-slate-400">
-                Indian patent application filed. This release describes the
-                company&rsquo;s technology and product direction.
-              </p>
+            <div className="mt-12">
+              <h2 className="mb-4 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-indigo-600">
+                Verified Corporate Fact Sheet
+              </h2>
+              <div className="rounded-2xl overflow-hidden border border-indigo-100">
+                {verifiedFactSheet.map(([label, value], i) => (
+                  <div
+                    key={label}
+                    className="flex flex-wrap gap-1 sm:gap-6 px-5 py-3.5 text-[13.5px]"
+                    style={{
+                      background: i % 2 === 0 ? "rgba(99,102,241,0.035)" : "#ffffff",
+                      borderTop: i === 0 ? "none" : "1px solid rgba(99,102,241,0.08)",
+                    }}
+                  >
+                    <span className="w-full sm:w-[190px] shrink-0 font-semibold text-slate-900">
+                      {label}
+                    </span>
+                    <span className="text-slate-600 break-words flex-1">{value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-14">
+              <CtaBand
+                eyebrow="Media & Institutional Inquiries"
+                heading="Request official credentials or a technical briefing."
+                body="Reach our Bengaluru team directly for press kits, technical documentation, or pilot evaluations."
+                ctaLabel="Contact QuantNexus →"
+              />
             </div>
           </div>
         </Wrap>

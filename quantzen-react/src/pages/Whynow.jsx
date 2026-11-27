@@ -3,11 +3,11 @@ import PageMeta from "../components/PageMeta";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import AtomDivider from "../components/AtomDivider";
+
 const INDIGO = "rgba(99,102,241,0.42)";
 const SKY = "rgba(186,230,253,0.9)";
 const INDIGO_SOLID = "rgba(99,102,241,1)";
 const SKY_SOLID = "rgba(56,131,217,1)";
-
 
 function useReveal() {
   const ref = useRef(null);
@@ -53,7 +53,7 @@ function useRevealList(count) {
       return io;
     });
     return () => observers.forEach((io) => io && io.disconnect());
-  }, []);
+  }, [count]);
   return [refs, visible];
 }
 
@@ -90,15 +90,15 @@ function Shimmer({ children }) {
   );
 }
 
-
 const IconBank = (props) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
     <path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6" />
   </svg>
 );
-const IconTelecom = (props) => (
+const IconChip = (props) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M12 3v13M8.5 6a5 5 0 0 0 0 7M15.5 6a5 5 0 0 1 0 7M6 4a9 9 0 0 0 0 11M18 4a9 9 0 0 1 0 11M9 21h6l-3-5z" />
+    <rect x="6" y="6" width="12" height="12" rx="2" />
+    <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
   </svg>
 );
 const IconAlert = (props) => (
@@ -123,19 +123,85 @@ const IconGauge = (props) => (
 );
 
 const threatStats = [
-  { fig: "~0%", cap: "of the public web has deployed hybrid post quantum TLS certificates the most visible layer of migration has effectively not started.", src: "2026 scan of 32,011 domains", bg: "#F1ECFF", chip: "#E2D7FF", text: "#4338CA", icon: IconAlert },
-  { fig: "~60%", cap: "of security teams are already prototyping or evaluating post quantum cryptography intent is high, deployment is not.", src: "2025 survey, 3,100+ practitioners", bg: "#EAF1FF", chip: "#D7E4FF", text: "#1E3A8A", icon: IconGauge },
-  { fig: "5–15 yrs", cap: "is the realistic rip and replace migration time for a large institution longer than the deadlines now allow.", src: "Industry migration estimates", bg: "#E7FBF6", chip: "#D2F5EA", text: "#0F766E", icon: IconClock },
+  {
+    fig: "$22.68B",
+    cap: "projected global Post-Quantum Cryptography market by 2033 (42.33% CAGR from USD 1.35B in 2025) as regulated industries transition.",
+    src: "Grand View Research",
+    bg: "#F1ECFF",
+    chip: "#E2D7FF",
+    text: "#4338CA",
+    icon: IconGauge,
+  },
+  {
+    fig: "<10%",
+    cap: "of global organizations are prepared for quantum-safe cryptography today—leaving a critical execution gap between awareness and deployed CBOM + PQC.",
+    src: "Industry readiness warnings (Oct 2026)",
+    bg: "#EAF1FF",
+    chip: "#D7E4FF",
+    text: "#1E3A8A",
+    icon: IconAlert,
+  },
+  {
+    fig: "5–15 yrs",
+    cap: "is the typical manual rip-and-replace cycle across PKI, HSMs, APIs, and embedded firmware—longer than 2026–2030 mandates allow.",
+    src: "Enterprise migration timelines",
+    bg: "#E7FBF6",
+    chip: "#D2F5EA",
+    text: "#0F766E",
+    icon: IconClock,
+  },
 ];
 
 const deadlines = [
-  { date: "Sep 2026", jur: "Global", hot: true, title: "FIPS 140-2 modules sunset", body: "Legacy validated cryptographic modules begin to age out, pulling PQC forward in every regulated procurement." },
-  { date: "End 2026", jur: "European Union", hot: true, title: "Begin the transition", body: "The EU coordinated roadmap sets end 2026 to start transitioning; DORA adds binding crypto agility obligations for financial entities." },
-  { date: "Dec 2026", jur: "India", hot: true, title: "Cryptographic Bill of Materials due", body: "In scope organizations are expected to inventory their cryptography under the national quantum safe roadmap." },
-  { date: "Jan 2027", jur: "United States", hot: false, title: "CNSA 2.0 procurement gate", body: "National security and critical infrastructure suppliers must ship quantum safe capability or exit the bid." },
-  { date: "2028–29", jur: "India", hot: false, title: "Critical information infrastructure", body: "Critical systems targeted for migration; the RBI's readiness horizon frames the banking sector's timeline." },
-  { date: "2030", jur: "EU · US · UAE", hot: false, title: "High-risk systems quantum-safe", body: "EU critical infrastructure, US Executive Order 14412 key establishment, and UAE transition plan mandates converge on 2030." },
-  { date: "2031", jur: "United States", hot: false, title: "Digital signatures migrated", body: "EO 14412 extends the requirement to post quantum signatures for high impact and high value systems." },
+  {
+    date: "May 25, 2026",
+    jur: "India · RBI Q-SAFE",
+    hot: true,
+    title: "RBI approves Q-SAFE Expert Committee",
+    body: "The Reserve Bank of India established the Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) committee, including CBOM evaluation and financial readiness roadmaps.",
+  },
+  {
+    date: "Sept 11, 2026",
+    jur: "India · RBI & NQM",
+    hot: true,
+    title: "Payment systems quantum-proofing call",
+    body: "RBI leadership at Global Fintech Fest underscored that the time has come to quantum-proof India's payment systems, reinforced by India's ₹6,003.65 Cr National Quantum Mission.",
+  },
+  {
+    date: "Oct 27, 2026",
+    jur: "USA & Europe",
+    hot: true,
+    title: "NIST IR 8547 & European PQC roadmaps",
+    body: "NIST IR 8547 deprecates RSA and ECC after 2030 across all key sizes; Germany's BSI and the European Roadmap target high-risk system migration by 2030.",
+  },
+  {
+    date: "Jan 1, 2027",
+    jur: "United States",
+    hot: true,
+    title: "NSA CNSA 2.0 procurement gate",
+    body: "National Security Systems software, firmware, and hardware acquisition transitions begin CNSA 2.0 readiness gates, alongside France's 2027 security-certification requirement.",
+  },
+  {
+    date: "May 13, 2027",
+    jur: "India · DPDP Rules",
+    hot: false,
+    title: "DPDP Rules 2025 full enforcement",
+    body: "Mandatory security safeguards (encryption, key management, cryptographic hygiene) take full effect with statutory penalties up to ₹250 Cr for safeguard failures.",
+  },
+  {
+    date: "Dec 11, 2027",
+    jur: "European Union",
+    hot: false,
+    title: "EU Cyber Resilience Act (CRA) applicability",
+    body: "Products with digital elements must meet lifecycle vulnerability management, SBOM/CBOM transparency, and crypto-agility requirements across long device lifetimes.",
+  },
+  {
+    date: "2030–2031",
+    jur: "US · EU · UAE",
+    hot: false,
+    title: "Federal key establishment & signature mandates",
+    body: "US high-value assets must adopt PQC for key establishment by Dec 31, 2030 and digital signatures by Dec 31, 2031, aligning with UAE Encryption Policy & EU high-risk deadlines.",
+  },
 ];
 
 const deadlineTheme = {
@@ -143,17 +209,15 @@ const deadlineTheme = {
     badge: "linear-gradient(135deg, #6366F1 0%, #4F46E5 100%)",
     ring: "rgba(99,102,241,0.18)",
     chipText: "#4338CA",
-    dateText: "text-[#4338CA]",
   },
   later: {
     badge: "linear-gradient(135deg, #38BFE3 0%, #3B82F6 100%)",
     ring: "rgba(56,131,217,0.18)",
     chipText: "#1D4ED8",
-    dateText: "text-[#1D4ED8]",
   },
 };
 
-export default function WhyNoW() {
+export default function WhyNow() {
   const [heroRef, heroVisible] = useReveal();
   const [statsRef, statsVisible] = useReveal();
   const [timelineRef] = useReveal();
@@ -163,9 +227,11 @@ export default function WhyNoW() {
 
   return (
     <>
-      <PageMeta title="Why Now" />
+      <PageMeta
+        title="Why Now"
+        description="Evidence-based quantum readiness timelines: RBI Q-SAFE, DPDP Rules May 2027, NSA CNSA 2.0, EU CRA Dec 2027, and NIST IR 8547."
+      />
 
-      {/* ============ HERO ============ */}
       <Section className="!bg-white relative overflow-hidden">
         <div
           className="pointer-events-none absolute -top-[160px] left-1/2 -translate-x-1/2 w-[680px] max-[640px]:w-[420px] h-[400px] max-[640px]:h-[280px] rounded-full blur-[100px]"
@@ -181,77 +247,71 @@ export default function WhyNoW() {
               transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
             }}
           >
-            <SectionLabel>The case for acting now</SectionLabel>
-            <h1 className="max-w-[760px] text-[34px] max-[860px]:text-[27px] max-[420px]:text-[22px] font-bold text-gray-950 leading-snug">
-              The window to migrate is <Shimmer>already closing.</Shimmer>
+            <SectionLabel>Evidence-Based Quantum Readiness</SectionLabel>
+            <h1 className="max-w-[780px] text-[34px] max-[860px]:text-[27px] max-[420px]:text-[22px] font-bold text-gray-950 leading-snug">
+              Regulatory timelines are fixed. <Shimmer>Preparation starts now.</Shimmer>
             </h1>
-            <p className="mt-4.5 max-w-[680px] text-lg max-[420px]:text-[15px] text-slate-500 leading-relaxed">
-              Quantum computing won't wait for your upgrade cycle. Encrypted
-              banking and telecom data is being harvested today to be
-              decrypted later and the deadlines to become quantum safe are{" "}
-              <span className="font-semibold text-gray-800">
-                now fixed in regulation, not left to prediction.
+            <p className="mt-4.5 max-w-[700px] text-lg max-[420px]:text-[15px] text-slate-600 leading-relaxed">
+              Rather than relying on speculative countdown clocks, QuantZen™ separates
+              verifiable compliance mandates from CRQC hardware forecasts. Sensitive
+              banking, payment, and OEM data harvested today must be protected across{" "}
+              <span className="font-semibold text-gray-900">
+                multi-decade confidentiality horizons and concrete 2026–2031 transition gates.
               </span>
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <a
                 href="#deadlines"
-                className="rounded-full px-6 py-3 max-[420px]:px-4.5 max-[420px]:py-2.5 text-sm max-[420px]:text-[13px] font-semibold text-white transition hover:-translate-y-0.5"
+                className="rounded-full px-6 py-3 max-[420px]:px-4.5 max-[420px]:py-2.5 text-sm max-[420px]:text-[13px] font-semibold text-white transition hover:-translate-y-0.5 no-underline"
                 style={{ background: INDIGO_SOLID, boxShadow: "0 10px 26px rgba(99,102,241,0.3)" }}
               >
-                See the 2026–2030 deadlines
+                See Regulatory Mandates
               </a>
               <a
                 href="#gap"
-                className="rounded-full px-6 py-3 max-[420px]:px-4.5 max-[420px]:py-2.5 text-sm max-[420px]:text-[13px] font-semibold transition hover:-translate-y-0.5"
+                className="rounded-full px-6 py-3 max-[420px]:px-4.5 max-[420px]:py-2.5 text-sm max-[420px]:text-[13px] font-semibold transition hover:-translate-y-0.5 no-underline"
                 style={{ border: "1px solid rgba(99,102,241,0.25)", color: INDIGO_SOLID }}
               >
-                See the execution gap
+                See the Execution Gap
               </a>
             </div>
           </div>
 
-          {/* exposure-gap card */}
           <div
             className="relative max-w-[800px] mx-auto mt-14 rounded-[28px] p-6 sm:p-8 max-[380px]:p-4"
             style={{
               border: "1px solid rgba(99,102,241,0.12)",
-              background: `linear-gradient(165deg, rgba(186,230,253,0.14) 0%, #ffffff 40%)`,
+              background: "linear-gradient(165deg, rgba(186,230,253,0.14) 0%, #ffffff 40%)",
               boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 24px 60px rgba(99,102,241,0.1)",
               opacity: heroVisible ? 1 : 0,
               transform: heroVisible ? "translateY(0)" : "translateY(16px)",
               transition: "opacity 0.6s ease-out 0.15s, transform 0.6s ease-out 0.15s",
             }}
           >
-            {/* gap-head: title + badge, wraps to its own line instead of colliding */}
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
               <div className="text-[15px] sm:text-base max-[380px]:text-[13px] font-bold text-gray-950 leading-snug">
-                The harvest now, decrypt later exposure gap
+                Harvest Now, Decrypt Later (HNDL) Confidentiality Overlap
               </div>
               <div
                 className="text-[11px] max-[380px]:text-[10px] font-semibold tracking-wide whitespace-nowrap"
                 style={{ color: INDIGO_SOLID }}
               >
-                ≈ 15 YEARS OF EXPOSURE
+                MOSCA&rsquo;S RISK EQUATION
               </div>
             </div>
 
-            {/* axis: two normal-flow bands (grow in height if text wraps — can never overflow),
-                with a decorative hatch + CRQC marker layered on top, spanning both */}
             <div className="relative mt-9 pt-7 pb-8">
-              {/* CRQC callout, sits above the bands so it never overlaps their text */}
               <div className="absolute -top-1 flex -translate-x-1/2 flex-col items-center" style={{ left: "24%" }}>
                 <span
                   className="whitespace-nowrap rounded-full px-2.5 py-[3px] text-[10px] sm:text-[10.5px] max-[380px]:text-[9px] max-[380px]:px-2 font-semibold"
                   style={{ background: "rgba(99,102,241,0.1)", color: "#4338CA" }}
                 >
-                  CRQC window opens
+                  Migration Lead Time + Compliance Gates
                 </span>
               </div>
 
               <div className="relative flex flex-col gap-2.5">
-                {/* confidentiality band */}
                 <div
                   className="relative z-10 rounded-xl px-4 max-[380px]:px-3 py-2.5 max-[380px]:py-2 text-[12px] sm:text-[13px] max-[380px]:text-[10.5px] font-semibold leading-snug"
                   style={{
@@ -262,10 +322,9 @@ export default function WhyNoW() {
                     color: "#1D4ED8",
                   }}
                 >
-                  Your data must stay&nbsp;&nbsp;confidential → 2046
+                  Financial, KYC &amp; OEM data shelf-life → 10–20+ yrs
                 </div>
 
-                {/* threat band */}
                 <div
                   className="relative z-10 rounded-xl px-4 max-[380px]:px-3 py-2.5 max-[380px]:py-2 text-[12px] sm:text-[13px] max-[380px]:text-[10.5px] font-semibold leading-snug"
                   style={{
@@ -276,10 +335,9 @@ export default function WhyNoW() {
                     color: "#4338CA",
                   }}
                 >
-                  Quantum threat plausible → 2031+
+                  CRQC risk modeling + NIST 2030–2031 deprecation
                 </div>
 
-                {/* hatched exposure overlay — spans both bands via inset-y-0 on this relative wrapper */}
                 <div
                   className="pointer-events-none absolute inset-y-0 z-0 rounded-xl"
                   style={{
@@ -290,23 +348,19 @@ export default function WhyNoW() {
                       "repeating-linear-gradient(45deg, rgba(99,102,241,0.22) 0, rgba(99,102,241,0.22) 7px, transparent 7px, transparent 14px)",
                   }}
                 />
-
-                {/* CRQC vertical divider */}
-                <div className="pointer-events-none absolute -top-2  -bottom-2 z-0 w-0.5" style={{ left: "24%", background: INDIGO_SOLID }} />
+                <div className="pointer-events-none absolute -top-2 -bottom-2 z-0 w-0.5" style={{ left: "24%", background: INDIGO_SOLID }} />
               </div>
 
-              {/* harvested-today caption, below the bands so it never collides with band text */}
               <div className="mt-3 text-center">
                 <span className="text-[11px] sm:text-[11.5px] max-[380px]:text-[9.5px] font-medium" style={{ color: "#4338CA" }}>
-                  ↑ harvested today, decrypted once the window above opens
+                  ↑ Traffic captured today remains exposed when shelf-life exceeds migration + CRQC horizon
                 </span>
               </div>
             </div>
 
-            {/* ticks */}
             <div className="flex justify-between border-t border-gray-100 pt-3">
-              {["2025", "2030", "2035", "2040", "2045", "2050"].map((yr) => (
-                <span key={yr} className="text-[10px] sm:text-[11px] max-[380px]:text-[9px] text-gray-400 font-medium">
+              {["2026", "2027", "2030", "2035", "2040", "2045+"].map((yr) => (
+                <span key={yr} className="text-[10px] sm:text-[11px] max-[380px]:text-[9px] text-gray-500 font-medium">
                   {yr}
                 </span>
               ))}
@@ -314,23 +368,20 @@ export default function WhyNoW() {
           </div>
         </Wrap>
       </Section>
-       <AtomDivider from="#ffffff" to="#ffffff" />
 
-      {/* ============ THREAT ============ */}
+      <AtomDivider from="#ffffff" to="#ffffff" />
+
       <Section tight className="!bg-white" id="threat">
         <Wrap>
           <div className="flex flex-col items-center text-center mb-12">
-            <SectionLabel>The threat isn't future tense</SectionLabel>
+            <SectionLabel>Market &amp; Security Reality</SectionLabel>
             <h2 className="max-w-[760px] text-[34px] max-[860px]:text-[27px] max-[420px]:text-[22px] font-bold text-gray-950 leading-snug">
-              Adversaries are already <Shimmer>collecting what they can't yet read.</Shimmer>
+              Adversaries harvest today. <Shimmer>Manual migration takes too long.</Shimmer>
             </h2>
-            <p className="mt-4.5 max-w-[680px] text-lg max-[420px]:text-[15px] text-slate-500 leading-relaxed">
-              In a harvest now, decrypt later attack, encrypted payment, KYC
-              and identity traffic is captured today and stored until a
-              cryptographically relevant quantum computer can break it.
-              Because banking and telecom data stays sensitive for one to two
-              decades, data intercepted in 2026 is still exposed long after
-              the threat arrives.
+            <p className="mt-4.5 max-w-[680px] text-lg max-[420px]:text-[15px] text-slate-600 leading-relaxed">
+              In addition to active API and key-custody vulnerabilities, financial, telecom,
+              and embedded OEM data remains confidential for decades—making cryptographic
+              discovery and agility urgent today.
             </p>
           </div>
 
@@ -363,7 +414,7 @@ export default function WhyNoW() {
                   <p className="mt-3 text-[13px] leading-[1.65] text-gray-700 break-words">{s.cap}</p>
                   <span
                     className="mt-4 inline-flex w-fit max-w-full items-center rounded-full px-3 py-[4px] text-[10.5px] font-semibold break-words"
-                    style={{ background: "rgba(255,255,255,0.6)", color: s.text }}
+                    style={{ background: "rgba(255,255,255,0.65)", color: s.text }}
                   >
                     {s.src}
                   </span>
@@ -373,9 +424,9 @@ export default function WhyNoW() {
           </div>
         </Wrap>
       </Section>
-       <AtomDivider from="#ffffff" to="#ffffff" />
 
-      {/* ============ DEADLINES ============ */}
+      <AtomDivider from="#ffffff" to="#ffffff" />
+
       <Section className="!bg-white relative overflow-hidden" id="deadlines">
         <div
           className="pointer-events-none absolute top-[5%] right-[-140px] w-[400px] max-[640px]:w-[260px] h-[400px] max-[640px]:h-[260px] rounded-full blur-[110px]"
@@ -383,20 +434,19 @@ export default function WhyNoW() {
         />
         <Wrap className="relative">
           <div className="flex flex-col items-center text-center mb-12">
-            <SectionLabel>The 2026–2030 squeeze</SectionLabel>
+            <SectionLabel>Regulatory &amp; Standards Horizon</SectionLabel>
             <h2 className="max-w-[760px] text-[34px] max-[860px]:text-[27px] max-[420px]:text-[22px] font-bold text-gray-950 leading-snug">
-              The tightest run of <Shimmer>crypto deadlines</Shimmer> in history.
+              Global <Shimmer>compliance mandates</Shimmer> driving 2026–2031 action.
             </h2>
-            <p className="mt-4.5 max-w-[680px] text-lg max-[420px]:text-[15px] text-slate-500 leading-relaxed">
-              These milestones are dated and, increasingly, enforced through
-              procurement and supervision. For banking and telecom, "we'll
-              plan next year" stops being a defensible board answer in 2026.
+            <p className="mt-4.5 max-w-[680px] text-lg max-[420px]:text-[15px] text-slate-600 leading-relaxed">
+              Verified regulatory frameworks across India, the United States, the European Union,
+              and the UAE are establishing enforceable CBOM, cryptographic hygiene, and PQC gates.
             </p>
           </div>
 
           <div
             ref={timelineRef}
-            className="relative max-w-[700px] mx-auto rounded-[28px] p-8 max-[640px]:p-5 max-[380px]:p-4"
+            className="relative max-w-[740px] mx-auto rounded-[28px] p-8 max-[640px]:p-5 max-[380px]:p-4"
             style={{
               border: "1px solid rgba(99,102,241,0.12)",
               background: "linear-gradient(165deg, rgba(186,230,253,0.12) 0%, #ffffff 35%)",
@@ -466,8 +516,9 @@ export default function WhyNoW() {
           </div>
         </Wrap>
       </Section>
-         <AtomDivider from="#ffffff" to="#ffffff" />
-      {/* ============ THE GAP ============ */}
+
+      <AtomDivider from="#ffffff" to="#ffffff" />
+
       <Section className="!bg-white relative overflow-hidden" id="gap">
         <div
           className="absolute inset-0"
@@ -475,13 +526,13 @@ export default function WhyNoW() {
         />
         <Wrap className="relative">
           <div className="flex flex-col items-center text-center mb-12">
-            <SectionLabel>Intent vs. reality</SectionLabel>
+            <SectionLabel>Execution Gap</SectionLabel>
             <h2 className="max-w-[760px] text-[34px] max-[860px]:text-[27px] max-[420px]:text-[22px] font-bold text-gray-950 leading-snug">
-              Everyone plans to migrate. <Shimmer>Almost no one has.</Shimmer>
+              Why PKI scanners alone <Shimmer>miss the real blockers.</Shimmer>
             </h2>
           </div>
 
-          <div ref={gapRef} className="max-w-[760px] mx-auto grid grid-cols-2 gap-6 max-[640px]:grid-cols-1 max-[420px]:gap-4">
+          <div ref={gapRef} className="max-w-[780px] mx-auto grid grid-cols-2 gap-6 max-[640px]:grid-cols-1 max-[420px]:gap-4">
             <div
               className="min-w-0 rounded-[22px] bg-white p-6 sm:p-8 max-[380px]:p-5"
               style={{
@@ -492,13 +543,13 @@ export default function WhyNoW() {
                 transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
               }}
             >
-              <div className="text-[11px] font-semibold uppercase tracking-[.14em] text-gray-400">Intent</div>
-              <div className="mt-3 text-[42px] sm:text-[52px] max-[380px]:text-[36px] font-bold tracking-tight leading-none" style={{ color: INDIGO_SOLID }}>
-                ~60%
+              <div className="text-[11px] font-semibold uppercase tracking-[.14em] text-gray-500">Conventional Scanning</div>
+              <div className="mt-3 text-[26px] sm:text-[32px] font-bold tracking-tight leading-tight" style={{ color: INDIGO_SOLID }}>
+                Surface-Level Certs
               </div>
               <p className="mt-4 text-[14px] sm:text-[15px] text-gray-600 leading-relaxed break-words">
-                of security teams are evaluating or prototyping post quantum
-                cryptography the awareness battle is won.
+                External certificate tools miss hardcoded private keys, weak PRNGs (CWE-338),
+                and fixed-size buffers inside applications and compiled firmware binaries.
               </p>
             </div>
 
@@ -512,56 +563,47 @@ export default function WhyNoW() {
                 transition: "opacity 0.6s ease-out 0.12s, transform 0.6s ease-out 0.12s",
               }}
             >
-              <div className="text-[11px] font-semibold uppercase tracking-[.14em] text-indigo-200">Deployed</div>
-              <div className="mt-3 text-[42px] sm:text-[52px] max-[380px]:text-[36px] font-bold tracking-tight leading-none text-white">~0%</div>
-              <p className="mt-4 text-[14px] sm:text-[15px] text-indigo-100/80 leading-relaxed break-words">
-                hybrid PQC certificates measured across the public web the
-                execution gap is the whole opportunity.
+              <div className="text-[11px] font-semibold uppercase tracking-[.14em] text-indigo-200">QuantZen™ Platform</div>
+              <div className="mt-3 text-[26px] sm:text-[32px] font-bold tracking-tight leading-tight text-white">
+                Verify → Route → Prove
+              </div>
+              <p className="mt-4 text-[14px] sm:text-[15px] text-indigo-100/90 leading-relaxed break-words">
+                6-language AST, offline binaries, 11-service AWS custody, sandboxed PQC patches,
+                and 24/7 autonomous Red-Team proof—running privately inside your environment.
               </p>
             </div>
           </div>
-
-          <p className="mt-8 max-w-[760px] mx-auto text-center text-base max-[420px]:text-[14px] font-medium text-gray-700 leading-relaxed">
-            The gap exists because the honest options are impossible in the
-            time available: rip and replace takes years institutions don't
-            have.{" "}
-            <span className="font-semibold" style={{ color: INDIGO_SOLID }}>
-              The way to close it is to add quantum safe protection in front
-              of existing systems not tear them out.
-            </span>
-          </p>
         </Wrap>
       </Section>
-       <AtomDivider from="#ffffff" to="#ffffff" />
 
-      {/* ============ WHO GOES FIRST ============ */}
+      <AtomDivider from="#ffffff" to="#ffffff" />
+
       <Section tight className="!bg-white" id="who-goes-first">
         <Wrap>
           <div className="flex flex-col items-center text-center mb-12">
-            <SectionLabel>Who goes first</SectionLabel>
+            <SectionLabel>Priority Sectors</SectionLabel>
             <h2 className="max-w-[760px] text-[34px] max-[860px]:text-[27px] max-[420px]:text-[22px] font-bold text-gray-950 leading-snug">
-              Banking and telecom are <Shimmer>at the front of the queue.</Shimmer>
+              Regulated finance and <Shimmer>long-lifecycle OEMs</Shimmer> lead transition.
             </h2>
-            <p className="mt-4.5 max-w-[680px] text-lg max-[420px]:text-[15px] text-slate-500 leading-relaxed">
-              Regulators single out internet facing, globally converged
-              sectors for the earliest migration and the industries have
-              already organized to move.
+            <p className="mt-4.5 max-w-[680px] text-lg max-[420px]:text-[15px] text-slate-600 leading-relaxed">
+              Banking platforms face RBI Q-SAFE and DPDP Rules scrutiny, while embedded
+              and IoT manufacturers must prepare firmware ahead of EU CRA and CNSA 2.0.
             </p>
           </div>
 
-          <div ref={firstRef} className="max-w-[800px] mx-auto grid grid-cols-2 gap-7 max-[860px]:grid-cols-1 max-[420px]:gap-4">
+          <div ref={firstRef} className="max-w-[840px] mx-auto grid grid-cols-2 gap-7 max-[860px]:grid-cols-1 max-[420px]:gap-4">
             {[
               {
                 Icon: IconBank,
                 iconBg: "linear-gradient(135deg, #6366F1 0%, #4F46E5 100%)",
-                title: "Banking & payments",
-                body: "National guidance names financial services among the first to migrate. Payment rails, KYC and identity data carry the longest confidentiality horizons and the highest harvest now value.",
+                title: "Banking & Fintech Platforms",
+                body: "Core banking (including air-gapped branches), UPI/payment gateways, mobile apps, and CloudHSM/KMS estates addressing RBI Q-SAFE, DPDP Rules (May 2027), SEBI-CSCRF, and DORA.",
               },
               {
-                Icon: IconTelecom,
-                iconBg: "linear-gradient(135deg, #38BFE3 0%, #3B82F6 100%)",
-                title: "Telecom & eSIM",
-                body: "The GSMA Post Quantum Telco Network Taskforce 50+ companies and 20+ operators is already publishing migration guidelines for SIM, device authentication and crypto agility.",
+                Icon: IconChip,
+                iconBg: "linear-gradient(135deg, #0EA5E9 0%, #3B82F6 100%)",
+                title: "Embedded Systems & IoT OEMs",
+                body: "C/C++ firmware and binary CBOM, fixed-buffer overflow scoring, weak PRNG detection, and partner-scoped Device Route sizing ahead of EU CRA (Dec 2027) and CNSA 2.0 (Jan 2027).",
               },
             ].map((c, i) => (
               <div
@@ -588,7 +630,8 @@ export default function WhyNoW() {
           </div>
         </Wrap>
       </Section>
-       <AtomDivider from="#ffffff" to="#ffffff" />
+
+      <AtomDivider from="#ffffff" to="#ffffff" />
     </>
   );
 }

@@ -1,33 +1,33 @@
 import Section from "./Section";
 import Wrap from "./Wrap";
 import Card from "./Card";
-import { ShieldCheck, RefreshCw, Plug, Landmark, TimerReset } from "lucide-react";
+import { ShieldCheck, RefreshCw, SearchCode, Landmark, Bot } from "lucide-react";
 
 const keyPoints = [
   {
+    icon: <SearchCode size={17} />,
+    title: "6-Language CBOM & Discovery",
+    body: "Maps cryptography across C/C++, Java, Kotlin, Go, Python, and JS/TS source, compiled binaries, 11 AWS services, and live Linux eBPF libssl traffic.",
+  },
+  {
     icon: <RefreshCw size={17} />,
-    title: "No infrastructure replacement",
-    body: "Adopt post quantum cryptography on top of what you already run  no rip-and-replace, no downtime.",
+    title: "Fixed-Buffer Agility & Migration",
+    body: "Pinpoints fixed byte buffers and key-custody risks, then simulates hybrid ML-KEM, ML-DSA, and SLH-DSA upgrades inside a fail-closed bubblewrap sandbox.",
   },
   {
-    icon: <ShieldCheck size={17} />,
-    title: "Crypto agile architecture",
-    body: "Swap or upgrade algorithms as standards evolve, without rearchitecting your systems each time.",
-  },
-  {
-    icon: <Plug size={17} />,
-    title: "Seamless API integration",
-    body: "Drop into existing API layers and workflows with minimal engineering overhead.",
+    icon: <Bot size={17} />,
+    title: "Autonomous AI Red Agent",
+    body: "SSRF-safe multi-turn security agent continuously tests APIs and endpoints, pairing deterministic checks with encrypted hub integrations.",
   },
   {
     icon: <Landmark size={17} />,
-    title: "Built for banking & telecom",
-    body: "Designed to meet the reliability, compliance, and scale demands of regulated industries.",
+    title: "Air-Gapped & On-Premises Sovereignty",
+    body: "Operates entirely inside client-controlled environments—ideal for offline banking setups and isolated OEM build pipelines with zero secret leakage.",
   },
   {
-    icon: <TimerReset size={17} />,
-    title: "Long-term security by design",
-    body: "Migrate once, stay protected as the quantum threat landscape matures over the coming decades.",
+    icon: <ShieldCheck size={17} />,
+    title: "Verifiable Compliance Evidence",
+    body: "Generates SHA-256 chained audit logs and evidence packs mapped across 19 regulatory catalogs including RBI IT Governance, CNSA 2.0, NIST PQC, and DPDP.",
   },
 ];
 
@@ -42,13 +42,12 @@ export default function QuantZenSection() {
         }}
       />
       <Wrap className="relative">
-        {/* Header */}
         <div className="mb-14 flex flex-col items-center text-center">
           <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
             Introducing QuantZen™
           </span>
           <h2 className="mt-3.5 max-w-[760px] text-[34px] font-bold text-slate-900 max-[860px]:text-[27px]">
-            QuantZen™ is the{" "}
+            Verify → Route →{" "}
             <span
               className="bg-clip-text text-transparent"
               style={{
@@ -57,30 +56,29 @@ export default function QuantZenSection() {
                 animation: "shimmer 3s linear infinite",
               }}
             >
-              fast path
+              Prove
             </span>{" "}
-            to quantum readiness
+            in one sovereign platform
           </h2>
-          <p className="mt-4.5 max-w-[620px] text-lg leading-relaxed text-gray-500">
-            QuantZen™ enables organizations to adopt post quantum cryptography
-            without replacing their existing infrastructure helping you
-            transition securely and efficiently.
+          <p className="mt-4.5 max-w-[660px] text-lg leading-relaxed text-gray-600">
+            QuantZen™ combines cryptographic intelligence, crypto-agile migration routing,
+            and continuous compliance proof—without requiring enterprises to rip-and-replace
+            existing applications or legacy infrastructure.
           </p>
         </div>
 
-        {/* Integration flow visual */}
-        <div className="mx-auto mb-16 flex max-w-[720px] items-center justify-center gap-3 max-[640px]:flex-col max-[640px]:gap-6">
+        <div className="mx-auto mb-16 flex max-w-[820px] items-center justify-center gap-3 max-[640px]:flex-col max-[640px]:gap-5">
           {[
-            { label: "Existing Infrastructure", dim: true },
-            { label: "QuantZen™ Layer", dim: false },
-            { label: "Quantum-Safe", dim: true },
+            { label: "01 · Verify", sub: "AST, Binaries, AWS & CBOM", dim: true },
+            { label: "02 · Route", sub: "Sandboxed PQC & Agility", dim: false },
+            { label: "03 · Prove", sub: "Red Agent & SHA-256 Audit", dim: true },
           ].map((step, i, arr) => (
             <div key={step.label} className="flex items-center gap-3 max-[640px]:flex-col">
               <div
-                className={`flex h-[74px] w-[150px] flex-col items-center justify-center rounded-2xl border text-center text-[12px] font-semibold leading-snug ${
+                className={`flex min-h-[86px] w-[200px] flex-col items-center justify-center rounded-2xl border px-3 py-3 text-center leading-snug ${
                   step.dim
-                    ? "border-slate-200 bg-slate-50 text-slate-500"
-                    : "border-indigo-200 bg-gradient-to-br from-indigo-50 to-sky-50 text-indigo-600 shadow-[0_4px_18px_rgba(99,102,241,0.14)]"
+                    ? "border-slate-200 bg-slate-50 text-slate-800"
+                    : "border-indigo-200 bg-gradient-to-br from-indigo-50 to-sky-50 text-indigo-700 shadow-[0_4px_18px_rgba(99,102,241,0.14)]"
                 }`}
               >
                 {!step.dim && (
@@ -88,7 +86,8 @@ export default function QuantZenSection() {
                     <ShieldCheck size={13} />
                   </span>
                 )}
-                {step.label}
+                <span className="text-[13px] font-bold">{step.label}</span>
+                <span className="mt-0.5 text-[11px] font-medium text-slate-500">{step.sub}</span>
               </div>
               {i < arr.length - 1 && (
                 <div className="relative h-[2px] w-10 overflow-hidden rounded-full bg-slate-200 max-[640px]:h-8 max-[640px]:w-[2px]">
@@ -107,10 +106,9 @@ export default function QuantZenSection() {
           ))}
         </div>
 
-        {/* Key points */}
         <div className="mb-6 flex items-center gap-3 max-[860px]:justify-center">
           <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-indigo-500">
-            Key Points
+            Why QuantNexus &amp; QuantZen™
           </span>
           <span className="h-px flex-1 bg-slate-200 max-[860px]:hidden" />
         </div>

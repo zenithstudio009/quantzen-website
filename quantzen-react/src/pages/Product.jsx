@@ -1,442 +1,124 @@
-// import { useRef, useState, useEffect } from "react";
-// import PageMeta from "../components/PageMeta";
-// import Eyebrow from "../components/Eyebrow";
-// import Card from "../components/Card";
-// import ArchDiagram from "../components/ArchDiagram";
-// import CtaBand from "../components/CtaBand";
-// import Wrap from "../components/Wrap";
-// import Section from "../components/Section";
-// import ProductHeroStrip from "../components/ProductHeroStrip";
-// import AtomDivider from "../components/AtomDivider";
-
-// const productArchNodes = [
-//   { id: "app",     title: "Application",              detail: "client / mobile / service",                              icon: "ti-device-laptop", highlight: false },
-//   { id: "qz",      title: "QuantZen™ Security Layer",  detail: "SDK · interception · crypto · verify · policy · audit",  icon: "ti-shield-lock",   highlight: true  },
-//   { id: "gateway", title: "API Gateway",               detail: "existing gateway",                                       icon: "ti-server",        highlight: false },
-//   { id: "backend", title: "Backend Systems",           detail: "core unchanged",                                         icon: "ti-database",      highlight: false },
-// ];
-
-// const gatewayChips = [
-//   "Kong",
-//   "NGINX",
-//   "Envoy",
-//   "Apigee",
-//   "AWS API Gateway",
-//   "Azure API Management",
-// ];
-
-// const components = [
-//   {
-//     num: "01",
-//     title: "API interception layer",
-//     body: "Transparently intercepts outbound and inbound API calls including POST, PUT, and PATCH and applies protection without blocking application flow. Selection is policy driven, so unprotected endpoints pass through cleanly.",
-//   },
-//   {
-//     num: "02",
-//     title: "Endpoint SDK / middleware",
-//     body: "A lightweight library for Node.js, Python, and Java, or a sidecar/gateway proxy. Embeds at the boundary and operates without modifying the host application.",
-//   },
-//   {
-//     num: "03",
-//     title: "Post quantum authentication",
-//     body: "Binds authenticity and integrity to every request with ML DSA (Dilithium) digital signatures, so tampered or forged requests are rejected before processing.",
-//   },
-//   {
-//     num: "04",
-//     title: "Post quantum key establishment",
-//     body: "Establishes session secrets with ML KEM (Kyber) key encapsulation, with ephemeral keys held only in volatile memory and destroyed at session end.",
-//   },
-//   {
-//     num: "05",
-//     title: "Payload integrity verification",
-//     body: "Authenticated encryption (ChaCha20 Poly1305 / AES 256 GCM) protects the payload itself, detecting any modification in transit not just on the transport hop.",
-//   },
-//   {
-//     num: "06",
-//     title: "Verification engine",
-//     body: "Server side middleware decrypts, verifies signatures, checks replay protections, and forwards clean plaintext to backend logic or rejects and logs the request.",
-//   },
-//   {
-//     num: "07",
-//     title: "Policy engine",
-//     body: "Centralized control over enabled algorithms, protected domains, threat responses, and audit destinations distributed across the estate as data, not code.",
-//   },
-//   {
-//     num: "08",
-//     title: "Audit framework",
-//     body: "Generates a tamper evident record for every protected request timestamp, source, algorithm, verification result, and threat outcome for regulatory evidence.",
-//   },
-// ];
-
-// export default function ProductHero() {
-//   const canvasRef = useRef(null);
-
-//   useEffect(() => {
-//     const canvas = canvasRef.current;
-//     const ctx = canvas.getContext("2d");
-//     let W, H, nodes = [], animId, atomAngle = 0;
-//     const INDIGO = "rgba(99,102,241,";
-//     const SKY = "rgba(186,230,253,";
-
-//     function resize() {
-//       W = canvas.offsetWidth; H = canvas.offsetHeight;
-//       canvas.width = W * devicePixelRatio; canvas.height = H * devicePixelRatio;
-//       ctx.scale(devicePixelRatio, devicePixelRatio);
-//       init();
-//     }
-
-//     function init() {
-//       nodes = [];
-//       for (let i = 0; i < 28; i++) {
-//         nodes.push({
-//           x: Math.random() * W, y: Math.random() * H,
-//           vx: (Math.random() - .5) * 0.28, vy: (Math.random() - .5) * 0.28,
-//           r: Math.random() * 1.8 + 0.8,
-//           color: Math.random() > 0.5 ? "indigo" : "sky",
-//           pulse: Math.random() * Math.PI * 2,
-//         });
-//       }
-//     }
-
-//     function drawAtom(cx, cy, rx, ry, color, angle) {
-//       const col = color === "indigo" ? INDIGO : SKY;
-//       [0, 60, 120].forEach(deg => {
-//         const a = (deg + angle) * Math.PI / 180;
-//         ctx.save(); ctx.translate(cx, cy); ctx.rotate(a);
-//         ctx.beginPath();
-//         ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-//         ctx.strokeStyle = col + "0.3)"; ctx.lineWidth = 0.8; ctx.stroke();
-//         const ex = rx * Math.cos(angle * Math.PI / 180);
-//         const ey = ry * Math.sin(angle * Math.PI / 180);
-//         ctx.beginPath(); ctx.arc(ex, ey, 2, 0, Math.PI * 2);
-//         ctx.fillStyle = col + "0.8)"; ctx.fill();
-//         ctx.restore();
-//       });
-//       ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-//       ctx.fillStyle = col + "0.7)"; ctx.fill();
-//     }
-
-//     function frame() {
-//       ctx.clearRect(0, 0, W, H);
-//       atomAngle += 0.3;
-
-//       ctx.strokeStyle = "rgba(99,102,241,0.045)"; ctx.lineWidth = 1;
-//       for (let x = 0; x < W; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-//       for (let y = 0; y < H; y += 44) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
-//       nodes.forEach(n => {
-//         n.x += n.vx; n.y += n.vy; n.pulse += 0.02;
-//         if (n.x < 0 || n.x > W) n.vx *= -1;
-//         if (n.y < 0 || n.y > H) n.vy *= -1;
-//       });
-
-//       for (let i = 0; i < nodes.length; i++) {
-//         for (let j = i + 1; j < nodes.length; j++) {
-//           const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
-//           const dist = Math.sqrt(dx * dx + dy * dy);
-//           if (dist < 110) {
-//             const alpha = (1 - dist / 110) * 0.18;
-//             ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y);
-//             ctx.strokeStyle = (nodes[i].color === "indigo" && nodes[j].color === "indigo") ? INDIGO + alpha + ")" : SKY + alpha + ")";
-//             ctx.lineWidth = 0.7; ctx.stroke();
-//           }
-//         }
-//       }
-
-//       nodes.forEach(n => {
-//         const col = n.color === "indigo" ? INDIGO : SKY;
-//         const pulse = 0.5 + 0.5 * Math.sin(n.pulse);
-//         ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-//         ctx.fillStyle = col + (0.5 + pulse * 0.3) + ")"; ctx.fill();
-//       });
-
-//       drawAtom(W * 0.1, H * 0.48, 36, 16, "indigo", atomAngle);
-//       drawAtom(W * 0.9, H * 0.52, 40, 18, "sky", -atomAngle * 0.8);
-
-//       animId = requestAnimationFrame(frame);
-//     }
-
-//     resize();
-//     window.addEventListener("resize", () => { cancelAnimationFrame(animId); resize(); });
-//     frame();
-//     return () => { cancelAnimationFrame(animId); window.removeEventListener("resize", resize); };
-//   }, []);
-
-//   return (
-//     <>
-//       <div className="relative overflow-hidden bg-[#07071a]" style={{ borderRadius: 0, height: 320 }}>
-//         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
-
-//         <div className="pointer-events-none absolute -top-24 -left-24 w-[360px] h-[360px] rounded-full"
-//           style={{ background: "radial-gradient(circle,rgba(99,102,241,0.35) 0%,rgba(99,102,241,0.08) 45%,transparent 70%)" }} />
-//         <div className="pointer-events-none absolute -bottom-20 -right-20 w-[300px] h-[300px] rounded-full"
-//           style={{ background: "radial-gradient(circle,rgba(186,230,253,0.28) 0%,rgba(186,230,253,0.06) 45%,transparent 70%)" }} />
-//         <div className="mb-14 flex flex-col items-center text-center">
-//              <span className="mb-[18px] inline-flex items-center gap-[6px] rounded-full border border-indigo-500/30 bg-indigo-500/15 px-4 py-[5px] text-[11px] font-semibold uppercase tracking-widest text-indigo-300">
-//             The platform
-//           </span>
-//             <h2 className="mt-3.5 max-w-[760px] text-[34px] font-bold text-white max-[860px]:text-[27px] mt-4">
-//               <span className="bg-clip-text text-transparent" style={{ backgroundImage: "linear-gradient(135deg,#6366f1,#a5b4fc,#7dd3fc)", backgroundSize: "200% auto", animation: "shimmer 3s linear infinite" }}>
-//                   QuantZen™{" "}
-//               </span>{" "}
-//                quantum safe middleware<br className="hidden sm:block" /> for API communication.
-//             </h2>
-//             <p className="mt-4.5 max-w-[620px] text-lg leading-relaxed text-gray-500">
-//               A modular security layer that intercepts API traffic, applies post quantum cryptography, and records an immutable audit trail without changing the systems it protects.
-//             </p>
-//           </div>
-//       </div>
-
-//       {/* dark hero → white section: the only real color-jump boundary on this page */}
-//       <AtomDivider from="#ffffff" to="#ffffff" />
-
-//       <Section className="relative overflow-hidden bg-white">
-//         <div className="flex flex-col items-center text-center mb-2">
-//           <ArchDiagram nodes={productArchNodes} chips={gatewayChips} spaced />
-//         </div>
-//       </Section>
-
-//       {/* white → white */}
-//       <AtomDivider from="#ffffff" to="#ffffff" />
-
-//       {/* ── Section 2: Platform components ── */}
-//       <Section className="bg-white relative overflow-hidden">
-//         <div
-//           className="absolute -top-[200px] -right-[200px] w-[600px] h-[600px] rounded-full blur-[120px] opacity-60 pointer-events-none"
-//           style={{
-//             background:
-//               "radial-gradient(circle, rgba(186,230,253,0.9) 0%, rgba(99,102,241,0.42) 55%, transparent 75%)",
-//           }}
-//         />
-//         <div
-//           className="absolute -bottom-[160px] -left-[160px] w-[420px] h-[420px] rounded-full blur-[110px] opacity-40 pointer-events-none"
-//           style={{
-//             background:
-//               "radial-gradient(circle, rgba(99,102,241,0.42) 0%, transparent 70%)",
-//           }}
-//         />
-
-//         <Wrap className="relative">
-//           <div className="mb-14 flex flex-col items-center text-center">
-//              <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
-//               Platform components
-//             </span>
-//             <h2 className="mt-3.5 max-w-[760px] text-[34px] font-bold text-slate-900 max-[860px]:text-[27px]">
-//               <span className="bg-clip-text text-transparent" style={{ backgroundImage: "linear-gradient(135deg,#6366f1,#a5b4fc,#7dd3fc)", backgroundSize: "200% auto", animation: "shimmer 3s linear infinite" }}>
-//                   Eight components,{" "}
-//               </span>{" "}
-//                     one cohesive layer{" "}
-//             </h2>
-//           </div>
-
-//           <div className="grid grid-cols-2 gap-6 max-[860px]:grid-cols-1">
-//             {components.map((c) => (
-//               <div
-//                 key={c.num}
-//                 className="group relative rounded-[20px] p-[1px] transition-transform duration-300 hover:-translate-y-1"
-//                 style={{
-//                   background:
-//                     "linear-gradient(135deg, rgba(99,102,241,0.42), rgba(186,230,253,0.9))",
-//                 }}
-//               >
-//                 <div className="relative h-full rounded-[19px] bg-white p-7 overflow-hidden">
-//                   <div
-//                     className="absolute -top-10 -right-10 w-[140px] h-[140px] rounded-full blur-2xl opacity-0 group-hover:opacity-70 transition-opacity duration-300 pointer-events-none"
-//                     style={{
-//                       background:
-//                         "radial-gradient(circle, rgba(186,230,253,0.9), rgba(99,102,241,0.42))",
-//                     }}
-//                   />
-
-//                   <div
-//                     className="relative w-11 h-11 rounded-full flex items-center justify-center mb-5 font-mono text-[12px] font-bold text-white shadow-md"
-//                     style={{
-//                       background:
-//                         "linear-gradient(135deg, rgba(99,102,241,1), rgba(56,131,217,1))",
-//                     }}
-//                   >
-//                     {c.num}
-//                   </div>
-
-//                   <h3 className="relative text-[17px] font-bold text-gray-950 mb-2.5 leading-snug">
-//                     {c.title}
-//                   </h3>
-//                   <p className="relative text-[13.5px] text-slate-500 leading-[1.7]">
-//                     {c.body}
-//                   </p>
-
-//                   <div
-//                     className="absolute bottom-0 left-7 right-7 h-px scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
-//                     style={{
-//                       background:
-//                         "linear-gradient(90deg, rgba(99,102,241,0.6), rgba(186,230,253,0.9))",
-//                     }}
-//                   />
-//                 </div>
-//               </div>
-//             ))}
-//           </div>
-//         </Wrap>
-//       </Section>
-
-//       {/* white → white */}
-//       <AtomDivider from="#ffffff" to="#ffffff" />
-
-//       {/* ── Section 3: Integration + CTA ── */}
-//       <Section className="bg-white">
-//         <Wrap>
-//           <div className="mb-14 flex flex-col items-center text-center">
-//              <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
-//               Integration
-//             </span>
-//             <h2 className="mt-3.5 max-w-[760px] text-[34px] font-bold text-slate-900 max-[860px]:text-[27px]">
-//               Built to sit beside your{" "}
-//               <span className="bg-clip-text text-transparent" style={{ backgroundImage: "linear-gradient(135deg,#6366f1,#a5b4fc,#7dd3fc)", backgroundSize: "200% auto", animation: "shimmer 3s linear infinite" }}>
-//                  Stack
-//               </span>{" "}
-//                     not inside it.{" "}
-//             </h2>
-//             <p className="mt-4.5 max-w-[620px] text-lg leading-relaxed text-gray-500">
-//               QuantZen integrates with the API gateways and infrastructure you
-//               already operate. It runs as a stateless layer at the boundary, so
-//               traffic continues to flow through your existing gateway to
-//               unchanged backend services. Adoption is incremental protect one
-//               domain or route first, then expand by policy.
-//             </p>
-//           </div>
-
-//           <CtaBand
-//             heading="Map QuantZen to your architecture."
-//             body="We'll review your gateway, protocols, and payload formats and show exactly where the layer fits."
-//             ctaLabel="Talk to our engineers →"
-//           />
-//         </Wrap>
-//       </Section>
-//     </>
-//   );
-// }
-
-
-
-
-import { useRef, useState, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import PageMeta from "../components/PageMeta";
-import Eyebrow from "../components/Eyebrow";
-import Card from "../components/Card";
 import ArchDiagram from "../components/ArchDiagram";
 import CtaBand from "../components/CtaBand";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
-import ProductHeroStrip from "../components/ProductHeroStrip";
 import AtomDivider from "../components/AtomDivider";
 
 const productArchNodes = [
-  { id: "app",     title: "Application",              detail: "client / mobile / service",                              icon: "ti-device-laptop", highlight: false },
-  { id: "qz",      title: "QuantZen™ Security Layer",  detail: "SDK · interception · crypto · verify · policy · audit",  icon: "ti-shield-lock",   highlight: true  },
-  { id: "gateway", title: "API Gateway",               detail: "existing gateway",                                       icon: "ti-server",        highlight: false },
-  { id: "backend", title: "Backend Systems",           detail: "core unchanged",                                         icon: "ti-database",      highlight: false },
+  { id: "source", title: "Source, Binaries & Cloud Estates", detail: "6-language AST · .jar/.so/.dll/.exe · 11 AWS adapters", label: "Verify · Local & private", icon: "ti-code", highlight: false },
+  { id: "cbom", title: "CycloneDX CBOM & Agility Analysis", detail: "/cbom/agility fixed buffers · /cbom/provenance · CWE-338", label: "Verify · Risk & custody", icon: "ti-search", highlight: true },
+  { id: "sandbox", title: "Sandboxed PQC Migration Engine", detail: "bubblewrap · /code-simulate · ML-KEM / ML-DSA / SLH-DSA", label: "Route · Human-approved diffs", icon: "ti-shield-lock", highlight: true },
+  { id: "prove", title: "Autonomous AI & Audit Assurance", detail: "24/7 Red Agent · Qiskit CRQC model · SHA-256 chain", label: "Prove · 19-framework catalog", icon: "ti-certificate", highlight: true },
 ];
 
-const gatewayChips = [
-  "Kong",
-  "NGINX",
-  "Envoy",
-  "Apigee",
-  "AWS API Gateway",
-  "Azure API Management",
-];
-
-const components = [
+const builtSubsystems = [
   {
     num: "01",
-    title: "API interception layer",
-    body: "Transparently intercepts outbound and inbound API calls including POST, PUT, and PATCH and applies protection without blocking application flow. Selection is policy driven, so unprotected endpoints pass through cleanly.",
+    status: "Built & Tested",
+    title: "Deep Multi-Language CBOM & AST Engine",
+    body: "Tree-sitter AST parsing across 6 languages (C/C++, Java, Kotlin, Go, Python, JS/TS), lockfile and transitive checks, JS/TS call graphs, offline binary inspection (.jar, .war, .class, .so, .dll, .exe), and CycloneDX CBOM export.",
   },
   {
     num: "02",
-    title: "Endpoint SDK / middleware",
-    body: "A lightweight library for Node.js, Python, and Java, or a sidecar/gateway proxy. Embeds at the boundary and operates without modifying the host application.",
+    status: "Built & Tested",
+    title: "Crypto-Agility & Fixed-Buffer Friction (/cbom/agility)",
+    body: "Detects hardcoded fixed-size byte buffers (char[], uint8_t[], ByteBuffer, Buffer.alloc) across codebases that would overflow or break when migrating to larger post-quantum keys and signatures.",
   },
   {
     num: "03",
-    title: "Post quantum authentication",
-    body: "Binds authenticity and integrity to every request with ML DSA (Dilithium) digital signatures, so tampered or forged requests are rejected before processing.",
+    status: "Built & Tested",
+    title: "Key Custody & Secret Provenance (/cbom/provenance)",
+    body: "Classifies private key storage locations (hardcoded in code, PEM, config vs. Cloud KMS/HSM) without ever printing raw secret values, while flagging weak PRNGs (CWE-338) and non-constant-time comparisons.",
   },
   {
     num: "04",
-    title: "Post quantum key establishment",
-    body: "Establishes session secrets with ML KEM (Kyber) key encapsulation, with ephemeral keys held only in volatile memory and destroyed at session end.",
+    status: "Built & Tested",
+    title: "AWS 11-Service Read-Only Cloud Discovery",
+    body: "Audits KMS, ACM, ACM-PCA, CloudHSM, EC2/EBS, ELB/ALB, IAM, S3, RDS, Lambda, and Secrets Manager metadata strictly read-only—never calling get_secret_value—plus EBS/EC2 PQC simulation.",
   },
   {
     num: "05",
-    title: "Payload integrity verification",
-    body: "Authenticated encryption (ChaCha20 Poly1305 / AES 256 GCM) protects the payload itself, detecting any modification in transit not just on the transport hop.",
+    status: "Built & Tested",
+    title: "Linux eBPF Wire Probe & OpenSSL 3.5+ Provider",
+    body: "Opt-in read-only Linux BCC uprobe on libssl correlates live TLS ciphers against static CBOM inventories, paired with OpenSSL 3.5+ ML-KEM-768 and ML-DSA-65 roundtrip self-tests.",
   },
   {
     num: "06",
-    title: "Verification engine",
-    body: "Server side middleware decrypts, verifies signatures, checks replay protections, and forwards clean plaintext to backend logic or rejects and logs the request.",
+    status: "Built & Tested",
+    title: "Sandboxed PQC Migration & Compliance (/code-simulate)",
+    body: "Fail-closed safety policies, bubblewrap build and regression sandboxes, live diff previews, SHA-256 hash-chained audit records, and a 19-framework catalog with active regulatory packs.",
   },
   {
     num: "07",
-    title: "Policy engine",
-    body: "Centralized control over enabled algorithms, protected domains, threat responses, and audit destinations distributed across the estate as data, not code.",
+    status: "Built & Tested",
+    title: "IBM Qiskit Quantum Risk Simulator",
+    body: "Executes IBM Qiskit StatevectorSampler Shor and Grover circuits alongside Gidney-Ekera 2021 fault-tolerant resource estimation, separating regulatory gates from CRQC hardware forecasts.",
   },
   {
     num: "08",
-    title: "Audit framework",
-    body: "Generates a tamper evident record for every protected request timestamp, source, algorithm, verification result, and threat outcome for regulatory evidence.",
+    status: "Built & Tested",
+    title: "24/7 Autonomous Red Agent & Encrypted Hub",
+    body: "SSRF-safe multi-turn autonomous HTTP security testing agent paired with deterministic checks, a Fernet AES-HMAC encrypted credential vault, and Live + Sandbox dual-mode integration workflows.",
   },
 ];
 
-// Sticky-note palette (matches the reference moodboard: peach / blue-lavender / violet)
+const roadmapExtensions = [
+  {
+    tag: "Partner-Triggered Extension",
+    title: "Device Route v1 (Constrained Firmware Sizing)",
+    body: "RTOS and ELF RAM, flash, DTLS, and 128-byte IEEE 802.15.4 MTU sizing for ARM Cortex-M and RISC-V targets mapped to partner PQC libraries, plus NIST SP 800-90B entropy validation—scoped only alongside active OEM pilots.",
+  },
+  {
+    tag: "Advisory Lifecycle",
+    title: "5-Stage Semiconductor Co-Design Advisory",
+    body: "Architecture review across Chip Concept & Blueprint, Security Architecture, RTL/IP Guidance, Verification & Validation, and Silicon Readiness for future PQC-ready silicon.",
+  },
+  {
+    tag: "2028–2029 Ecosystem Horizon",
+    title: "SI Migration Workbench & Supplier Attestation",
+    body: "Multi-client system-integrator migration workbench and two-sided supplier compliance attestation portals building atop the core QuantZen™ Verify → Route → Prove engine.",
+  },
+];
+
 const notePalette = [
   {
     bg: "linear-gradient(160deg,#fff3e6 0%,#ffe1c2 100%)",
     ring: "rgba(251,146,60,0.35)",
-    pin: "#ea580c",
-    pinLight: "#fed7aa",
-    num: "#ea580c",
+    num: "#c2410c",
   },
   {
     bg: "linear-gradient(160deg,#eef2ff 0%,#dbe4ff 100%)",
     ring: "rgba(99,102,241,0.35)",
-    pin: "#3b5bdb",
-    pinLight: "#c7d2fe",
-    num: "#3b5bdb",
+    num: "#3730a3",
   },
   {
-    bg: "linear-gradient(160deg,#f5f0ff 0%,#e6d9ff 100%)",
-    ring: "rgba(147,51,234,0.32)",
-    pin: "#7c3aed",
-    pinLight: "#ddd6fe",
-    num: "#7c3aed",
+    bg: "linear-gradient(160deg,#ecfeff 0%,#cffafe 100%)",
+    ring: "rgba(6,182,212,0.32)",
+    num: "#0e7490",
   },
 ];
 
-export default function ProductHero() {
+export default function Product() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (!canvas) return undefined;
     const ctx = canvas.getContext("2d");
-    let W, H, nodes = [], animId, atomAngle = 0;
+    let W = 0, H = 0, nodes = [], animId = null, atomAngle = 0;
     const INDIGO = "rgba(99,102,241,";
     const SKY = "rgba(186,230,253,";
-
-    function resize() {
-      W = canvas.offsetWidth; H = canvas.offsetHeight;
-      canvas.width = W * devicePixelRatio; canvas.height = H * devicePixelRatio;
-      ctx.scale(devicePixelRatio, devicePixelRatio);
-      init();
-    }
 
     function init() {
       nodes = [];
       for (let i = 0; i < 28; i++) {
         nodes.push({
-          x: Math.random() * W, y: Math.random() * H,
-          vx: (Math.random() - .5) * 0.28, vy: (Math.random() - .5) * 0.28,
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
           r: Math.random() * 1.8 + 0.8,
           color: Math.random() > 0.5 ? "indigo" : "sky",
           pulse: Math.random() * Math.PI * 2,
@@ -444,56 +126,95 @@ export default function ProductHero() {
       }
     }
 
+    function resize() {
+      W = canvas.offsetWidth;
+      H = canvas.offsetHeight;
+      canvas.width = W * devicePixelRatio;
+      canvas.height = H * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      init();
+    }
+
     function drawAtom(cx, cy, rx, ry, color, angle) {
       const col = color === "indigo" ? INDIGO : SKY;
-      [0, 60, 120].forEach(deg => {
-        const a = (deg + angle) * Math.PI / 180;
-        ctx.save(); ctx.translate(cx, cy); ctx.rotate(a);
+      [0, 60, 120].forEach((deg) => {
+        const a = ((deg + angle) * Math.PI) / 180;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(a);
         ctx.beginPath();
         ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = col + "0.3)"; ctx.lineWidth = 0.8; ctx.stroke();
-        const ex = rx * Math.cos(angle * Math.PI / 180);
-        const ey = ry * Math.sin(angle * Math.PI / 180);
-        ctx.beginPath(); ctx.arc(ex, ey, 2, 0, Math.PI * 2);
-        ctx.fillStyle = col + "0.8)"; ctx.fill();
+        ctx.strokeStyle = col + "0.3)";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        const ex = rx * Math.cos((angle * Math.PI) / 180);
+        const ey = ry * Math.sin((angle * Math.PI) / 180);
+        ctx.beginPath();
+        ctx.arc(ex, ey, 2, 0, Math.PI * 2);
+        ctx.fillStyle = col + "0.8)";
+        ctx.fill();
         ctx.restore();
       });
-      ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-      ctx.fillStyle = col + "0.7)"; ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+      ctx.fillStyle = col + "0.7)";
+      ctx.fill();
     }
 
     function frame() {
       ctx.clearRect(0, 0, W, H);
       atomAngle += 0.3;
 
-      ctx.strokeStyle = "rgba(99,102,241,0.045)"; ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 44) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      ctx.strokeStyle = "rgba(99,102,241,0.045)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 44) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, H);
+        ctx.stroke();
+      }
+      for (let y = 0; y < H; y += 44) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
 
-      nodes.forEach(n => {
-        n.x += n.vx; n.y += n.vy; n.pulse += 0.02;
+      nodes.forEach((n) => {
+        n.x += n.vx;
+        n.y += n.vy;
+        n.pulse += 0.02;
         if (n.x < 0 || n.x > W) n.vx *= -1;
         if (n.y < 0 || n.y > H) n.vy *= -1;
       });
 
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 110) {
             const alpha = (1 - dist / 110) * 0.18;
-            ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = (nodes[i].color === "indigo" && nodes[j].color === "indigo") ? INDIGO + alpha + ")" : SKY + alpha + ")";
-            ctx.lineWidth = 0.7; ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.strokeStyle =
+              nodes[i].color === "indigo" && nodes[j].color === "indigo"
+                ? INDIGO + alpha + ")"
+                : SKY + alpha + ")";
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
           }
         }
       }
 
-      nodes.forEach(n => {
+      nodes.forEach((n) => {
         const col = n.color === "indigo" ? INDIGO : SKY;
         const pulse = 0.5 + 0.5 * Math.sin(n.pulse);
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = col + (0.5 + pulse * 0.3) + ")"; ctx.fill();
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = col + (0.5 + pulse * 0.3) + ")";
+        ctx.fill();
       });
 
       drawAtom(W * 0.1, H * 0.48, 36, 16, "indigo", atomAngle);
@@ -502,171 +223,178 @@ export default function ProductHero() {
       animId = requestAnimationFrame(frame);
     }
 
+    const onResize = () => resize();
     resize();
-    window.addEventListener("resize", () => { cancelAnimationFrame(animId); resize(); });
+    window.addEventListener("resize", onResize);
     frame();
-    return () => { cancelAnimationFrame(animId); window.removeEventListener("resize", resize); };
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   return (
     <>
-      <div className="relative overflow-hidden bg-[#07071a]" style={{ borderRadius: 0, height: 320 }}>
-        <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
+      <PageMeta
+        title="Platform"
+        description="Explore QuantZen™ subsystems: 6-language CycloneDX CBOM discovery, fixed-buffer agility scoring, bubblewrap PQC migration, IBM Qiskit modeling, and 24/7 Autonomous Red Agent."
+      />
 
-        <div className="pointer-events-none absolute -top-24 -left-24 w-[360px] h-[360px] rounded-full"
-          style={{ background: "radial-gradient(circle,rgba(99,102,241,0.35) 0%,rgba(99,102,241,0.08) 45%,transparent 70%)" }} />
-        <div className="pointer-events-none absolute -bottom-20 -right-20 w-[300px] h-[300px] rounded-full"
-          style={{ background: "radial-gradient(circle,rgba(186,230,253,0.28) 0%,rgba(186,230,253,0.06) 45%,transparent 70%)" }} />
-        <div className="mb-14 flex flex-col items-center text-center">
-             <span className="mb-[18px] inline-flex items-center gap-[6px] rounded-full border border-indigo-500/30 bg-indigo-500/15 px-4 py-[5px] text-[11px] font-semibold uppercase tracking-widest text-indigo-300">
-            The platform
+      <div className="relative overflow-hidden bg-[#07071a] py-16 px-6">
+        <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
+        <div
+          className="pointer-events-none absolute -top-24 -left-24 w-[360px] h-[360px] rounded-full"
+          style={{ background: "radial-gradient(circle,rgba(99,102,241,0.35) 0%,rgba(99,102,241,0.08) 45%,transparent 70%)" }}
+        />
+        <div
+          className="pointer-events-none absolute -bottom-20 -right-20 w-[300px] h-[300px] rounded-full"
+          style={{ background: "radial-gradient(circle,rgba(186,230,253,0.28) 0%,rgba(186,230,253,0.06) 45%,transparent 70%)" }}
+        />
+
+        <div className="relative z-10 mx-auto max-w-[820px] flex flex-col items-center text-center">
+          <span className="mb-4 inline-flex items-center gap-[6px] rounded-full border border-indigo-500/30 bg-indigo-500/15 px-4 py-[5px] text-[11px] font-semibold uppercase tracking-widest text-indigo-200">
+            The QuantZen™ Platform
           </span>
-            <h2 className="mt-3.5 max-w-[760px] text-[34px] font-bold text-white max-[860px]:text-[27px] mt-4">
-              <span className="bg-clip-text text-transparent" style={{ backgroundImage: "linear-gradient(135deg,#6366f1,#a5b4fc,#7dd3fc)", backgroundSize: "200% auto", animation: "shimmer 3s linear infinite" }}>
-                  QuantZen™{" "}
-              </span>{" "}
-               quantum safe middleware<br className="hidden sm:block" /> for API communication.
-            </h2>
-            <p className="mt-4.5 max-w-[620px] text-lg leading-relaxed text-gray-500">
-              A modular security layer that intercepts API traffic, applies post quantum cryptography, and records an immutable audit trail without changing the systems it protects.
-            </p>
-          </div>
+          <h1 className="text-[32px] sm:text-[40px] font-bold text-white leading-tight">
+            <span
+              className="bg-clip-text text-transparent"
+              style={{
+                backgroundImage: "linear-gradient(135deg,#38bdf8,#a5b4fc,#7dd3fc)",
+                backgroundSize: "200% auto",
+                animation: "shimmer 3s linear infinite",
+              }}
+            >
+              QuantZen™
+            </span>{" "}
+            Post-Quantum &amp; Autonomous AI Intelligence Platform
+          </h1>
+          <p className="mt-4 max-w-[660px] text-base sm:text-lg leading-relaxed text-slate-300">
+            One unified Verify → Route → Prove control plane for multi-language CBOM
+            discovery, crypto-agility analysis, sandboxed NIST PQC migration, and
+            continuous compliance verification inside your private perimeter.
+          </p>
+        </div>
       </div>
 
-      {/* dark hero → white section: the only real color-jump boundary on this page */}
       <AtomDivider from="#ffffff" to="#ffffff" />
 
       <Section className="relative overflow-hidden bg-white">
-        <div className="flex flex-col items-center text-center mb-2">
-          <ArchDiagram nodes={productArchNodes} chips={gatewayChips} spaced />
-        </div>
-      </Section>
-
-      {/* white → white */}
-      <AtomDivider from="#ffffff" to="#ffffff" />
-
-      {/* ── Section 2: Platform components (sticky-note board style) ── */}
-      <Section className="bg-white relative overflow-hidden">
-        <div
-          className="absolute -top-[200px] -right-[200px] w-[600px] h-[600px] rounded-full blur-[120px] opacity-60 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(186,230,253,0.9) 0%, rgba(99,102,241,0.42) 55%, transparent 75%)",
-          }}
-        />
-        <div
-          className="absolute -bottom-[160px] -left-[160px] w-[420px] h-[420px] rounded-full blur-[110px] opacity-40 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(99,102,241,0.42) 0%, transparent 70%)",
-          }}
-        />
-
-        {/* faint ruled-paper backdrop, echoes the corkboard/notes reference */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(to bottom, rgba(15,23,42,0.05) 0px, rgba(15,23,42,0.05) 1px, transparent 1px, transparent 42px)",
-          }}
-        />
-
-        <Wrap className="relative">
-          <div className="mb-16 flex flex-col items-center text-center">
-             <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
-              Platform components
-            </span>
-            <h2 className="mt-3.5 max-w-[760px] text-[34px] font-bold text-slate-900 max-[860px]:text-[27px]">
-              <span className="bg-clip-text text-transparent" style={{ backgroundImage: "linear-gradient(135deg,#6366f1,#a5b4fc,#7dd3fc)", backgroundSize: "200% auto", animation: "shimmer 3s linear infinite" }}>
-                  Eight components,{" "}
-              </span>{" "}
-                    one cohesive layer{" "}
-            </h2>
-          </div>
-
-          <div className="relative max-w-[760px] mx-auto pb-4">
-            {/* dashed spine connecting the notes, like pinned index cards */}
-            <div className="hidden md:block absolute left-1/2 top-2 bottom-2 -translate-x-1/2 border-l-2 border-dashed border-indigo-200/70 -z-0" />
-
-            <div className="flex flex-col gap-9 relative">
-              {components.map((c, i) => {
-                const palette = notePalette[i % 3];
-                const isLeft = i % 2 === 0;
-                const rotate = isLeft ? "-rotate-[1.5deg]" : "rotate-[1.5deg]";
-
-                return (
-                  <div
-                    key={c.num}
-                    className={`relative w-full md:w-[58%] ${isLeft ? "md:mr-auto" : "md:ml-auto"}`}
-                  >
-                    {/* pin */}
-                    <div
-                      className="absolute -top-3 left-1/2 -translate-x-1/2 z-20 w-5 h-5 rounded-full border border-white/70"
-                      style={{
-                        background: `radial-gradient(circle at 32% 28%, #ffffff, ${palette.pinLight} 45%, ${palette.pin} 100%)`,
-                        boxShadow: `0 3px 8px -2px ${palette.ring}, 0 1px 2px rgba(15,23,42,0.25)`,
-                      }}
-                    />
-
-                    <div
-                      className={`group relative rounded-[20px] p-7 pt-9 ${rotate} hover:rotate-0 transition-transform duration-300`}
-                      style={{
-                        background: palette.bg,
-                        boxShadow:
-                          "0 18px 34px -18px rgba(15,23,42,0.28), 0 2px 6px rgba(15,23,42,0.06)",
-                        border: `1px solid ${palette.ring}`,
-                      }}
-                    >
-                      <span
-                        className="block font-mono text-sm font-extrabold tracking-wide mb-1.5"
-                        style={{ color: palette.num }}
-                      >
-                        {c.num}
-                      </span>
-                      <h3 className="relative text-[17px] font-bold text-gray-950 mb-2.5 leading-snug">
-                        {c.title}
-                      </h3>
-                      <p className="relative text-[13.5px] text-slate-600 leading-[1.7]">
-                        {c.body}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+        <Wrap>
+          <div className="mx-auto max-w-[820px]">
+            <ArchDiagram nodes={productArchNodes} eyebrow="End-to-End Platform Pipeline" />
           </div>
         </Wrap>
       </Section>
 
-      {/* white → white */}
       <AtomDivider from="#ffffff" to="#ffffff" />
 
-      {/* ── Section 3: Integration + CTA ── */}
-      <Section className="bg-white">
-        <Wrap>
+      <Section className="bg-white relative overflow-hidden">
+        <div
+          className="absolute -top-[200px] -right-[200px] w-[600px] h-[600px] rounded-full blur-[120px] opacity-60 pointer-events-none"
+          style={{
+            background: "radial-gradient(circle, rgba(186,230,253,0.9) 0%, rgba(99,102,241,0.42) 55%, transparent 75%)",
+          }}
+        />
+        <Wrap className="relative">
           <div className="mb-14 flex flex-col items-center text-center">
-             <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
-              Integration
+            <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
+              Built &amp; Tested Today
             </span>
-            <h2 className="mt-3.5 max-w-[760px] text-[34px] font-bold text-slate-900 max-[860px]:text-[27px]">
-              Built to sit beside your{" "}
-              <span className="bg-clip-text text-transparent" style={{ backgroundImage: "linear-gradient(135deg,#6366f1,#a5b4fc,#7dd3fc)", backgroundSize: "200% auto", animation: "shimmer 3s linear infinite" }}>
-                 Stack
+            <h2 className="mt-3.5 max-w-[780px] text-[34px] font-bold text-slate-900 max-[860px]:text-[27px]">
+              <span
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage: "linear-gradient(135deg,#6366f1,#a5b4fc,#7dd3fc)",
+                  backgroundSize: "200% auto",
+                  animation: "shimmer 3s linear infinite",
+                }}
+              >
+                Eight implemented subsystems
               </span>{" "}
-                    not inside it.{" "}
+              in one sovereign engine
             </h2>
-            <p className="mt-4.5 max-w-[620px] text-lg leading-relaxed text-gray-500">
-              QuantZen integrates with the API gateways and infrastructure you
-              already operate. It runs as a stateless layer at the boundary, so
-              traffic continues to flow through your existing gateway to
-              unchanged backend services. Adoption is incremental protect one
-              domain or route first, then expand by policy.
+            <p className="mt-3 max-w-[660px] text-[15.5px] leading-relaxed text-slate-600">
+              Every module below is implemented and tested in software within QuantZen™—operating
+              locally without transmitting source code or private secrets outside your environment.
             </p>
           </div>
 
+          <div className="grid grid-cols-2 gap-6 max-[860px]:grid-cols-1">
+            {builtSubsystems.map((c, i) => {
+              const palette = notePalette[i % 3];
+              return (
+                <div
+                  key={c.num}
+                  className="group relative rounded-[20px] p-7 transition-transform duration-300 hover:-translate-y-1"
+                  style={{
+                    background: palette.bg,
+                    boxShadow: "0 14px 28px -18px rgba(15,23,42,0.22)",
+                    border: `1px solid ${palette.ring}`,
+                  }}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="font-mono text-sm font-extrabold tracking-wide" style={{ color: palette.num }}>
+                      {c.num}
+                    </span>
+                    <span className="rounded-full bg-white/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 border border-emerald-200">
+                      {c.status}
+                    </span>
+                  </div>
+                  <h3 className="text-[17px] font-bold text-gray-950 mb-2 leading-snug">{c.title}</h3>
+                  <p className="text-[13.5px] text-slate-700 leading-[1.68]">{c.body}</p>
+                </div>
+              );
+            })}
+          </div>
+        </Wrap>
+      </Section>
+
+      <AtomDivider from="#ffffff" to="#ffffff" />
+
+      <Section className="bg-white">
+        <Wrap>
+          <div className="mb-12 flex flex-col items-center text-center">
+            <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
+              Research, Advisory &amp; Planned 2027+ Extensions
+            </span>
+            <h2 className="mt-3.5 max-w-[780px] text-[32px] font-bold text-slate-900 max-[860px]:text-[26px]">
+              Hardware &amp; ecosystem{" "}
+              <span
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage: "linear-gradient(135deg,#6366f1,#a5b4fc,#7dd3fc)",
+                  backgroundSize: "200% auto",
+                  animation: "shimmer 3s linear infinite",
+                }}
+              >
+                expansion roadmap
+              </span>
+            </h2>
+            <p className="mt-3 max-w-[660px] text-[15.5px] leading-relaxed text-slate-600">
+              Clearly distinguished from shipped software: these capabilities are scoped as
+              advisory services or partner-triggered engineering extensions for 2027 and beyond.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-3 gap-5 max-[900px]:grid-cols-1 mb-16">
+            {roadmapExtensions.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 flex flex-col"
+              >
+                <span className="mb-3 inline-flex w-fit rounded-full border border-indigo-200 bg-white px-3 py-1 font-mono text-[10px] font-semibold text-indigo-700 uppercase">
+                  {item.tag}
+                </span>
+                <h3 className="text-[16px] font-bold text-slate-900 mb-2">{item.title}</h3>
+                <p className="text-[13.5px] leading-relaxed text-slate-600">{item.body}</p>
+              </div>
+            ))}
+          </div>
+
           <CtaBand
-            heading="Map QuantZen to your architecture."
-            body="We'll review your gateway, protocols, and payload formats and show exactly where the layer fits."
+            eyebrow="Technical Briefing"
+            heading="Map QuantZen™ to your codebase, cloud, or firmware."
+            body="Walk through live CycloneDX CBOM discovery, fixed-buffer agility analysis, sandboxed PQC migration, and Red Agent validation with our engineering team."
             ctaLabel="Talk to our engineers →"
           />
         </Wrap>
@@ -674,5 +402,3 @@ export default function ProductHero() {
     </>
   );
 }
-
-

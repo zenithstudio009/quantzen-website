@@ -6,9 +6,6 @@ import Section from "../components/Section";
 const INDIGO = "rgba(99,102,241,0.42)";
 const SKY = "rgba(186,230,253,0.9)";
 const INDIGO_SOLID = "rgba(99,102,241,1)";
-const SKY_SOLID = "rgba(56,131,217,1)";
-
-/* ---------- shared reveal hooks (same pattern as Security.jsx) ---------- */
 
 function useReveal() {
   const ref = useRef(null);
@@ -54,7 +51,7 @@ function useRevealList(count) {
       return io;
     });
     return () => observers.forEach((io) => io && io.disconnect());
-  }, []);
+  }, [count]);
   return [refs, visible];
 }
 
@@ -75,8 +72,6 @@ function SectionLabel({ children }) {
     </span>
   );
 }
-
-/* ---------- icon set ---------- */
 
 function CookieIcon({ color = "#fff" }) {
   return (
@@ -124,15 +119,6 @@ function SlidersIcon({ color }) {
   );
 }
 
-function LinkIcon({ color }) {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-      <path d="M9.5 14.5l5-5" stroke={color} strokeWidth="2" strokeLinecap="round" />
-      <path d="M11 7.5l1.1-1.1a3.5 3.5 0 015 5L16 12.5M13 16.5l-1.1 1.1a3.5 3.5 0 01-5-5L8 11.5" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function MailIcon({ color }) {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -142,8 +128,6 @@ function MailIcon({ color }) {
   );
 }
 
-/* ---------- data ---------- */
-
 const cookieTypes = [
   {
     icon: ShieldLockIcon,
@@ -151,8 +135,8 @@ const cookieTypes = [
     tag: "Always active",
     tagStyle: { background: "rgba(99,102,241,0.1)", color: "#4338CA" },
     title: "Essential cookies",
-    body: "Required for the website to function. These cover security, session management, and page navigation, and cannot be switched off.",
-    items: ["Security", "Session management", "Page navigation"],
+    body: "Required for the website to function securely, manage page navigation, and protect contact and subscription requests.",
+    items: ["Security", "Session continuity", "Navigation"],
     locked: true,
   },
   {
@@ -160,9 +144,9 @@ const cookieTypes = [
     gradient: "linear-gradient(135deg, #38BFE3 0%, #3B82F6 100%)",
     tag: "Optional",
     tagStyle: { background: "rgba(56,131,217,0.1)", color: "#1D4ED8" },
-    title: "Analytics cookies",
-    body: "Help us understand how the site is used, so we can improve performance and content over time.",
-    items: ["Pages visited", "Time spent", "Traffic sources", "Browser information"],
+    title: "Performance & telemetry",
+    body: "Helps us understand overall site performance and navigation reliability so we can improve technical documentation.",
+    items: ["Pages visited", "Load performance", "Browser metadata"],
     locked: false,
   },
   {
@@ -171,32 +155,25 @@ const cookieTypes = [
     tag: "Optional",
     tagStyle: { background: "rgba(99,102,241,0.1)", color: "#4338CA" },
     title: "Functional cookies",
-    body: "Remember choices you've made so the site feels the same each time you return.",
-    items: ["Language", "Region", "Form preferences"],
+    body: "Remember interface preferences so pages respond consistently when you return.",
+    items: ["Preferences", "Form state", "Region"],
     locked: false,
   },
 ];
 
-const thirdParties = [
-  { name: "Google Analytics", desc: "Site usage & traffic analytics" },
-  { name: "Microsoft Clarity", desc: "Behavior & session insights" },
-  { name: "LinkedIn Insight Tag", desc: "Campaign performance tracking" },
-];
-
-/* ---------- page ---------- */
-
 export default function CookiePolicy() {
   const [introRef, introVisible] = useReveal();
   const [typesRef, typesVisible] = useRevealList(cookieTypes.length);
-  const [tpRef, tpVisible] = useReveal();
   const [manageRef, manageVisible] = useReveal();
   const [contactRef, contactVisible] = useReveal();
 
   return (
     <>
-      <PageMeta title="Cookie Policy" />
+      <PageMeta
+        title="Cookie Policy"
+        description="Cookie Policy of QuantNexus Technology Private Limited for www.quantzenpqc.com."
+      />
 
-      {/* ── Hero ── */}
       <Section className="!bg-white relative overflow-hidden">
         <div
           className="pointer-events-none absolute -top-[160px] left-1/2 -translate-x-1/2 w-[680px] h-[400px] rounded-full blur-[100px]"
@@ -212,7 +189,7 @@ export default function CookiePolicy() {
               transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
             }}
           >
-            <SectionLabel>Legal · Effective July 2026</SectionLabel>
+            <SectionLabel>Legal · Effective November 2026</SectionLabel>
             <h1 className="max-w-[760px] text-[34px] max-[860px]:text-[27px] font-bold text-gray-950 leading-snug">
               How{" "}
               <span
@@ -227,8 +204,8 @@ export default function CookiePolicy() {
               </span>{" "}
               work on QuantZen™.
             </h1>
-            <p className="mt-4.5 max-w-[680px] text-lg text-slate-500 leading-relaxed">
-              This policy explains how QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) ("QuantZen™", "we", "our", or "us")
+            <p className="mt-4.5 max-w-[680px] text-lg text-slate-600 leading-relaxed">
+              This policy explains how QuantNexus Technology Private Limited (CIN: U63999KA2026PTC222762)
               uses cookies and similar technologies on{" "}
               <a
                 href="https://www.quantzenpqc.com"
@@ -236,14 +213,12 @@ export default function CookiePolicy() {
               >
                 www.quantzenpqc.com
               </a>
-              . By continuing to use our website, you consent to this policy unless
-              you disable cookies through your browser settings.
+              . You can disable non-essential cookies through your browser settings at any time.
             </p>
           </div>
         </Wrap>
       </Section>
 
-      {/* ── What are cookies ── */}
       <Section tight className="!bg-white">
         <Wrap>
           <div
@@ -263,15 +238,14 @@ export default function CookiePolicy() {
               <h2 className="text-[17px] font-bold text-gray-950 mb-1.5">What are cookies?</h2>
               <p className="text-[13.5px] text-gray-600 leading-[1.7]">
                 Cookies are small text files stored on your device when you visit a website.
-                They help websites remember preferences, improve performance, and provide
-                analytics small pieces of memory that make the site work better for you.
+                They support security, remember basic preferences, and help maintain reliable
+                navigation across pages.
               </p>
             </div>
           </div>
         </Wrap>
       </Section>
 
-      {/* ── Cookie types ── */}
       <Section className="!bg-white relative overflow-hidden">
         <div
           className="absolute inset-0"
@@ -279,9 +253,9 @@ export default function CookiePolicy() {
         />
         <Wrap className="relative">
           <div className="flex flex-col items-center text-center mb-12">
-            <SectionLabel>The cookies we use</SectionLabel>
+            <SectionLabel>Cookie Categories</SectionLabel>
             <h2 className="max-w-[760px] text-[34px] max-[860px]:text-[27px] font-bold text-gray-950 leading-snug">
-              Three{" "}
+              Minimal, transparent{" "}
               <span
                 className="bg-clip-text text-transparent"
                 style={{
@@ -290,9 +264,9 @@ export default function CookiePolicy() {
                   animation: "shimmer 3s linear infinite",
                 }}
               >
-                categories
-              </span>{" "}
-              of cookies, one is optional twice over.
+                cookie usage
+              </span>
+              .
             </h2>
           </div>
 
@@ -323,12 +297,6 @@ export default function CookiePolicy() {
                       className="inline-flex items-center gap-1.5 rounded-full px-3 py-[5px] text-[11px] font-semibold whitespace-nowrap"
                       style={c.tagStyle}
                     >
-                      {c.locked && (
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
-                          <rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" strokeWidth="2.4" />
-                          <path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" strokeWidth="2.4" />
-                        </svg>
-                      )}
                       {c.tag}
                     </span>
                   </div>
@@ -354,57 +322,7 @@ export default function CookiePolicy() {
         </Wrap>
       </Section>
 
-      {/* ── Third-party cookies ── */}
-      <Section className="!bg-white">
-        <Wrap>
-          <div className="flex flex-col items-center text-center mb-10">
-            <SectionLabel>Third party cookies</SectionLabel>
-            <h2 className="max-w-[700px] text-[28px] max-[860px]:text-[23px] font-bold text-gray-950 leading-snug">
-              Trusted partners we work with
-            </h2>
-            <p className="mt-3 max-w-[600px] text-[15px] text-slate-500 leading-relaxed">
-              We may use trusted third party services to help us understand and improve the
-              site. Each provider maintains its own privacy policy.
-            </p>
-          </div>
-
-          <div
-            ref={tpRef}
-            className="max-w-[820px] mx-auto grid grid-cols-3 gap-5 max-[720px]:grid-cols-1"
-            style={{
-              opacity: tpVisible ? 1 : 0,
-              transform: tpVisible ? "translateY(0)" : "translateY(16px)",
-              transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
-            }}
-          >
-            {thirdParties.map((p) => (
-              <div
-                key={p.name}
-                className="rounded-2xl p-5 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-[2px]"
-                style={{ background: "#F1ECFF", border: "1px solid rgba(99,102,241,0.1)" }}
-              >
-                <div
-                  className="w-9 h-9 rounded-xl flex items-center justify-center"
-                  style={{ background: "rgba(99,102,241,0.12)" }}
-                >
-                  <LinkIcon color={INDIGO_SOLID} />
-                </div>
-                <div>
-                  <h3 className="text-[14px] font-bold text-gray-950 leading-snug">{p.name}</h3>
-                  <p className="text-[12.5px] text-gray-600 mt-0.5 leading-[1.5]">{p.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Wrap>
-      </Section>
-
-      {/* ── Managing cookies ── */}
       <Section tight className="!bg-white relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute top-[10%] right-[-140px] w-[380px] h-[380px] rounded-full blur-[110px]"
-          style={{ background: `radial-gradient(circle, ${INDIGO} 0%, transparent 70%)` }}
-        />
         <Wrap className="relative">
           <div
             ref={manageRef}
@@ -426,17 +344,15 @@ export default function CookiePolicy() {
             <div>
               <h2 className="text-[17px] font-bold text-gray-950 mb-1.5">Managing your cookies</h2>
               <p className="text-[13.5px] text-gray-600 leading-[1.7]">
-                You can disable cookies at any time from your browser settings. Essential
-                cookies keep the site secure and functional, so disabling some cookies
-                particularly analytics or functional ones may affect how parts of the
-                website work for you.
+                You can disable or clear cookies at any time from your browser settings. Essential
+                cookies keep the site secure and functional; disabling non-essential cookies will
+                not block core documentation or inquiry pages.
               </p>
             </div>
           </div>
         </Wrap>
       </Section>
 
-      {/* ── Contact ── */}
       <Section className="!bg-white">
         <Wrap>
           <div
@@ -457,14 +373,14 @@ export default function CookiePolicy() {
               <MailIcon color="#fff" />
             </div>
             <h2 className="text-[19px] font-bold text-white mb-1.5">Questions about this policy?</h2>
-            <p className="text-[13.5px] text-white/85 leading-[1.6] mb-5">
-              QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) reach out and we'll get back to you.
+            <p className="text-[13.5px] text-white/90 leading-[1.6] mb-5">
+              Reach out to QuantNexus Technology Private Limited (CIN: U63999KA2026PTC222762) and our team will assist you.
             </p>
             <a
-              href="mailto:support@quantzenpqc.com"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-[10px] text-[13.5px] font-semibold text-indigo-700 transition-transform duration-200 hover:-translate-y-[1px]"
+              href="mailto:ashish.janghel@quantzenpqc.com"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-[10px] text-[13.5px] font-semibold text-indigo-700 transition-transform duration-200 hover:-translate-y-[1px] no-underline"
             >
-              support@quantzenpqc.com
+              ashish.janghel@quantzenpqc.com
             </a>
           </div>
         </Wrap>

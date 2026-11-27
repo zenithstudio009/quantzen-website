@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import Wrap from "../components/Wrap";
-import Section from "../components/Section";
+import Wrap from "./Wrap";
+import Section from "./Section";
 
 const INDIGO = "rgba(99,102,241,0.42)";
 const SKY = "rgba(186,230,253,0.9)";
 const INDIGO_SOLID = "rgba(99,102,241,1)";
-const SKY_SOLID = "rgba(56,131,217,1)";
 
 const eyebrowStyle = {
   color: INDIGO_SOLID,
@@ -35,42 +34,42 @@ const journeyThemes = [
 
 const journeySteps = [
   {
-    title: "Discovery",
-    tag: "Stage 01",
-    body: "We map how requests move through your systems today and pinpoint where quantum era risk actually lives in your stack.",
+    title: "Discovery & CBOM Inventory",
+    tag: "Stage 01 · Verify",
+    body: "QuantZen™ scans 6-language source code (AST), compiled binaries, 11 AWS services, and live eBPF libssl traffic inside your perimeter to generate a CycloneDX CBOM.",
   },
   {
-    title: "Technical Workshop",
-    tag: "Stage 02",
-    body: "Your engineers and ours align on integration points, constraints, and a rollout plan tailored to your architecture.",
+    title: "Agility & Custody Risk Assessment",
+    tag: "Stage 02 · Verify",
+    body: "We pinpoint fixed-buffer overflow friction (/cbom/agility), weak PRNG (CWE-338), key custody exposures, and CRQC planning priorities using Qiskit modeling.",
   },
   {
-    title: "Pilot / PoC",
-    tag: "Stage 03",
-    body: "A scoped proof of concept runs against real traffic, so protection is validated with evidence, not assumptions.",
+    title: "Sandboxed Pilot & Simulation",
+    tag: "Stage 03 · Route",
+    body: "Proposed hybrid PQC updates (ML-KEM, ML-DSA, SLH-DSA) run inside a fail-closed bubblewrap sandbox with regression tests and human-in-the-loop diff review.",
   },
   {
-    title: "Production Deployment",
-    tag: "Stage 04",
-    body: "QuantZen goes live across production endpoints, with monitoring and audit logging active from the first request.",
+    title: "Controlled Perimeter Deployment",
+    tag: "Stage 04 · Route",
+    body: "Policies roll out across on-premises, air-gapped, or private cloud workloads without modifying core banking, payment, or OEM applications.",
   },
   {
-    title: "Annual Enterprise Contract",
-    tag: "Stage 05",
-    body: "A long term partnership begins, backed by continuous updates, cryptographic agility, and dedicated support.",
+    title: "Continuous Assurance & Audit Evidence",
+    tag: "Stage 05 · Prove",
+    body: "24/7 Agentic Red-Team validation and SHA-256 hash-chained audit logs produce ongoing compliance evidence for RBI Q-SAFE, DPDP, CNSA 2.0, and EU CRA.",
   },
 ];
 
 function JourneyIcon({ index, color }) {
   switch (index) {
-    case 0: // Discovery — magnifying glass
+    case 0:
       return (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="w-[18px] h-[18px] sm:w-[22px] sm:h-[22px]">
           <circle cx="10.5" cy="10.5" r="6.5" stroke={color} strokeWidth="2" />
           <path d="M20 20l-5-5" stroke={color} strokeWidth="2" strokeLinecap="round" />
         </svg>
       );
-    case 1: // Technical Workshop — wrench
+    case 1:
       return (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="w-[18px] h-[18px] sm:w-[22px] sm:h-[22px]">
           <path
@@ -81,7 +80,7 @@ function JourneyIcon({ index, color }) {
           />
         </svg>
       );
-    case 2: // Pilot / PoC — flask
+    case 2:
       return (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="w-[18px] h-[18px] sm:w-[22px] sm:h-[22px]">
           <path d="M9.5 3h5" stroke={color} strokeWidth="2" strokeLinecap="round" />
@@ -89,7 +88,7 @@ function JourneyIcon({ index, color }) {
           <path d="M8 15.5h8" stroke={color} strokeWidth="2" strokeLinecap="round" />
         </svg>
       );
-    case 3: // Production Deployment — server / rocket
+    case 3:
       return (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="w-[18px] h-[18px] sm:w-[22px] sm:h-[22px]">
           <rect x="4" y="4" width="16" height="6" rx="1.5" stroke={color} strokeWidth="2" />
@@ -98,7 +97,7 @@ function JourneyIcon({ index, color }) {
           <circle cx="7.5" cy="17" r="0.9" fill={color} />
         </svg>
       );
-    case 4: // Annual Enterprise Contract — document / handshake
+    case 4:
       return (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="w-[18px] h-[18px] sm:w-[22px] sm:h-[22px]">
           <path d="M7 3h7l4 4v14H7V3z" stroke={color} strokeWidth="2" strokeLinejoin="round" />
@@ -155,7 +154,7 @@ function useRevealList(count) {
       return io;
     });
     return () => observers.forEach((io) => io && io.disconnect());
-  }, []);
+  }, [count]);
   return [refs, visible];
 }
 
@@ -171,7 +170,6 @@ function JourneyStep({ innerRef, visible, index, step }) {
         transition: `opacity 0.6s cubic-bezier(0.16,1,0.3,1) ${index * 0.05}s, transform 0.6s cubic-bezier(0.16,1,0.3,1) ${index * 0.05}s`,
       }}
     >
-      {/* Badge + connector */}
       <div className="relative z-10 flex flex-col items-center shrink-0">
         <div
           className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center transition-transform duration-300"
@@ -200,7 +198,6 @@ function JourneyStep({ innerRef, visible, index, step }) {
         )}
       </div>
 
-      {/* Card */}
       <div
         className="flex-1 min-w-0 rounded-2xl sm:rounded-[20px] bg-white p-4 sm:p-6 hover:-translate-y-[2px] transition-transform duration-300"
         style={{
@@ -243,9 +240,9 @@ export default function CustomerJourney() {
             transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
           }}
         >
-          <SectionLabel>How we get there</SectionLabel>
+          <SectionLabel>5-Stage Technical Workflow</SectionLabel>
           <h2 className="max-w-[760px] text-[22px] sm:text-[27px] md:text-[34px] font-bold text-gray-950 leading-snug">
-            The{" "}
+            From{" "}
             <span
               className="bg-clip-text text-transparent"
               style={{
@@ -254,13 +251,13 @@ export default function CustomerJourney() {
                 animation: "shimmer 3s linear infinite",
               }}
             >
-              customer journey
+              cryptographic discovery
             </span>{" "}
-            from first call to enterprise contract.
+            to continuous quantum-safe proof.
           </h2>
-          <p className="mt-3 sm:mt-4.5 max-w-[680px] text-sm sm:text-base md:text-lg text-slate-500 leading-relaxed">
-            Every deployment follows the same five stages, so you always know
-            what comes next and what it depends on.
+          <p className="mt-3 sm:mt-4.5 max-w-[680px] text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
+            Every enterprise engagement moves methodically from inventory and agility scoring
+            through sandboxed simulation to verifiable audit evidence.
           </p>
         </div>
 

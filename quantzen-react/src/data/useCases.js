@@ -1,92 +1,90 @@
 export const useCases = [
   {
-    title: "Banking & Financial Services",
-    tag: "BFSI",
+    title: "Banking & Fintech Platforms",
+    tag: "BFSI & PAYMENTS",
+    availability: "Available Today",
     problem:
-      "Core banking, onboarding, and transaction APIs carry long lived identity and financial records across many parties.",
+      "Core banking engines, UPI/card payment switches, mobile banking apps, and merchant APIs carry long-lived financial and identity data across complex legacy dependencies.",
     whyQuantum:
-      "Account and payment data stays sensitive for decades well within reach of harvest now decrypt later.",
+      "RBI Q-SAFE (May 2026), DPDP Rules enforcement (May 13, 2027), SEBI-CSCRF, and multi-decade record retention expose RSA/ECC keys and un-inventoried libraries to both current exploits and HNDL capture.",
     howWeHelp:
-      "Payload level signing, encryption, and verification on every banking API call, with immutable audit for examiners no core changes.",
+      "Runs locally inside private or air-gapped banking setups—combining 6-language AST & binary CBOM, AWS CloudHSM/KMS discovery, 24/7 Autonomous Red Agent testing, and sandboxed hybrid PQC diffs with SHA-256 audit packs.",
   },
   {
-    title: "Payment Networks",
-    tag: "PAYMENTS",
+    title: "Embedded Systems & IoT OEMs",
+    tag: "EMBEDDED & IOT",
+    availability: "Software Today · 2027+ Extensions",
     problem:
-      "Authorization, clearing, and settlement messages move at scale between processors, networks, and institutions.",
+      "Connected devices ship for 7–15+ year field lifecycles with C/C++ firmware, fixed-size byte buffers, legacy PRNGs, and tight memory or packet budgets.",
     whyQuantum:
-      "A forged or replayed instruction is high value fraud; captured traffic is a future decryption target.",
+      "NSA CNSA 2.0 (Jan 1, 2027 procurement gate) and the EU Cyber Resilience Act (Dec 11, 2027) require lifecycle vulnerability management, SBOM/CBOM transparency, and crypto-agility across firmware.",
     howWeHelp:
-      "Post quantum authenticity binds each instruction to authorized intent, with replay protection and non repudiable audit.",
+      "Built today: C/C++ AST, offline .so/.dll/.exe binary CBOM, fixed-buffer overflow scoring (/cbom/agility), CWE-338 PRNG detection, and eBPF wire probing. Planned partner-scoped extension: Device Route v1 RTOS/ELF RAM, flash, and MTU sizing.",
   },
   {
-    title: "Telecommunications",
-    tag: "TELECOM",
+    title: "PQC & Engineering Partners",
+    tag: "PARTNERS & SI",
+    availability: "Available Engine · Co-Sell",
     problem:
-      "Subscriber identity, provisioning, and network APIs underpin connectivity and trust across the network edge.",
+      "Enterprise security integrators and PQC library providers need automated visibility into where legacy cryptography lives inside client codebases and clouds before libraries can be integrated.",
     whyQuantum:
-      "Long lived identity and provisioning data is a prime harvest target across cross-border routing.",
+      "Manual cryptographic discovery delays PQC library adoption and system-integrator migration engagements across large multi-application estates.",
     howWeHelp:
-      "Quantum safe protection of network and provisioning APIs over even constrained links, without replacing core systems.",
+      "Neutral Verify → Route → Prove discovery, fixed-buffer agility diagnostics, and fail-closed sandboxed migration PRs that prepare client stacks for standardized NIST PQC libraries.",
   },
   {
-    title: "GSMA Open Gateway APIs",
-    tag: "OPEN GATEWAY",
-    problem:
-      "Standardized network APIs expose identity, verification, and SIM operations to a broad partner ecosystem.",
-    whyQuantum:
-      "Open, multi party access widens the surface for tampering and future decryption of identity flows.",
-    howWeHelp:
-      "A drop in layer that protects Open Gateway and SGP.32 traffic while preserving the standard interfaces.",
-  },
-  {
-    title: "Government Infrastructure",
-    tag: "GOVERNMENT",
-    problem:
-      "Citizen services and inter agency systems exchange sensitive records through digital interfaces.",
-    whyQuantum:
-      "National data carries the longest confidentiality lifetimes, making retroactive decryption especially damaging.",
-    howWeHelp:
-      "Sovereign, on premise deployment with post-quantum protection and tamper evident audit for accountability.",
-  },
-  {
-    title: "Enterprise APIs",
-    tag: "ENTERPRISE",
-    problem:
-      "Internal and partner APIs and microservices move proprietary data continuously across environments.",
-    whyQuantum:
-      "Intellectual property and operational data captured today can be exposed within its useful life.",
-    howWeHelp:
-      "Sidecar based protection across a service mesh, applied by policy with zero changes to service code.",
-  },
-  {
-    title: "Cloud Platforms",
+    title: "Cloud Platforms & Microservices",
     tag: "CLOUD",
+    availability: "Available Today",
     problem:
-      "Microservices communicate within and across clouds and back to on premise systems.",
+      "Distributed cloud workloads span KMS, certificates, load balancers, HSMs, serverless functions, and secret managers across multi-team repositories.",
     whyQuantum:
-      "Multi tenant, multi hop paths expand exposure of data in transit to interception and archival.",
+      "Multi-tenant, multi-hop cloud infrastructure widens secret custody risks and slows down certificate and key-rotation visibility ahead of 2030 federal and regulatory mandates.",
     howWeHelp:
-      "Consistent post quantum protection across cloud and hybrid boundaries under a single policy.",
+      "Read-only 11-service AWS discovery (KMS, ACM, ACM-PCA, CloudHSM, EC2/EBS, ELB/ALB, IAM, S3, RDS, Lambda, Secrets Manager—never calling get_secret_value) paired with key custody provenance (/cbom/provenance).",
   },
   {
-    title: "Digital Identity Systems",
-    tag: "IDENTITY",
+    title: "Enterprise APIs & Digital Identity",
+    tag: "ENTERPRISE & IDENTITY",
+    availability: "Available Today",
     problem:
-      "Authentication, verification, and credential APIs are the gatekeepers of digital trust.",
+      "Authentication services, credential verification APIs, and internal service boundaries exchange sensitive identity tokens and business logic continuously.",
     whyQuantum:
-      "Compromised or forged identity assertions undermine every system that relies on them.",
+      "Forged signatures or harvested session traffic compromise identity assertions and downstream enterprise services within their confidentiality lifespan.",
     howWeHelp:
-      "Post quantum signing and verification ensure identity assertions are authentic, untampered, and non repudiable.",
+      "24/7 SSRF-safe Autonomous Red Agent testing, OpenSSL 3.5+ ML-KEM-768 and ML-DSA-65 roundtrip self-tests, and sandboxed hybrid cryptography updates without core rewrites.",
   },
   {
-    title: "Web3 & Digital Asset Infrastructure",
-    tag: "INFRASTRUCTURE",
+    title: "Telecom & Programmable Networks",
+    tag: "TELECOM",
+    availability: "Expansion Roadmap",
     problem:
-      "Gateways, custodians, and settlement services expose high-value operations through APIs.",
+      "Subscriber provisioning, eSIM (SGP.32), and GSMA Open Gateway network APIs underpin national and cross-border mobile trust across constrained radio links.",
     whyQuantum:
-      "High value, irreversible operations are an acute target for tampering and future decryption.",
+      "Long-lived subscriber identity and cross-border network traffic are prime HNDL targets, while DTLS and 5G radio links face strict payload overhead constraints.",
     howWeHelp:
-      "Payload level authenticity, integrity, and audit on the API operations surrounding digital asset infrastructure.",
+      "Extends QuantZen™'s existing API verification, CBOM discovery, and OpenSSL 3.5+ probes toward constrained DTLS/radio profiling on our post-embedded expansion roadmap.",
+  },
+  {
+    title: "Semiconductor & Silicon Lifecycle",
+    tag: "SEMICONDUCTOR",
+    availability: "Advisory · 5-Stage Lifecycle",
+    problem:
+      "Hardware root-of-trust designs and chip blueprints require cryptographic agility years before tape-out and silicon volume deployment.",
+    whyQuantum:
+      "Silicon shipped today remains in the field for decades; retrofitting PQC accelerators or entropy sources post-tape-out is prohibitive.",
+    howWeHelp:
+      "5-Stage Chip Lifecycle Advisory covering Chip Concept & Blueprint, Security Architecture, RTL/IP Guidance, Verification & Validation, and Silicon Readiness.",
+  },
+  {
+    title: "Government & Critical Infrastructure",
+    tag: "CRITICAL INFRA",
+    availability: "Sovereign On-Premises",
+    problem:
+      "Public digital infrastructure, energy/OT utilities, and inter-agency platforms demand strict data sovereignty and multi-decade security.",
+    whyQuantum:
+      "National records carry the longest secrecy requirements and align with sovereign mandates such as India's National Quantum Mission (NQM).",
+    howWeHelp:
+      "Fully offline, air-gapped on-premises deployment with CycloneDX CBOM inventory, IBM Qiskit CRQC risk modeling, and immutable SHA-256 audit chains.",
   },
 ];

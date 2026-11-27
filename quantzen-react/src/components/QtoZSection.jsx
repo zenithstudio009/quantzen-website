@@ -5,16 +5,16 @@ import {
 } from "lucide-react";
 
 const items = [
-  { letter: "Q", word: "Quantum-Safe",           icon: <ShieldCheck size={18} />, body: "Cryptography built to withstand attacks from large scale quantum computers, not just today's classical threats." },
-  { letter: "R", word: "Ready to Deploy",         icon: <Rocket size={18} />,      body: "Integrate in days, not quarters QuantZen™ is built to go live fast, without a re architecture cycle." },
-  { letter: "S", word: "Secure by Design",        icon: <Lock size={18} />,        body: "Post quantum protection isn't bolted on it's foundational to how QuantZen™ is engineered." },
-  { letter: "T", word: "Trust Layer",             icon: <Fingerprint size={18} />, body: "A dedicated cryptographic trust layer that authenticates and protects every request in transit." },
-  { letter: "U", word: "Unified Integration",     icon: <Link2 size={18} />,       body: "One SDK across your stack APIs, gateways, and services with a single consistent integration path." },
-  { letter: "V", word: "Verifiable Integrity",    icon: <BadgeCheck size={18} />,  body: "Every signature and exchange can be independently verified, leaving no room for silent tampering." },
-  { letter: "W", word: "Without UX Friction",     icon: <Sparkles size={18} />,    body: "Quantum safe security that your users and your engineers never have to think about." },
-  { letter: "X", word: "Xtra Defense",            icon: <ShieldPlus size={18} />,  body: "An additional hardened layer of protection stacked on top of your existing security posture." },
-  { letter: "Y", word: "Your Safety Migration",   icon: <Compass size={18} />,     body: "A guided, low risk path to post quantum readiness planned around your infrastructure, your timeline." },
-  { letter: "Z", word: "Zero Infrastructure Replacement", icon: <EyeOff size={18} />, body: "No rip and replace. QuantZen™ layers on top of what you already run." },
+  { letter: "Q", word: "Quantum-Safe", icon: <ShieldCheck size={18} />, body: "NIST-standardized post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA) and hybrid schemes engineered for long-term resilience." },
+  { letter: "R", word: "Risk & Resource Modeled", icon: <Rocket size={18} />, body: "IBM Qiskit StatevectorSampler and Gidney-Ekera resource estimation separate regulatory compliance gates from CRQC hardware forecasts." },
+  { letter: "S", word: "Sovereign & Private", icon: <Lock size={18} />, body: "Runs inside client-controlled, on-premises, or air-gapped perimeters so source code, firmware binaries, and keys stay local." },
+  { letter: "T", word: "Three-Layer Architecture", icon: <Fingerprint size={18} />, body: "Unified security intelligence spanning hardware/embedded firmware, cloud/PKI infrastructure, and application/API layers." },
+  { letter: "U", word: "Unified CBOM Discovery", icon: <Link2 size={18} />, body: "6-language Tree-sitter AST, offline binary inspection, 11-service AWS discovery, and eBPF probing exported to CycloneDX CBOM." },
+  { letter: "V", word: "Verifiable Audit Chain", icon: <BadgeCheck size={18} />, body: "SHA-256 hash-chained audit trails and 19-framework compliance mapping produce defensible evidence for auditors and regulators." },
+  { letter: "W", word: "Without Core Rewrites", icon: <Sparkles size={18} />, body: "Fail-closed bubblewrap migration sandboxes and human-in-the-loop diffs let teams modernize cryptography without breaking systems." },
+  { letter: "X", word: "eXecution via Agentic AI", icon: <ShieldPlus size={18} />, body: "24/7 SSRF-safe autonomous Red Agent continuously verifies endpoints, APIs, and cryptographic posture alongside encrypted workflows." },
+  { letter: "Y", word: "Your Agility Path", icon: <Compass size={18} />, body: "Fixed-buffer friction scoring (/cbom/agility) and key custody provenance (/cbom/provenance) highlight real upgrade blockers first." },
+  { letter: "Z", word: "Zero Infrastructure Replacement", icon: <EyeOff size={18} />, body: "No rip-and-replace required—QuantZen™ layers onto existing banking, enterprise, cloud, and OEM pipelines." },
 ];
 
 function QtoZRow({ item, index }) {
@@ -38,11 +38,10 @@ function QtoZRow({ item, index }) {
         isLeft ? "flex-row" : "flex-row-reverse text-right"
       }`}
     >
-      {/* Content card */}
       <div
         className={`flex-1 transition-all duration-700 ease-out ${
           visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-        } ${isLeft ? "max-[760px]:text-left" : "max-[760px]:text-left"}`}
+        } max-[760px]:text-left`}
         style={{ transitionDelay: `${(index % 2) * 80}ms` }}
       >
         <div
@@ -50,15 +49,14 @@ function QtoZRow({ item, index }) {
             isLeft ? "items-end text-right max-[760px]:items-start max-[760px]:text-left" : "items-start text-left"
           }`}
         >
-          <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-500">
+          <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-600">
             {item.icon}
             {item.word}
           </span>
-          <p className="text-[13.5px] leading-[1.65] text-slate-500">{item.body}</p>
+          <p className="text-[13.5px] leading-[1.65] text-slate-600">{item.body}</p>
         </div>
       </div>
 
-      {/* Center spine node */}
       <div className="relative z-10 flex flex-shrink-0 flex-col items-center">
         <div
           className={`flex h-12 w-12 items-center justify-center rounded-full text-[19px] font-extrabold text-white transition-all duration-700 ${
@@ -73,7 +71,6 @@ function QtoZRow({ item, index }) {
         </div>
       </div>
 
-      {/* Empty opposite side to balance layout */}
       <div className="flex-1 max-[760px]:hidden" />
     </div>
   );
@@ -92,7 +89,7 @@ export default function QtoZSection() {
       <div className="relative mx-auto max-w-[880px] px-6">
         <div className="mb-16 flex flex-col items-center text-center">
           <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
-            A–Z of security. Q–Z of us.
+            A–Z of security · Q–Z of QuantZen™
           </span>
           <h2 className="mt-3.5 max-w-[700px] text-[34px] font-bold text-slate-900 max-[860px]:text-[27px]">
             Your{" "}
@@ -108,13 +105,12 @@ export default function QtoZSection() {
             </span>{" "}
             of QuantZen™
           </h2>
-          <p className="mt-4.5 max-w-[560px] text-lg leading-relaxed text-gray-500">
-            Ten letters. Ten reasons. Everything QuantZen™ stands for, from
-            the first promise to the last.
+          <p className="mt-4.5 max-w-[580px] text-lg leading-relaxed text-gray-600">
+            Ten engineering principles unifying Post-Quantum Cryptography and Autonomous
+            AI Security Intelligence across the entire stack.
           </p>
         </div>
 
-        {/* Spine */}
         <div className="relative">
           <div
             className="absolute left-1/2 top-0 h-full w-[2px] -translate-x-1/2 max-[760px]:left-6"

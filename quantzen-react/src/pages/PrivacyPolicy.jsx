@@ -28,7 +28,7 @@ function SectionLabel({ children }) {
 
 function GradientHeading({ children, highlight }) {
   return (
-    <h2 className="max-w-[760px] text-[34px] max-[860px]:text-[27px] font-bold text-gray-950 leading-snug">
+    <h1 className="max-w-[760px] text-[34px] max-[860px]:text-[27px] font-bold text-gray-950 leading-snug">
       {children}{" "}
       <span
         className="bg-clip-text text-transparent"
@@ -40,7 +40,7 @@ function GradientHeading({ children, highlight }) {
       >
         {highlight}
       </span>
-    </h2>
+    </h1>
   );
 }
 
@@ -80,8 +80,8 @@ const sections = [
     number: "01",
     title: "Introduction",
     body: [
-      { type: "p", text: "Welcome to QuantZen™, a product developed by QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762), a company incorporated in the United Arab Emirates." },
-      { type: "p", text: "QuantZen™ is committed to protecting your privacy and handling your personal information responsibly. This Privacy Policy explains how we collect, use, disclose, and protect information when you visit our website or communicate with us." },
+      { type: "p", text: "Welcome to QuantZen™, a platform developed by QuantNexus Technology Private Limited (CIN: U63999KA2026PTC222762), incorporated in Karnataka, India." },
+      { type: "p", text: "QuantNexus Technology Private Limited is committed to protecting your privacy and handling your personal information responsibly in accordance with applicable Indian law, including the Digital Personal Data Protection (DPDP) Act and Rules. This Privacy Policy explains how we collect, use, disclose, and protect information when you visit www.quantzenpqc.com or communicate with us." },
       { type: "p", text: "By accessing our website, you agree to the practices described in this Privacy Policy." },
     ],
   },
@@ -93,10 +93,12 @@ const sections = [
       {
         type: "info",
         rows: [
-          ["Company", "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762)"],
-          ["Trade License No.", "17003626"],
-          ["Jurisdiction", "RAKEZ, Ras Al Khaimah Economic Zone, United Arab Emirates"],
-          ["Email", "support@quantzenpqc.com"],
+          ["Company", "QuantNexus Technology Private Limited"],
+          ["CIN", "U63999KA2026PTC222762"],
+          ["GSTIN", "29AABCQ2904R1ZX"],
+          ["Headquarters", "HSR Layout, Bengaluru, Karnataka, India"],
+          ["Email", "ashish.janghel@quantzenpqc.com"],
+          ["Phone", "+91 8147875359"],
           ["Website", "www.quantzenpqc.com"],
         ],
       },
@@ -107,16 +109,16 @@ const sections = [
     number: "03",
     title: "Information We Collect",
     body: [
-      { type: "sub", text: "Personal information" },
+      { type: "sub", text: "Personal & Business Contact Information" },
       {
         type: "list",
-        items: ["Name", "Company name", "Job title", "Email address", "Phone number", "Country", "Information submitted through contact forms"],
+        items: ["Organization name", "Work email address", "Name and job title (when provided)", "Phone number", "Inquiry context submitted through contact forms or newsletter signups"],
       },
-      { type: "sub", text: "Technical information" },
-      { type: "p", text: "When you visit our website we may automatically collect the following." },
+      { type: "sub", text: "Technical Information" },
+      { type: "p", text: "When you visit our website we may automatically collect standard operational telemetry:" },
       {
         type: "list",
-        items: ["IP address", "Browser type", "Device information", "Operating system", "Pages visited", "Time spent on pages", "Referring website", "Cookies and analytics information"],
+        items: ["IP address", "Browser type and version", "Device and operating system metadata", "Pages visited and referring URL", "Essential session and security logs"],
       },
     ],
   },
@@ -125,19 +127,16 @@ const sections = [
     number: "04",
     title: "How We Use Your Information",
     body: [
-      { type: "p", text: "We use the information we collect to:" },
+      { type: "p", text: "We use collected information strictly to:" },
       {
         type: "list",
         items: [
-          "Respond to inquiries",
-          "Schedule product demonstrations",
-          "Process partnership requests",
-          "Provide technical information",
-          "Improve website performance",
-          "Analyze website traffic",
-          "Send product updates, only where permitted",
-          "Protect our services from abuse",
-          "Comply with applicable laws",
+          "Respond to enterprise demos, pilot scoping, and partnership inquiries",
+          "Deliver requested QuantNexus Intelligence Brief updates",
+          "Provide technical architecture information and security documentation",
+          "Improve website reliability, performance, and security",
+          "Protect our web infrastructure from abuse",
+          "Comply with applicable legal and regulatory obligations",
         ],
       },
     ],
@@ -147,22 +146,21 @@ const sections = [
     number: "05",
     title: "Cookies",
     body: [
-      { type: "p", text: "Our website may use cookies to:" },
+      { type: "p", text: "Our website may use essential and optional analytics cookies to:" },
       {
         type: "list",
-        items: ["Remember preferences", "Improve user experience", "Analyze website traffic", "Maintain website security"],
+        items: ["Maintain website security and session continuity", "Remember user preferences", "Measure website performance"],
       },
-      { type: "p", text: "You may disable cookies through your browser settings." },
+      { type: "p", text: "You may manage or disable cookies through your browser settings. See our Cookie Policy for details." },
     ],
   },
   {
     id: "enterprise-communications",
     number: "06",
-    title: "Enterprise Communications",
+    title: "Enterprise Communications & Product Isolation",
     body: [
-      { type: "p", text: "If you request any of the following:" },
-      { type: "list", items: ["Product demonstrations", "Pilot programs", "Technical documentation", "SDK access"] },
-      { type: "p", text: "we may retain your business contact information for future communications." },
+      { type: "p", text: "If you request product demonstrations, pilot evaluations, workshops, or documentation, we retain your business contact details solely to coordinate those engagements." },
+      { type: "p", text: "Customer source code, firmware binaries, and CBOM inventories analyzed by QuantZen™ run inside client-controlled or air-gapped environments and are never transmitted to public marketing servers." },
     ],
   },
   {
@@ -170,14 +168,13 @@ const sections = [
     number: "07",
     title: "Information Sharing",
     body: [
-      { type: "p", text: "We do not sell personal information. Information may only be shared under the following circumstances." },
+      { type: "p", text: "We do not sell personal information. Information may only be shared under the following circumstances:" },
       {
         type: "list",
         items: [
-          "With service providers supporting our operations",
-          "Where required by law",
-          "During mergers or acquisitions",
-          "To protect our legal rights",
+          "With vetted hosting and database infrastructure providers supporting our website operations",
+          "Where required by applicable law, regulation, or court order",
+          "To protect our legal rights and prevent security incidents",
         ],
       },
     ],
@@ -187,16 +184,16 @@ const sections = [
     number: "08",
     title: "Data Security",
     body: [
-      { type: "p", text: "We implement reasonable administrative, technical, and organizational safeguards designed to protect information against unauthorized access, disclosure, alteration, or destruction." },
-      { type: "p", text: "No internet transmission can be guaranteed to be completely secure." },
+      { type: "p", text: "QuantNexus Technology Private Limited implements administrative, technical, and organizational safeguards aligned with our ISO 9001:2015 quality management and ISO 27001 information security practices." },
+      { type: "p", text: "No internet transmission can be guaranteed to be completely secure; avoid sending sensitive or confidential material before executing an NDA." },
     ],
   },
   {
     id: "international-transfers",
     number: "09",
-    title: "International Transfers",
+    title: "Jurisdiction & Processing",
     body: [
-      { type: "p", text: "Your information may be processed in jurisdictions where QuantZen™ operates or where our service providers maintain infrastructure." },
+      { type: "p", text: "Website inquiry data is processed in accordance with applicable Indian data protection law and only with infrastructure providers maintaining appropriate contractual and security safeguards." },
     ],
   },
   {
@@ -204,10 +201,10 @@ const sections = [
     number: "10",
     title: "Data Retention",
     body: [
-      { type: "p", text: "We retain information only for as long as necessary to:" },
+      { type: "p", text: "We retain business inquiry and subscription information only for as long as necessary to:" },
       {
         type: "list",
-        items: ["Provide requested services", "Meet legal obligations", "Resolve disputes", "Enforce agreements"],
+        items: ["Provide requested demonstrations or briefings", "Meet legal and compliance obligations", "Enforce agreements or resolve disputes"],
       },
     ],
   },
@@ -219,17 +216,17 @@ const sections = [
       { type: "p", text: "Depending on applicable law, you may request to:" },
       {
         type: "list",
-        items: ["Access your information", "Correct inaccurate information", "Delete personal information", "Restrict processing", "Withdraw consent where applicable"],
+        items: ["Access personal information we hold about you", "Correct inaccurate information", "Request erasure or withdrawal of consent", "Restrict specific processing activities"],
       },
-      { type: "p", text: "Requests may be sent to support@quantzenpqc.com." },
+      { type: "p", text: "Requests may be sent to ashish.janghel@quantzenpqc.com." },
     ],
   },
   {
     id: "third-party-services",
     number: "12",
-    title: "Third Party Services",
+    title: "Third-Party Links",
     body: [
-      { type: "p", text: "Our website may contain links to third party websites. We are not responsible for their privacy practices." },
+      { type: "p", text: "Our website may link to third-party sites (such as LinkedIn or X). We are not responsible for the privacy practices of external platforms." },
     ],
   },
   {
@@ -237,7 +234,7 @@ const sections = [
     number: "13",
     title: "Children's Privacy",
     body: [
-      { type: "p", text: "QuantZen™ does not knowingly collect personal information from children under 18 years of age." },
+      { type: "p", text: "QuantZen™ and QuantNexus services are intended strictly for enterprise and professional audiences and do not knowingly collect information from individuals under 18 years of age." },
     ],
   },
   {
@@ -245,7 +242,7 @@ const sections = [
     number: "14",
     title: "Changes to This Policy",
     body: [
-      { type: "p", text: "We may update this Privacy Policy periodically. The updated version will always be available on this page." },
+      { type: "p", text: "We may update this Privacy Policy periodically to reflect legal or operational updates. The current version is always published on this page." },
     ],
   },
   {
@@ -256,10 +253,11 @@ const sections = [
       {
         type: "info",
         rows: [
-          ["Company", "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762)"],
-          ["Trade License", "17003626"],
-          ["Jurisdiction", "Ras Al Khaimah Economic Zone, United Arab Emirates"],
-          ["Email", "support@quantzenpqc.com"],
+          ["Company", "QuantNexus Technology Private Limited"],
+          ["CIN", "U63999KA2026PTC222762"],
+          ["Address", "HSR Layout, Bengaluru, Karnataka, India"],
+          ["Email", "ashish.janghel@quantzenpqc.com"],
+          ["Phone", "+91 8147875359"],
         ],
       },
     ],
@@ -327,7 +325,7 @@ function PolicySection({ section, innerRef, visible }) {
         >
           {section.number}
         </span>
-        <h3 className="text-[18px] font-bold text-gray-950 leading-snug">{section.title}</h3>
+        <h2 className="text-[18px] font-bold text-gray-950 leading-snug">{section.title}</h2>
       </div>
       <div className="flex flex-col gap-3.5 pl-[3px]">
         {section.body.map((block, i) => (
@@ -361,7 +359,7 @@ function useRevealList(count) {
       return io;
     });
     return () => observers.forEach((io) => io && io.disconnect());
-  }, []);
+  }, [count]);
   return [refs, visible];
 }
 
@@ -385,9 +383,11 @@ export default function PrivacyPolicy() {
 
   return (
     <>
-      <PageMeta title="Privacy Policy" />
+      <PageMeta
+        title="Privacy Policy"
+        description="Privacy Policy of QuantNexus Technology Private Limited (CIN: U63999KA2026PTC222762) for www.quantzenpqc.com."
+      />
 
-      {/* Intro */}
       <Section className="!bg-white relative overflow-hidden">
         <div
           className="pointer-events-none absolute -top-[160px] left-1/2 -translate-x-1/2 w-[680px] h-[400px] rounded-full blur-[100px]"
@@ -405,23 +405,21 @@ export default function PrivacyPolicy() {
           >
             <SectionLabel>Legal</SectionLabel>
             <GradientHeading highlight="Privacy Policy">How we handle your</GradientHeading>
-            <p className="mt-4.5 max-w-[680px] text-lg text-slate-500 leading-relaxed">
-              QuantZen™ is built by QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) to protect information the way it protects
-              every request that passes through it. This page explains what we collect, why we
-              collect it, and the choices you have.
+            <p className="mt-4.5 max-w-[680px] text-lg text-slate-600 leading-relaxed">
+              QuantZen™ is built by QuantNexus Technology Private Limited (CIN: U63999KA2026PTC222762)
+              to respect privacy and keep sensitive cryptographic workflows inside your perimeter.
+              This page explains what website data we collect, why we collect it, and your rights.
             </p>
             <span className="mt-5 inline-flex items-center gap-2 rounded-full px-4 py-[7px] text-[12.5px] font-mono text-slate-500" style={{ background: "rgba(99,102,241,0.06)", border: "1px solid rgba(99,102,241,0.14)" }}>
-              Effective Date: July 2026
+              Effective Date: November 2026
             </span>
           </div>
         </Wrap>
       </Section>
 
-      {/* Content */}
       <Section tight className="!bg-white relative">
         <Wrap>
           <div className="flex gap-10 max-[960px]:flex-col">
-            {/* Sticky table of contents */}
             <aside className="w-[240px] shrink-0 max-[960px]:w-full">
               <div className="sticky top-24 max-[960px]:static">
                 <div
@@ -456,7 +454,6 @@ export default function PrivacyPolicy() {
               </div>
             </aside>
 
-            {/* Sections */}
             <div className="flex-1 min-w-0 flex flex-col gap-6">
               {sections.map((section, i) => (
                 <PolicySection
@@ -467,7 +464,6 @@ export default function PrivacyPolicy() {
                 />
               ))}
 
-              {/* Closing note */}
               <div
                 className="rounded-[24px] p-7 max-[640px]:p-5 flex flex-col sm:flex-row sm:items-center gap-4 justify-between"
                 style={{
@@ -475,14 +471,14 @@ export default function PrivacyPolicy() {
                 }}
               >
                 <div>
-                  <h4 className="text-white text-[16px] font-bold mb-1">Have a question about this policy?</h4>
-                  <p className="text-white/80 text-[13.5px]">We are happy to walk you through how your data is handled.</p>
+                  <h3 className="text-white text-[16px] font-bold mb-1">Have a question about this policy?</h3>
+                  <p className="text-white/85 text-[13.5px]">Reach our Bengaluru team for clarification on how website data is handled.</p>
                 </div>
                 <a
-                  href="mailto:support@quantzenpqc.com"
+                  href="mailto:ashish.janghel@quantzenpqc.com"
                   className="inline-flex items-center justify-center shrink-0 rounded-[10px] px-5 py-[10px] bg-white text-[13.5px] font-semibold text-indigo-600 no-underline whitespace-nowrap"
                 >
-                  support@quantzenpqc.com
+                  ashish.janghel@quantzenpqc.com
                 </a>
               </div>
             </div>

@@ -6,9 +6,6 @@ import Section from "../components/Section";
 const INDIGO = "rgba(99,102,241,0.42)";
 const SKY = "rgba(186,230,253,0.9)";
 const INDIGO_SOLID = "rgba(99,102,241,1)";
-const SKY_SOLID = "rgba(56,131,217,1)";
-
-/* ---------- shared reveal hooks (same pattern as Security.jsx) ---------- */
 
 function useReveal() {
   const ref = useRef(null);
@@ -54,7 +51,7 @@ function useRevealList(count) {
       return io;
     });
     return () => observers.forEach((io) => io && io.disconnect());
-  }, []);
+  }, [count]);
   return [refs, visible];
 }
 
@@ -75,8 +72,6 @@ function SectionLabel({ children }) {
     </span>
   );
 }
-
-/* ---------- icon set ---------- */
 
 function ShieldCheckIcon({ color = "#fff" }) {
   return (
@@ -111,8 +106,6 @@ function WindowIcon({ color }) {
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
       <rect x="3.5" y="5" width="17" height="14" rx="2" stroke={color} strokeWidth="1.8" />
       <path d="M3.5 9h17" stroke={color} strokeWidth="1.8" />
-      <circle cx="6.3" cy="7" r="0.6" fill={color} />
-      <circle cx="8.1" cy="7" r="0.6" fill={color} />
     </svg>
   );
 }
@@ -163,15 +156,6 @@ function ClockIcon({ color }) {
   );
 }
 
-function TrendIcon({ color }) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-      <path d="M4 16l5-5 4 4 7-8" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M15 7h5v5" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function AwardIcon({ color }) {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -180,8 +164,6 @@ function AwardIcon({ color }) {
     </svg>
   );
 }
-
-/* ---------- data ---------- */
 
 const scopeItems = [
   { icon: GlobeIcon, label: "www.quantzenpqc.com" },
@@ -198,12 +180,11 @@ const doItems = [
 ];
 
 const dontItems = [
-  "Access customer data",
-  "Modify data",
-  "Interrupt services",
-  "Perform denial of service attacks",
+  "Access customer or third-party data",
+  "Modify or delete data",
+  "Interrupt services or perform DoS attacks",
   "Use automated destructive scanning",
-  "Social engineer employees",
+  "Social engineer employees or partners",
   "Attempt physical intrusion",
 ];
 
@@ -230,8 +211,6 @@ const reportChecklist = [
   "Proof of concept",
 ];
 
-/* ---------- page ---------- */
-
 export default function ResponsibleDisclosurePolicy() {
   const [introRef, introVisible] = useReveal();
   const [scopeRef, scopeVisible] = useRevealList(scopeItems.length);
@@ -242,9 +221,11 @@ export default function ResponsibleDisclosurePolicy() {
 
   return (
     <>
-      <PageMeta title="Responsible Disclosure Policy" />
+      <PageMeta
+        title="Responsible Disclosure Policy"
+        description="Responsible Disclosure Policy for QuantZen™ and QuantNexus Technology Private Limited."
+      />
 
-      {/* ── Hero ── */}
       <Section className="!bg-white relative overflow-hidden">
         <div
           className="pointer-events-none absolute -top-[160px] left-1/2 -translate-x-1/2 w-[680px] h-[400px] rounded-full blur-[100px]"
@@ -260,7 +241,7 @@ export default function ResponsibleDisclosurePolicy() {
               transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
             }}
           >
-            <SectionLabel>Security at QuantZen™</SectionLabel>
+            <SectionLabel>Security at QuantNexus &amp; QuantZen™</SectionLabel>
             <h1 className="max-w-[780px] text-[34px] max-[860px]:text-[27px] font-bold text-gray-950 leading-snug">
               Responsible{" "}
               <span
@@ -272,19 +253,17 @@ export default function ResponsibleDisclosurePolicy() {
                 }}
               >
                 disclosure
-              </span>{" "}
-              , backed by a real safe harbor.
+              </span>
+              , backed by a good-faith safe harbor.
             </h1>
-            <p className="mt-4.5 max-w-[680px] text-lg text-slate-500 leading-relaxed">
-              Security is fundamental to our products and services. We appreciate the
-              efforts of security researchers who responsibly identify and report
-              vulnerabilities, and this policy sets out how we work together.
+            <p className="mt-4.5 max-w-[680px] text-lg text-slate-600 leading-relaxed">
+              Security is foundational to QuantNexus Technology Private Limited and QuantZen™.
+              We appreciate security researchers who responsibly identify and report vulnerabilities.
             </p>
           </div>
         </Wrap>
       </Section>
 
-      {/* ── Scope ── */}
       <Section tight className="!bg-white">
         <Wrap>
           <div className="flex flex-col items-center text-center mb-9">
@@ -292,9 +271,6 @@ export default function ResponsibleDisclosurePolicy() {
             <h2 className="max-w-[640px] text-[26px] max-[860px]:text-[22px] font-bold text-gray-950 leading-snug">
               What this policy covers
             </h2>
-            <p className="mt-2.5 max-w-[560px] text-[14.5px] text-slate-500 leading-relaxed">
-              Unless otherwise stated, this policy applies to the following surfaces.
-            </p>
           </div>
 
           <div className="max-w-[820px] mx-auto grid grid-cols-4 gap-4 max-[860px]:grid-cols-2 max-[480px]:grid-cols-1">
@@ -319,9 +295,7 @@ export default function ResponsibleDisclosurePolicy() {
                   >
                     <Icon color="#fff" />
                   </div>
-                  <span className="text-[13px] font-semibold text-gray-900 leading-snug break-words">
-                    {s.label}
-                  </span>
+                  <span className="text-[13px] font-semibold text-gray-900 leading-snug break-words">{s.label}</span>
                 </div>
               );
             })}
@@ -329,7 +303,6 @@ export default function ResponsibleDisclosurePolicy() {
         </Wrap>
       </Section>
 
-      {/* ── Do / Don't ── */}
       <Section className="!bg-white relative overflow-hidden">
         <div
           className="absolute inset-0"
@@ -349,7 +322,7 @@ export default function ResponsibleDisclosurePolicy() {
                 }}
               >
                 responsibly
-              </span>{" "}
+              </span>
               , stay inside these lines.
             </h2>
           </div>
@@ -406,7 +379,6 @@ export default function ResponsibleDisclosurePolicy() {
         </Wrap>
       </Section>
 
-      {/* ── Safe Harbor ── */}
       <Section tight className="!bg-white">
         <Wrap>
           <div
@@ -429,9 +401,9 @@ export default function ResponsibleDisclosurePolicy() {
             <div>
               <h2 className="text-[17px] font-bold text-gray-950 mb-2.5">Safe harbor</h2>
               <p className="text-[13.5px] text-gray-600 leading-[1.7] mb-3">
-                If your research is conducted in good faith, within this policy, and
-                without harming users, we will not pursue legal action against
-                legitimate security research.
+                If your research is conducted in good faith, within this policy, and without
+                harming users, QuantNexus Technology Private Limited will not pursue legal
+                action against legitimate security research.
               </p>
               <div className="flex flex-wrap gap-2">
                 {["In good faith", "Within this policy", "Without harming users"].map((t) => (
@@ -449,12 +421,7 @@ export default function ResponsibleDisclosurePolicy() {
         </Wrap>
       </Section>
 
-      {/* ── Response timeline ── */}
       <Section className="!bg-white relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute top-[5%] right-[-140px] w-[400px] h-[400px] rounded-full blur-[110px]"
-          style={{ background: `radial-gradient(circle, ${INDIGO} 0%, transparent 70%)` }}
-        />
         <Wrap className="relative">
           <div className="flex flex-col items-center text-center mb-12">
             <SectionLabel>Response timeline</SectionLabel>
@@ -500,7 +467,6 @@ export default function ResponsibleDisclosurePolicy() {
         </Wrap>
       </Section>
 
-      {/* ── Reporting ── */}
       <Section tight className="!bg-white">
         <Wrap>
           <div
@@ -521,20 +487,20 @@ export default function ResponsibleDisclosurePolicy() {
                 Found something? Send it our way.
               </h2>
               <p className="text-[13.5px] text-gray-600 leading-[1.65] mb-5">
-                Email your report and we'll take it from there.
+                Email your security report directly to our engineering team.
               </p>
               <a
-                href="mailto:support@quantzenpqc.com"
-                className="inline-flex items-center gap-2.5 rounded-full px-5 py-[11px] text-[13.5px] font-semibold text-white transition-transform duration-200 hover:-translate-y-[1px]"
+                href="mailto:ashish.janghel@quantzenpqc.com"
+                className="inline-flex items-center gap-2.5 rounded-full px-5 py-[11px] text-[13px] font-semibold text-white transition-transform duration-200 hover:-translate-y-[1px] no-underline"
                 style={{ background: "linear-gradient(135deg, #6366F1 0%, #38BFE3 100%)", boxShadow: "0 8px 22px rgba(99,102,241,0.3)" }}
               >
                 <MailIcon color="#fff" />
-                support@quantzenpqc.com
+                ashish.janghel@quantzenpqc.com
               </a>
             </div>
 
             <div className="rounded-2xl bg-white p-5" style={{ border: "1px solid rgba(99,102,241,0.1)" }}>
-              <span className="text-[11px] font-semibold uppercase tracking-[.1em] text-gray-400 mb-3 block">
+              <span className="text-[11px] font-semibold uppercase tracking-[.1em] text-gray-500 mb-3 block">
                 Please include
               </span>
               <ul className="flex flex-col gap-2.5">
@@ -550,7 +516,6 @@ export default function ResponsibleDisclosurePolicy() {
         </Wrap>
       </Section>
 
-      {/* ── Recognition ── */}
       <Section className="!bg-white">
         <Wrap>
           <div
@@ -567,9 +532,9 @@ export default function ResponsibleDisclosurePolicy() {
               <AwardIcon color="#fff" />
             </div>
             <h2 className="text-[19px] font-bold text-white mb-1.5">Recognition</h2>
-            <p className="text-[13.5px] text-white/85 leading-[1.6]">
-              With your permission, we may acknowledge responsible disclosures after
-              remediation thank you for helping keep QuantZen™ secure.
+            <p className="text-[13.5px] text-white/90 leading-[1.6]">
+              With your permission, we may acknowledge responsible disclosures after remediation.
+              Thank you for helping keep QuantZen™ secure.
             </p>
           </div>
         </Wrap>

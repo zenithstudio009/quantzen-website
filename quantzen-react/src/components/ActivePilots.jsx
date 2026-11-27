@@ -24,45 +24,71 @@ function SectionLabel({ children }) {
   );
 }
 
-const pilotThemes = [
-  "linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)",
-  "linear-gradient(135deg, #38BFE3 0%, #3B82F6 100%)",
-  "linear-gradient(135deg, #818CF8 0%, #6366F1 100%)",
-  "linear-gradient(135deg, #60D5F5 0%, #6366F1 100%)",
-];
-
-const statusStyles = {
-  live: { dot: "#10B981", text: "#047857", bg: "rgba(16,185,129,0.08)", label: "Live" },
-  pending: { dot: "#F59E0B", text: "#B45309", bg: "rgba(245,158,11,0.08)", label: "Pending" },
-  paused: { dot: "#94A3B8", text: "#475569", bg: "rgba(148,163,184,0.12)", label: "Paused" },
-};
-
-const pilots = [
+const readinessTracks = [
   {
-    name: "OkraTech",
-    category: "Marketplace",
-    status: "live",
+    name: "Discovery, CBOM & Agility Engine",
+    category: "6-Language AST · Offline Binaries · 11 AWS Services · eBPF",
+    summary:
+      "Generates CycloneDX CBOMs, detects fixed-buffer PQC overflow friction (/cbom/agility), and classifies private-key custody & CWE-338 PRNG exposure.",
+    status: "built",
     icon: "cube",
   },
   {
-    name: "Predict Protocol",
-    category: "Prediction market",
-    status: "live",
+    name: "Sandboxed PQC Migration & Red Agent",
+    category: "bubblewrap Sandbox · OpenSSL 3.5+ · Qiskit · 24/7 AI Agent",
+    summary:
+      "Simulates hybrid ML-KEM-768 / ML-DSA-65 updates in fail-closed sandboxes, runs IBM Qiskit CRQC resource modeling, and writes SHA-256 audit chains.",
+    status: "built",
+    icon: "shield",
+  },
+  {
+    name: "Hardware, Firmware & Ecosystem Extensions",
+    category: "Device Route v1 · 5-Stage Silicon Co-Design · SI Workbench",
+    summary:
+      "Partner-scoped RTOS/ELF RAM, flash & 128B MTU profiling, NIST SP 800-90B entropy validation, and semiconductor lifecycle advisory.",
+    status: "roadmap",
     icon: "chart",
   },
 ];
 
-function PilotIcon({ type, color }) {
+const statusStyles = {
+  built: {
+    dot: "#10B981",
+    text: "#047857",
+    bg: "rgba(16,185,129,0.08)",
+    label: "Built & Tested",
+  },
+  roadmap: {
+    dot: "#6366F1",
+    text: "#4338CA",
+    bg: "rgba(99,102,241,0.08)",
+    label: "Planned 2027+ / Advisory",
+  },
+};
+
+const cardThemes = [
+  "linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)",
+  "linear-gradient(135deg, #0EA5E9 0%, #4F46E5 100%)",
+  "linear-gradient(135deg, #64748B 0%, #475569 100%)",
+];
+
+function TrackIcon({ type, color }) {
   if (type === "chart") {
     return (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M3 19h18" stroke={color} strokeWidth="2" strokeLinecap="round" />
-        <path d="M4 15l5-5 4 3 7-8" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M15 5h5v5" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="6" y="6" width="12" height="12" rx="2" stroke={color} strokeWidth="2" />
+        <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke={color} strokeWidth="2" strokeLinecap="round" />
       </svg>
     );
   }
-  // default: cube
+  if (type === "shield") {
+    return (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke={color} strokeWidth="2" strokeLinejoin="round" />
+        <path d="M9 12l2 2 4-4" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
       <path d="M12 3l8 4.6v8.8L12 21l-8-4.6V7.6L12 3z" stroke={color} strokeWidth="2" strokeLinejoin="round" />
@@ -109,7 +135,7 @@ function useRevealList(count) {
             io.disconnect();
           }
         },
-        { threshold: 0.2, rootMargin: "0px 0px -60px 0px" }
+        { threshold: 0.15, rootMargin: "0px 0px -50px 0px" }
       );
       io.observe(el);
       return io;
@@ -119,15 +145,14 @@ function useRevealList(count) {
   return [refs, visible];
 }
 
-function PilotCard({ innerRef, visible, index, pilot }) {
-  const theme = pilotThemes[index % pilotThemes.length];
-  const status = statusStyles[pilot.status] || statusStyles.live;
+function ReadinessCard({ innerRef, visible, index, track }) {
+  const theme = cardThemes[index % cardThemes.length];
+  const status = statusStyles[track.status];
 
   return (
     <div
       ref={innerRef}
-      className="group relative rounded-[22px] bg-white p-6 flex flex-col items-start text-left hover:-translate-y-[3px] hover:shadow-lg transition-transform duration-300
-                 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-[380px]"
+      className="group relative rounded-[22px] bg-white p-6 flex flex-col items-start text-left hover:-translate-y-[3px] hover:shadow-lg transition-transform duration-300"
       style={{
         border: "1px solid rgba(99,102,241,0.12)",
         boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 10px 26px rgba(99,102,241,0.08)",
@@ -136,12 +161,12 @@ function PilotCard({ innerRef, visible, index, pilot }) {
         transition: `opacity 0.6s cubic-bezier(0.16,1,0.3,1) ${index * 0.08}s, transform 0.6s cubic-bezier(0.16,1,0.3,1) ${index * 0.08}s`,
       }}
     >
-      <div className="w-full flex items-start justify-between gap-4 mb-5">
+      <div className="w-full flex items-start justify-between gap-3 mb-5">
         <div
-          className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
-          style={{ background: theme, boxShadow: "0 4px 14px rgba(99,102,241,0.3)" }}
+          className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
+          style={{ background: theme, boxShadow: "0 4px 14px rgba(99,102,241,0.25)" }}
         >
-          <PilotIcon type={pilot.icon} color="#ffffff" />
+          <TrackIcon type={track.icon} color="#ffffff" />
         </div>
 
         <span
@@ -149,35 +174,22 @@ function PilotCard({ innerRef, visible, index, pilot }) {
           style={{ background: status.bg, color: status.text }}
         >
           <span className="relative flex w-[7px] h-[7px]">
-            <span
-              className="absolute inline-flex h-full w-full rounded-full opacity-60"
-              style={{
-                background: status.dot,
-                animation: pilot.status === "live" ? "pilotPing 1.8s cubic-bezier(0,0,0.2,1) infinite" : "none",
-              }}
-            />
             <span className="relative inline-flex rounded-full w-[7px] h-[7px]" style={{ background: status.dot }} />
           </span>
           {status.label}
         </span>
       </div>
 
-      <h3 className="text-[19px] font-bold text-gray-950 leading-snug mb-1.5">{pilot.name}</h3>
-      <p className="text-[13.5px] text-gray-500">{pilot.category}</p>
-
-      <style>{`
-        @keyframes pilotPing {
-          0% { transform: scale(1); opacity: 0.6; }
-          75%, 100% { transform: scale(2.4); opacity: 0; }
-        }
-      `}</style>
+      <h3 className="text-[18px] font-bold text-gray-950 leading-snug mb-1.5">{track.name}</h3>
+      <p className="font-mono text-[11.5px] text-indigo-600 mb-2.5">{track.category}</p>
+      <p className="text-[13.5px] leading-relaxed text-gray-600">{track.summary}</p>
     </div>
   );
 }
 
 export default function ActivePilots() {
   const [introRef, introVisible] = useReveal();
-  const [cardRefs, cardsVisible] = useRevealList(pilots.length);
+  const [cardRefs, cardsVisible] = useRevealList(readinessTracks.length);
 
   return (
     <Section className="!bg-white relative overflow-hidden">
@@ -188,16 +200,16 @@ export default function ActivePilots() {
       <Wrap className="relative">
         <div
           ref={introRef}
-          className="flex flex-col items-center text-center mb-10 mx-auto px-4"
+          className="flex flex-col items-center text-center mb-12 mx-auto px-4"
           style={{
             opacity: introVisible ? 1 : 0,
             transform: introVisible ? "translateY(0)" : "translateY(14px)",
             transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
           }}
         >
-          <SectionLabel>Active pilots</SectionLabel>
-          <h2 className="max-w-[560px] mx-auto text-[clamp(22px,4.2vw,30px)] font-bold text-gray-950 leading-snug">
-            Teams running{" "}
+          <SectionLabel>Platform Readiness</SectionLabel>
+          <h2 className="max-w-[680px] mx-auto text-[clamp(22px,4vw,32px)] font-bold text-gray-950 leading-snug">
+            Clear distinction between{" "}
             <span
               className="bg-clip-text text-transparent"
               style={{
@@ -206,20 +218,25 @@ export default function ActivePilots() {
                 animation: "shimmer 3s linear infinite",
               }}
             >
-              QuantZen
+              built capabilities
             </span>{" "}
-            in production today.
+            and 2027+ extensions.
           </h2>
+          <p className="mt-4 max-w-[650px] text-[15.5px] leading-relaxed text-slate-600">
+            QuantZen™ separates implemented software engines tested in-house from upcoming
+            hardware and partner-triggered expansion tracks—engaging enterprises across banking,
+            fintech, and embedded systems via scoped pilots and on-premises onboarding.
+          </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-6 px-4 sm:px-0">
-          {pilots.map((pilot, i) => (
-            <PilotCard
-              key={pilot.name}
+        <div className="grid grid-cols-3 gap-6 max-[920px]:grid-cols-1">
+          {readinessTracks.map((track, i) => (
+            <ReadinessCard
+              key={track.name}
               innerRef={(el) => (cardRefs.current[i] = el)}
               visible={cardsVisible[i]}
               index={i}
-              pilot={pilot}
+              track={track}
             />
           ))}
         </div>
