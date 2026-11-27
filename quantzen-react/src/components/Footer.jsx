@@ -220,8 +220,11 @@ export default function Footer() {
                 QuantZen<span className="align-super text-[10px] text-slate-400">™</span>
               </span>
             </div>
-            <p className="mt-3.5 max-w-[320px] text-[13px] text-slate-500">
-              Patent filed application no : 202641078837 Post quantum cybersecurity platform that enables banks, telecom operators, and fintechs to adopt quantum safe cryptography without replacing their existing infrastructure.
+            <p className="mt-3.5 max-w-[360px] text-[13px] leading-relaxed text-slate-500">
+              Autonomous Agentic AI and Post-Quantum Cryptography (PQC) platform designed to help banks, fintechs, telecom operators, semiconductor manufacturers, and critical infrastructure providers discover cryptographic vulnerabilities, automate security assessments, and transition towards quantum-safe security without replacing their existing infrastructure.
+            </p>
+            <p className="mt-2.5 max-w-[360px] font-mono text-[12px] text-slate-500">
+              Indian Patent Application No.: 202641078837 | Patent Pending
             </p>
 
             <div className="mt-5 flex items-center gap-2.5">
