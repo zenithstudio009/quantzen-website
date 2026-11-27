@@ -1,57 +1,22 @@
 import { Link } from "react-router-dom";
+import { ArrowRight, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { QuantZenMark } from "./QuantZenMark";
-
-const FEATURE_CARDS = [
-  {
-    title: "Verify · Cryptographic Intelligence",
-    desc: "6-language Tree-sitter AST, offline binary scanning, 11-service read-only AWS discovery, and eBPF wire probing exported to CycloneDX CBOM.",
-  },
-  {
-    title: "Route · Crypto-Agile Migration",
-    desc: "Fixed-buffer agility checks, secret provenance, and fail-closed bubblewrap sandboxed hybrid PQC updates (ML-KEM, ML-DSA, SLH-DSA).",
-  },
-  {
-    title: "Prove · Autonomous AI Assurance",
-    desc: "24/7 SSRF-safe Red Agent validation, IBM Qiskit CRQC risk modeling, SHA-256 chained audit trails, and 19-framework compliance mapping.",
-  },
-];
-
-const CREDENTIALS = [
-  {
-    title: "ISO 9001:2015 Certified",
-    sub: "Cert. No. E20260852167",
-  },
-  {
-    title: "ISO 27001 Aligned",
-    sub: "Information Security Controls",
-  },
-  {
-    title: "DPIIT Startup Recognition",
-    sub: "Govt. of India Recognized",
-  },
-  {
-    title: "National Quantum Mission Aligned",
-    sub: "Indigenous PQC Research",
-  },
-];
 
 function Iso9001Badge() {
   return (
-    <div className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-indigo-200/80 shadow-xs">
-      <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" fill="#EEF2FF" stroke="#4F46E5" strokeWidth="1.8" />
-        <circle cx="20" cy="20" r="14" stroke="#6366F1" strokeWidth="1" strokeDasharray="2 2" />
-        <text x="20" y="17.5" textAnchor="middle" fill="#312E81" fontSize="6.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs">
+      <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#EEF2FF" stroke="#4F46E5" strokeWidth="2.2" />
+        <text x="20" y="18" textAnchor="middle" fill="#312E81" fontSize="8" fontWeight="800" fontFamily="system-ui, sans-serif">
           ISO
         </text>
-        <text x="20" y="25" textAnchor="middle" fill="#4F46E5" fontSize="6.5" fontWeight="800" fontFamily="system-ui, sans-serif">
+        <text x="20" y="27" textAnchor="middle" fill="#4F46E5" fontSize="8" fontWeight="800" fontFamily="system-ui, sans-serif">
           9001
         </text>
-        <path d="M15 29.5L18.5 32.5L25.5 27" stroke="#059669" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <div className="text-left leading-tight">
-        <p className="text-[11px] font-bold text-slate-900 m-0">ISO 9001:2015 Certified</p>
-        <p className="text-[10px] font-mono text-indigo-700 m-0">No. E20260852167</p>
+        <span className="block text-[11px] font-semibold text-slate-900">ISO 9001:2015 Certified</span>
+        <span className="block text-[10px] font-mono text-slate-500">No. E20260852167</span>
       </div>
     </div>
   );
@@ -59,25 +24,24 @@ function Iso9001Badge() {
 
 function Iso27001Badge() {
   return (
-    <div className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-50 border border-teal-200/80 shadow-xs">
-      <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs">
+      <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path
           d="M20 3L33 8V19C33 27.5 27.2 34.2 20 37C12.8 34.2 7 27.5 7 19V8L20 3Z"
           fill="#F0FDFA"
           stroke="#0D9488"
-          strokeWidth="1.8"
+          strokeWidth="2.2"
         />
-        <text x="20" y="17.5" textAnchor="middle" fill="#134E4A" fontSize="6.2" fontWeight="800" fontFamily="system-ui, sans-serif">
+        <text x="20" y="18" textAnchor="middle" fill="#134E4A" fontSize="7.5" fontWeight="800" fontFamily="system-ui, sans-serif">
           ISO
         </text>
-        <text x="20" y="24.5" textAnchor="middle" fill="#0D9488" fontSize="6.2" fontWeight="800" fontFamily="system-ui, sans-serif">
+        <text x="20" y="26.5" textAnchor="middle" fill="#0D9488" fontSize="7.2" fontWeight="800" fontFamily="system-ui, sans-serif">
           27001
         </text>
-        <path d="M15.5 28.5L18.5 31L24.5 26" stroke="#0D9488" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <div className="text-left leading-tight">
-        <p className="text-[11px] font-bold text-slate-900 m-0">ISO 27001 Aligned</p>
-        <p className="text-[10px] font-mono text-teal-700 m-0">ISMS Security</p>
+        <span className="block text-[11px] font-semibold text-slate-900">ISO 27001 Aligned</span>
+        <span className="block text-[10px] font-mono text-slate-500">ISMS Security</span>
       </div>
     </div>
   );
@@ -85,99 +49,14 @@ function Iso27001Badge() {
 
 function PatentPendingBadge() {
   return (
-    <div className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-amber-50/80 border border-amber-300/80 shadow-xs">
-      <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" fill="#FFFBEB" stroke="#D97706" strokeWidth="1.8" />
-        <circle cx="20" cy="20" r="14" stroke="#F59E0B" strokeWidth="1" strokeDasharray="2 2" />
-        <path d="M20 9.5L22.2 14L27 14.7L23.5 18.1L24.3 22.9L20 20.6L15.7 22.9L16.5 18.1L13 14.7L17.8 14L20 9.5Z" fill="#F59E0B" />
-        <text x="20" y="31" textAnchor="middle" fill="#92400E" fontSize="5.5" fontWeight="800" fontFamily="system-ui, sans-serif">
-          PATENT
-        </text>
+    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-amber-200/90 shadow-2xs">
+      <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="#FFFBEB" stroke="#D97706" strokeWidth="2.2" />
+        <path d="M20 10L22.5 15.2L28.2 16L24.1 20L25.1 25.7L20 23L14.9 25.7L15.9 20L11.8 16L17.5 15.2L20 10Z" fill="#F59E0B" />
       </svg>
       <div className="text-left leading-tight">
-        <p className="text-[11px] font-bold text-slate-900 m-0">Patent Pending</p>
-        <p className="text-[10px] font-mono text-amber-800 m-0">App. No. 202641078837</p>
-      </div>
-    </div>
-  );
-}
-
-function ShieldCheckIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
-      <path d="M9 12l2 2 4-4" />
-    </svg>
-  );
-}
-
-function CpuIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="6" y="6" width="12" height="12" rx="2" />
-      <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
-    </svg>
-  );
-}
-
-function LockIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="4" y="11" width="16" height="9" rx="2" />
-      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-    </svg>
-  );
-}
-
-function StatusCard() {
-  return (
-    <div style={styles.statusCard} className="hero-card hero-fade" data-delay="3">
-      <div style={styles.scTopRow}>
-        <span style={styles.scTopLabel}>Platform Engine</span>
-        <span style={styles.scPill}>
-          <span style={styles.scPillDot} />
-          Verify → Route → Prove
-        </span>
-      </div>
-
-      <div style={styles.scStatsRow}>
-        <div style={styles.scStatBox}>
-          <p style={styles.scStatLabel}>DISCOVERY</p>
-          <p style={styles.scStatValue}>6-Lang CBOM</p>
-        </div>
-        <div style={styles.scStatBox}>
-          <p style={styles.scStatLabel}>CLOUD</p>
-          <p style={styles.scStatValue}>11 AWS Svcs</p>
-        </div>
-        <div style={styles.scStatBox}>
-          <p style={styles.scStatLabel}>STANDARDS</p>
-          <p style={styles.scStatValue}>NIST PQC</p>
-        </div>
-      </div>
-
-      <div style={styles.scGateway}>
-        <div style={styles.scGatewayGlow} />
-        <p style={styles.scGatewayLabel}>PRIVATE CONTROL PLANE</p>
-        <p style={styles.scGatewayTitle}>
-          <span style={styles.scLiveDot} />
-          Private Perimeter Ready
-        </p>
-        <p style={styles.scGatewayDesc}>
-          Operates locally inside air-gapped and private cloud environments-code, firmware binaries, and keys never leave your trust boundary.
-        </p>
-      </div>
-
-      <div style={styles.scFeatureRow} className="hero-feature-row">
-        <CpuIcon />
-        <span style={styles.scFeatureText}>AST, offline binary &amp; eBPF libssl discovery</span>
-      </div>
-      <div style={styles.scFeatureRow} className="hero-feature-row">
-        <LockIcon />
-        <span style={styles.scFeatureText}>Sandboxed ML-KEM, ML-DSA &amp; SLH-DSA migration</span>
-      </div>
-      <div style={styles.scFeatureRow} className="hero-feature-row">
-        <ShieldCheckIcon />
-        <span style={styles.scFeatureText}>24/7 Agentic Red Team &amp; SHA-256 audit chain</span>
+        <span className="block text-[11px] font-semibold text-slate-900">Patent Pending</span>
+        <span className="block text-[10px] font-mono text-amber-700">App. No. 202641078837</span>
       </div>
     </div>
   );
@@ -185,525 +64,140 @@ function StatusCard() {
 
 export default function AnimatedHero() {
   return (
-    <div style={styles.wrapper}>
-      {/* Full-Section HQ Cybersecurity Background Illustration */}
+    <section className="relative overflow-hidden bg-white border-b border-slate-100">
+      {/* Subtle Clean Ambient Tint */}
       <div
         aria-hidden="true"
+        className="pointer-events-none absolute -top-40 right-0 h-[560px] w-[680px] rounded-full opacity-55 blur-3xl"
         style={{
-          position: "absolute",
-          inset: 0,
-          backgroundImage: "url('/hero-cyber-bg.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center center",
-          backgroundRepeat: "no-repeat",
-          opacity: 0.34,
-          pointerEvents: "none",
-        }}
-      />
-      {/* Soft Light Readability Scrim */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
           background:
-            "linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(248,250,252,0.72) 50%, rgba(238,242,255,0.86) 100%)",
-          pointerEvents: "none",
+            "radial-gradient(closest-side, rgba(99,102,241,0.10), rgba(14,165,233,0.08), transparent)",
         }}
       />
 
-      <div style={styles.ui} className="hero-ui">
-        <div style={styles.heroGrid} className="hero-grid">
-          <div style={styles.leftCol} className="hero-left-col">
-            <div style={styles.patent} className="hero-fade" data-delay="0">
-              <span style={styles.pdot} className="pdot-anim" />
-              <span style={styles.pt}>
-                Indian Patent Application No.: 202641078837 - Patent Pending
+      <div className="relative mx-auto max-w-[1160px] px-6 sm:px-10 pt-10 sm:pt-14 pb-10">
+        {/* Clean 2-Column Wiz-Style Hero */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
+          {/* Left Column: Crisp Headline + Value Prop + Dual CTA */}
+          <div className="lg:col-span-6 text-left">
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/70 px-3.5 py-1 mb-6">
+              <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />
+              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-indigo-700">
+                Indian Patent App. No.: 202641078837 · Patent Pending
               </span>
             </div>
 
-            <h1 style={styles.h1} className="hero-fade" data-delay="1">
-              The Post-Quantum Cryptography and{" "}
+            <h1 className="font-disp text-[34px] sm:text-[44px] lg:text-[46px] font-bold tracking-[-0.03em] leading-[1.1] text-slate-950 m-0">
+              The Post-Quantum Cryptography &amp;{" "}
               <span
-                className="inline-block bg-clip-text text-transparent shimmer-text"
-                style={styles.gradientText}
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage: "linear-gradient(135deg, #4f46e5, #0284c7, #0d9488)",
+                }}
               >
                 Autonomous AI Intelligence
               </span>{" "}
-              Cybersecurity Platform
+              Platform
             </h1>
 
-            <p style={styles.sub} className="hero-fade hero-sub" data-delay="2">
-              Developed by <strong style={{ color: "#0f172a" }}>QuantNexus Technology Private Limited</strong>,{" "}
-              <strong style={{ color: "#0f172a" }}><QuantZenMark tmClassName="text-indigo-600" /></strong> unifies cryptographic discovery (CBOM),
-              fixed-buffer crypto-agility analysis, sandboxed NIST PQC migration, and 24/7 autonomous AI security verification across applications, cloud infrastructure, and embedded firmware-without replacing existing systems.
+            <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.65] text-slate-600 max-w-[540px]">
+              Built by <strong className="font-semibold text-slate-900">QuantNexus Technology Private Limited</strong>,{" "}
+              <strong className="font-semibold text-slate-900"><QuantZenMark tmClassName="text-indigo-600" /></strong> unifies
+              CycloneDX CBOM discovery, crypto-agility remediation, sandboxed NIST PQC migration, and
+              24/7 AI security verification without replacing existing infrastructure.
             </p>
 
-            <div style={styles.btns} className="hero-fade hero-btns" data-delay="3">
-              <Link to="/contact" style={styles.bp} className="hero-btn no-underline">
-                Request a Demo <span className="hero-btn-arrow">→</span>
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-indigo-600 hover:bg-indigo-700 px-6 py-3 text-[14px] font-semibold text-white no-underline shadow-[0_8px_22px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
+              >
+                Request a Demo
+                <ArrowRight size={15} />
               </Link>
-              <Link to="/product" style={styles.bs} className="hero-btn-ghost no-underline">
+              <Link
+                to="/product"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white hover:border-indigo-400 hover:text-indigo-700 px-6 py-3 text-[14px] font-semibold text-slate-800 no-underline transition-all"
+              >
                 Explore Platform Architecture
               </Link>
             </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] font-medium text-slate-500">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-teal-600" />
+                6-Language AST &amp; Binary CBOM
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-teal-600" />
+                Sandboxed NIST PQC Migration
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-teal-600" />
+                Air-Gapped &amp; On-Prem Ready
+              </span>
+            </div>
           </div>
 
-          <div style={styles.rightCol}>
-            <StatusCard />
-          </div>
-        </div>
-
-        <div
-          className="hero-fade mb-6 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_14px_40px_rgba(15,23,42,0.08)] p-5 text-left"
-          data-delay="4"
-        >
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-200/90">
-            <div className="flex items-center gap-3.5">
+          {/* Right Column: Clean Seamless HQ Cybersecurity Illustration */}
+          <div className="lg:col-span-6 relative flex items-center justify-center">
+            <div className="relative w-full max-w-[540px]">
               <img
-                src="/quantnexus-logo.png"
-                alt="QuantNexus Technology Private Limited"
-                className="h-10 w-auto object-contain shrink-0"
+                src="/hero-cyber-bg.jpg"
+                alt="QuantZen enterprise cybersecurity padlock, cryptographic key, and security engineer"
+                className="w-full h-auto object-contain select-none mix-blend-multiply"
               />
-              <div>
-                <p className="text-sm font-bold text-slate-900 m-0 leading-snug">
-                  QuantNexus Technology Private Limited
-                </p>
-                <p className="text-[11px] font-mono text-slate-500 m-0 mt-0.5">
-                  CIN: U63999KA2026PTC222762 · Indigenous PQC &amp; Agentic AI
-                </p>
-              </div>
-            </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Iso9001Badge />
-              <Iso27001Badge />
-              <PatentPendingBadge />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
-            {CREDENTIALS.map((cred) => (
-              <div
-                key={cred.title}
-                className="flex flex-col justify-center rounded-xl bg-indigo-50/75 border border-indigo-200/70 px-3.5 py-2.5"
-              >
-                <span className="text-[12px] font-bold text-slate-900 leading-tight">
-                  {cred.title}
-                </span>
-                <span className="text-[11px] font-mono text-indigo-700 mt-0.5">
-                  {cred.sub}
+              {/* Subtle Floating Verify-Route-Prove Tag */}
+              <div className="hidden sm:inline-flex items-center gap-2 absolute top-4 right-2 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 px-3.5 py-1.5 shadow-[0_8px_24px_rgba(15,23,42,0.08)]">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="font-mono text-[11px] font-semibold text-slate-800">
+                  Verify → Route → Prove
                 </span>
               </div>
-            ))}
+
+              {/* Subtle Floating Perimeter Readiness Tag */}
+              <div className="hidden sm:inline-flex items-center gap-2 absolute bottom-4 left-2 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 px-3.5 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.08)]">
+                <ShieldCheck size={15} className="text-indigo-600 shrink-0" />
+                <span className="text-[11.5px] font-semibold text-slate-800">
+                  Zero Code Exfiltration · Private Perimeter
+                </span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div style={styles.cards} className="hero-cards">
-          {FEATURE_CARDS.map((card, i) => (
-            <div
-              key={card.title}
-              style={styles.card}
-              className="hero-card hero-fade"
-              data-delay={5 + i}
-            >
-              <p style={styles.cardTitle}>{card.title}</p>
-              <p style={styles.cardDesc}>{card.desc}</p>
+        {/* Clean Single-Row Enterprise Trust & Certification Bar (Zero Duplication) */}
+        <div className="mt-10 pt-6 border-t border-slate-200/80 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div className="flex items-center gap-3 shrink-0">
+            <img
+              src="/quantnexus-logo.png"
+              alt="QuantNexus Technology Private Limited"
+              className="h-8 w-auto object-contain"
+            />
+            <div className="text-left leading-tight">
+              <p className="text-[13px] font-bold text-slate-900 m-0">
+                QuantNexus Technology Private Limited
+              </p>
+              <p className="text-[10.5px] font-mono text-slate-500 m-0">
+                CIN: U63999KA2026PTC222762
+              </p>
             </div>
-          ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Iso9001Badge />
+            <Iso27001Badge />
+            <PatentPendingBadge />
+            <span className="inline-flex items-center px-3 py-2 rounded-full bg-slate-50 border border-slate-200/90 text-[11px] font-semibold text-slate-700">
+              DPIIT Startup Recognition
+            </span>
+            <span className="inline-flex items-center px-3 py-2 rounded-full bg-slate-50 border border-slate-200/90 text-[11px] font-semibold text-slate-700">
+              National Quantum Mission Aligned
+            </span>
+          </div>
         </div>
       </div>
-
-      <style>{`
-        @keyframes blink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.25; }
-        }
-        @keyframes shimmer {
-          0% { background-position: 0% 50%; }
-          100% { background-position: 200% 50%; }
-        }
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(14px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes pulseDot {
-          0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,255,255,0.5); }
-          50% { opacity: 0.6; box-shadow: 0 0 0 4px rgba(255,255,255,0); }
-        }
-
-        .hero-fade {
-          opacity: 0;
-          animation: fadeUp 0.7s cubic-bezier(.22,1,.36,1) forwards;
-        }
-        .hero-fade[data-delay="0"] { animation-delay: .05s; }
-        .hero-fade[data-delay="1"] { animation-delay: .16s; }
-        .hero-fade[data-delay="2"] { animation-delay: .28s; }
-        .hero-fade[data-delay="3"] { animation-delay: .4s; }
-        .hero-fade[data-delay="4"] { animation-delay: .52s; }
-        .hero-fade[data-delay="5"] { animation-delay: .62s; }
-        .hero-fade[data-delay="6"] { animation-delay: .7s; }
-        .hero-fade[data-delay="7"] { animation-delay: .78s; }
-
-        .shimmer-text {
-          background-size: 200% 100%;
-          animation: shimmer 3s linear infinite;
-        }
-
-        .hero-btn {
-          position: relative;
-          overflow: hidden;
-        }
-        .hero-btn:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 14px 34px rgba(79,70,229,0.28), inset 0 1px 0 rgba(255,255,255,0.22);
-        }
-        .hero-btn-ghost:hover {
-          transform: translateY(-2px);
-          border-color: #4f46e5 !important;
-          color: #3730a3 !important;
-          background: #ffffff !important;
-        }
-        .hero-btn-arrow {
-          display: inline-block;
-          transition: transform .25s ease;
-        }
-        .hero-btn:hover .hero-btn-arrow {
-          transform: translateX(4px);
-        }
-
-        .hero-card {
-          transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-        }
-        .hero-card:hover {
-          transform: translateY(-4px);
-          border-color: rgba(79,70,229,0.35) !important;
-          box-shadow: 0 16px 36px rgba(79,70,229,0.12) !important;
-        }
-
-        .hero-feature-row {
-          transition: border-color .2s ease, background .2s ease;
-        }
-        .hero-feature-row:hover {
-          border-color: rgba(13,148,136,0.35);
-          background: rgba(13,148,136,0.04);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .pdot-anim { animation: none !important; opacity: 1 !important; }
-          .hero-fade { animation: none !important; opacity: 1 !important; transform: none !important; }
-          .shimmer-text { animation: none !important; }
-        }
-
-        @media (max-width: 860px) {
-          .hero-grid {
-            flex-direction: column !important;
-            text-align: center !important;
-            gap: 32px !important;
-          }
-          .hero-left-col {
-            text-align: center !important;
-          }
-          .hero-btns {
-            justify-content: center !important;
-          }
-          .hero-sub {
-            margin-left: auto !important;
-            margin-right: auto !important;
-          }
-        }
-      `}</style>
-    </div>
+    </section>
   );
 }
-
-const styles = {
-  wrapper: {
-    width: "100%",
-    minHeight: "clamp(580px, 84vh, 780px)",
-    background: "#ffffff",
-    position: "relative",
-    overflow: "hidden",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Inter', sans-serif",
-    paddingBottom: "clamp(48px, 7vw, 76px)",
-    borderBottom: "1px solid #e2e8f0",
-  },
-  ui: {
-    position: "relative",
-    zIndex: 3,
-    textAlign: "center",
-    padding: "clamp(36px, 5vw, 58px) clamp(16px, 4vw, 24px) 0",
-    maxWidth: "1180px",
-    width: "100%",
-  },
-  heroGrid: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "48px",
-    flexWrap: "wrap",
-    textAlign: "left",
-    marginBottom: "38px",
-  },
-  leftCol: {
-    flex: "1 1 500px",
-    minWidth: "min(300px, 100%)",
-    textAlign: "left",
-  },
-  rightCol: {
-    flex: "0 1 430px",
-    minWidth: "min(280px, 100%)",
-    display: "flex",
-    justifyContent: "center",
-  },
-  patent: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "8px",
-    padding: "6px 14px",
-    border: "1px solid rgba(217,119,6,0.35)",
-    borderRadius: "100px",
-    marginBottom: "22px",
-    background: "rgba(254,243,199,0.85)",
-  },
-  pdot: {
-    width: "6px",
-    height: "6px",
-    borderRadius: "50%",
-    background: "#d97706",
-    display: "inline-block",
-    animation: "blink 2s ease-in-out infinite",
-  },
-  pt: {
-    fontSize: "10.5px",
-    fontWeight: 700,
-    letterSpacing: "0.09em",
-    textTransform: "uppercase",
-    color: "#92400e",
-  },
-  h1: {
-    fontSize: "clamp(28px, 4.1vw, 46px)",
-    fontWeight: 800,
-    lineHeight: 1.12,
-    letterSpacing: "-0.03em",
-    color: "#0f172a",
-    margin: "0 0 20px 0",
-  },
-  gradientText: {
-    backgroundImage: "linear-gradient(135deg,#4f46e5,#0ea5e9,#0d9488,#4f46e5)",
-    backgroundSize: "200% 100%",
-  },
-  sub: {
-    fontSize: "clamp(14.5px, 1.6vw, 16px)",
-    color: "#334155",
-    lineHeight: 1.75,
-    margin: "0 0 30px",
-    maxWidth: "570px",
-  },
-  btns: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "flex-start",
-    gap: "12px",
-    flexWrap: "wrap",
-  },
-  bp: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "8px",
-    padding: "13px 26px",
-    borderRadius: "10px",
-    background: "linear-gradient(135deg,#0ea5e9,#4f46e5)",
-    color: "#fff",
-    fontSize: "14px",
-    fontWeight: 700,
-    letterSpacing: "0.01em",
-    cursor: "pointer",
-    border: "none",
-    boxShadow: "0 8px 24px rgba(79,70,229,0.28),inset 0 1px 0 rgba(255,255,255,0.18)",
-    transition: "transform .2s ease,box-shadow .2s ease",
-  },
-  bs: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "8px",
-    padding: "12px 22px",
-    borderRadius: "10px",
-    background: "rgba(255,255,255,0.92)",
-    border: "1px solid #cbd5e1",
-    color: "#1e293b",
-    fontSize: "13.5px",
-    fontWeight: 600,
-    cursor: "pointer",
-    transition: "transform .2s ease,border-color .2s ease,background .2s ease,color .2s ease",
-  },
-  cards: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-    gap: "14px",
-  },
-  card: {
-    borderRadius: "16px",
-    padding: "20px 22px",
-    textAlign: "left",
-    background: "rgba(255,255,255,0.92)",
-    border: "1px solid #e2e8f0",
-    backdropFilter: "blur(10px)",
-    WebkitBackdropFilter: "blur(10px)",
-    boxShadow: "0 6px 22px rgba(15,23,42,0.06)",
-    cursor: "default",
-  },
-  cardTitle: {
-    fontSize: "15.5px",
-    fontWeight: 700,
-    color: "#0f172a",
-    margin: "0 0 8px",
-    padding: 0,
-    letterSpacing: "-0.01em",
-    lineHeight: 1.3,
-  },
-  cardDesc: {
-    fontSize: "13px",
-    color: "#475569",
-    lineHeight: 1.6,
-    margin: 0,
-    padding: 0,
-  },
-  statusCard: {
-    width: "100%",
-    maxWidth: "430px",
-    background: "rgba(255,255,255,0.96)",
-    border: "1px solid rgba(99,102,241,0.18)",
-    borderRadius: "24px",
-    padding: "20px",
-    textAlign: "left",
-    boxShadow: "0 20px 55px rgba(15,23,42,0.12)",
-    display: "flex",
-    flexDirection: "column",
-    gap: "12px",
-  },
-  scTopRow: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "8px",
-    border: "1px solid rgba(91,33,182,0.14)",
-    borderRadius: "14px",
-    padding: "13px 16px",
-  },
-  scTopLabel: {
-    fontSize: "13.5px",
-    color: "#4b4560",
-    fontWeight: 600,
-  },
-  scPill: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "6px",
-    background: "#ccfbf1",
-    color: "#115e59",
-    fontSize: "11.5px",
-    fontWeight: 700,
-    padding: "5px 12px",
-    borderRadius: "100px",
-    whiteSpace: "nowrap",
-  },
-  scPillDot: {
-    width: "6px",
-    height: "6px",
-    borderRadius: "50%",
-    background: "#0d9488",
-    display: "inline-block",
-  },
-  scStatsRow: {
-    display: "grid",
-    gridTemplateColumns: "repeat(3, 1fr)",
-    gap: "8px",
-  },
-  scStatBox: {
-    border: "1px solid rgba(91,33,182,0.14)",
-    borderRadius: "14px",
-    padding: "11px 6px",
-    textAlign: "center",
-  },
-  scStatLabel: {
-    fontSize: "9px",
-    fontWeight: 700,
-    letterSpacing: "0.08em",
-    textTransform: "uppercase",
-    color: "#64748b",
-    margin: "0 0 4px",
-  },
-  scStatValue: {
-    fontSize: "12.5px",
-    fontWeight: 700,
-    color: "#312e81",
-    margin: 0,
-  },
-  scGateway: {
-    position: "relative",
-    background: "linear-gradient(135deg,#312e81,#0f766e)",
-    borderRadius: "16px",
-    padding: "16px 18px",
-    color: "#fff",
-    overflow: "hidden",
-  },
-  scGatewayGlow: {
-    position: "absolute",
-    top: "-40%",
-    right: "-20%",
-    width: "60%",
-    height: "160%",
-    background: "radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%)",
-    pointerEvents: "none",
-  },
-  scGatewayLabel: {
-    fontSize: "10px",
-    fontWeight: 700,
-    letterSpacing: "0.1em",
-    textTransform: "uppercase",
-    color: "rgba(255,255,255,0.78)",
-    margin: "0 0 5px",
-    position: "relative",
-  },
-  scGatewayTitle: {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    fontSize: "19px",
-    fontWeight: 800,
-    margin: "0 0 6px",
-    position: "relative",
-  },
-  scLiveDot: {
-    width: "8px",
-    height: "8px",
-    borderRadius: "50%",
-    background: "#34d399",
-    display: "inline-block",
-    animation: "pulseDot 1.8s ease-in-out infinite",
-  },
-  scGatewayDesc: {
-    fontSize: "12.5px",
-    lineHeight: 1.5,
-    color: "rgba(255,255,255,0.9)",
-    margin: 0,
-    position: "relative",
-  },
-  scFeatureRow: {
-    display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    border: "1px solid rgba(91,33,182,0.12)",
-    borderRadius: "12px",
-    padding: "11px 14px",
-  },
-  scFeatureText: {
-    fontSize: "13px",
-    fontWeight: 500,
-    color: "#1e293b",
-  },
-};

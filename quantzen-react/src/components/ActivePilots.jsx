@@ -3,8 +3,6 @@ import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import { QuantZenMark } from "./QuantZenMark";
 
-const INDIGO = "rgba(99,102,241,0.42)";
-const SKY = "rgba(186,230,253,0.9)";
 const INDIGO_SOLID = "rgba(99,102,241,1)";
 
 const eyebrowStyle = {
@@ -193,11 +191,7 @@ export default function ActivePilots() {
   const [cardRefs, cardsVisible] = useRevealList(readinessTracks.length);
 
   return (
-    <Section className="!bg-white relative overflow-hidden">
-      <div
-        className="pointer-events-none absolute -top-[140px] right-[-120px] w-[520px] h-[360px] max-w-[80vw] rounded-full blur-[100px]"
-        style={{ background: `radial-gradient(circle, ${SKY} 0%, ${INDIGO} 55%, transparent 75%)` }}
-      />
+    <Section className="!bg-white relative">
       <Wrap className="relative">
         <div
           ref={introRef}

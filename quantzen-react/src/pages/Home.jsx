@@ -75,16 +75,7 @@ export default function Home() {
 
       <AnimatedHero />
 
-      <AtomDivider from="#ffffff" to="#ffffff" />
-
-      <Section className="relative overflow-hidden bg-white">
-        <div
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/3 rounded-full blur-3xl"
-          style={{
-            background:
-              "radial-gradient(closest-side, rgba(99,102,241,0.16), rgba(186,230,253,0.22), transparent)",
-          }}
-        />
+      <Section className="relative bg-white">
         <Wrap className="relative">
           <div className="mb-14 flex flex-col items-center text-center">
             <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { KeyRound, ArrowRight } from "lucide-react";
 import { navLinks } from "../data/navLinks";
 import { QuantZenMark } from "./QuantZenMark";
 
@@ -8,17 +9,13 @@ const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/company/quantzen009/",
 };
 
-// Alternating tooth offsets give the left sidebar a machined key-bitting silhouette
-const TOOTH_OFFSETS = ["mr-0", "mr-3", "mr-1", "mr-4", "mr-0", "mr-3", "mr-1", "mr-4", "mr-0"];
-
 const SECURE_KEYS = [
   ...navLinks.map((link, idx) => ({
     ...link,
     keyChar: String(idx + 1),
-    toothMargin: TOOTH_OFFSETS[idx] || "mr-0",
   })),
-  { path: "/press", label: "Press", keyChar: "8", toothMargin: TOOTH_OFFSETS[7] },
-  { path: "/contact", label: "Request Demo", keyChar: "9", isCta: true, toothMargin: TOOTH_OFFSETS[8] },
+  { path: "/press", label: "Press", keyChar: "8" },
+  { path: "/contact", label: "Request Demo", keyChar: "9", isCta: true },
 ];
 
 function XIcon() {
@@ -51,17 +48,6 @@ function LinkedInIcon() {
   );
 }
 
-function KeyCapIcon({ size = 14 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="8" cy="15" r="4" />
-      <path d="M10.85 12.15L19 4" />
-      <path d="M18 5l2 2" />
-      <path d="M15 8l2 2" />
-    </svg>
-  );
-}
-
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [pressedKey, setPressedKey] = useState(null);
@@ -77,7 +63,7 @@ export default function Header() {
       closeMobile();
       window.setTimeout(() => {
         setPressedKey((cur) => (cur === item.keyChar ? null : cur));
-      }, 220);
+      }, 180);
     },
     [navigate, closeMobile]
   );
@@ -110,126 +96,17 @@ export default function Header() {
     return location.pathname.startsWith(path);
   };
 
+  const navItems = SECURE_KEYS.filter((k) => !k.isCta);
+  const ctaItem = SECURE_KEYS.find((k) => k.isCta);
+
   return (
     <>
-      <style>{`
-        /* Key Bow (Circular/Hexagonal Key Head at top) */
-        .key-bow {
-          background: radial-gradient(circle at 35% 25%, #1e293b 0%, #0f172a 58%, #070b16 100%);
-          border: 2px solid rgba(99, 102, 241, 0.45);
-          box-shadow:
-            0 12px 30px rgba(15, 23, 42, 0.38),
-            inset 0 2px 4px rgba(255, 255, 255, 0.14),
-            inset 0 -4px 10px rgba(2, 6, 23, 0.7);
-        }
-
-        /* Key Blade Spine */
-        .key-spine {
-          background: linear-gradient(90deg, #090e1d 0%, #111a33 55%, #0c1326 100%);
-          border-right: 2px solid rgba(99, 102, 241, 0.35);
-          box-shadow: 6px 0 22px rgba(15, 23, 42, 0.22);
-        }
-
-        /* Individual Key Tooth Button */
-        .key-tooth {
-          position: relative;
-          display: flex;
-          align-items: center;
-          gap: 9px;
-          padding: 8px 12px 8px 10px;
-          border-radius: 0 10px 10px 0;
-          background: linear-gradient(90deg, #111a33 0%, #192547 100%);
-          border: 1px solid rgba(129, 140, 248, 0.28);
-          border-left: none;
-          box-shadow:
-            0 3px 0 #050814,
-            4px 4px 12px rgba(15, 23, 42, 0.22),
-            inset 0 1px 0 rgba(255, 255, 255, 0.1);
-          color: #cbd5e1;
-          text-decoration: none;
-          transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
-          cursor: pointer;
-        }
-
-        .key-tooth:hover {
-          transform: translateX(3px);
-          border-color: rgba(56, 189, 248, 0.65);
-          color: #ffffff;
-          background: linear-gradient(90deg, #162244 0%, #1e3161 100%);
-        }
-
-        .key-tooth:active,
-        .key-tooth.key-pressed {
-          transform: translateX(5px) translateY(1px);
-          box-shadow:
-            0 1px 0 #050814,
-            2px 2px 8px rgba(56, 189, 248, 0.35),
-            inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
-
-        .key-tooth.key-active {
-          transform: translateX(4px);
-          background: linear-gradient(90deg, #1b2a52 0%, #243b73 100%);
-          border-color: rgba(56, 189, 248, 0.78);
-          color: #ffffff;
-          box-shadow:
-            0 2px 0 #050814,
-            0 0 18px rgba(56, 189, 248, 0.28),
-            inset 0 1px 0 rgba(125, 211, 252, 0.28);
-        }
-
-        .key-tooth-cta {
-          background: linear-gradient(90deg, #4338ca 0%, #0284c7 100%);
-          border-color: rgba(125, 211, 252, 0.65);
-          color: #ffffff;
-          box-shadow:
-            0 3px 0 #1e1b4b,
-            4px 6px 16px rgba(79, 70, 229, 0.35),
-            inset 0 1px 0 rgba(255, 255, 255, 0.28);
-        }
-
-        .key-tooth-cta:hover {
-          background: linear-gradient(90deg, #4f46e5 0%, #0ea5e9 100%);
-          color: #ffffff;
-        }
-
-        .key-num {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 22px;
-          height: 22px;
-          flex-shrink: 0;
-          border-radius: 5px;
-          font-family: var(--font-mono);
-          font-size: 11px;
-          font-weight: 700;
-          background: #070b16;
-          color: #94a3b8;
-          border: 1px solid rgba(148, 163, 184, 0.28);
-          transition: all 0.18s ease;
-        }
-
-        .key-tooth:hover .key-num,
-        .key-tooth.key-active .key-num {
-          color: #38bdf8;
-          border-color: rgba(56, 189, 248, 0.7);
-          background: rgba(56, 189, 248, 0.14);
-        }
-
-        .key-tooth-cta .key-num {
-          background: rgba(15, 23, 42, 0.45);
-          color: #ffffff;
-          border-color: rgba(255, 255, 255, 0.35);
-        }
-      `}</style>
-
-      {/* Mobile Top Bar (< 1024px) */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 h-[60px] bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 flex items-center justify-between shadow-xs">
+      {/* Mobile Top Header (< 1024px) */}
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 h-[60px] bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 no-underline" onClick={closeMobile}>
           <img src="/Logo.png" alt="QuantZen logo" className="w-8 h-8 object-contain rounded-lg" />
           <div className="flex flex-col leading-none">
-            <span className="text-[16px] font-extrabold tracking-tight text-slate-900">
+            <span className="text-[16px] font-bold tracking-tight text-slate-900">
               <QuantZenMark tmClassName="text-indigo-600" />
             </span>
             <span className="text-[9px] font-semibold tracking-[0.08em] uppercase text-slate-500">
@@ -242,19 +119,19 @@ export default function Header() {
           <Link
             to="/contact"
             onClick={closeMobile}
-            className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold no-underline shadow-sm"
+            className="px-3.5 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-semibold no-underline"
           >
-            Demo
+            Request Demo
           </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
-            aria-label="Toggle Secure Key navigation"
+            aria-label="Toggle navigation"
             aria-expanded={mobileOpen}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 text-slate-800 text-xs font-mono"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-medium"
           >
-            <KeyCapIcon size={13} />
-            <span>{mobileOpen ? "CLOSE" : "KEY NAV"}</span>
+            <KeyRound size={13} className="text-indigo-600" />
+            <span>{mobileOpen ? "Close" : "Menu"}</span>
           </button>
         </div>
       </header>
@@ -262,128 +139,134 @@ export default function Header() {
       {/* Mobile Backdrop */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs"
+          className="lg:hidden fixed inset-0 z-40 bg-slate-900/25 backdrop-blur-[2px]"
           onClick={closeMobile}
           aria-hidden="true"
         />
       )}
 
-      {/* Left-Side Physical Key Silhouette Sidebar */}
+      {/* Clean Left-Side Enterprise Sidebar with Single-Key Shortcuts */}
       <aside
-        aria-label="Secure Key Navigation"
-        className={`fixed top-0 left-0 bottom-0 z-50 w-[252px] flex flex-col py-3 pl-2.5 pr-1 pointer-events-none transition-transform duration-200 ease-out ${
+        aria-label="Primary Navigation"
+        className={`fixed top-0 left-0 bottom-0 z-50 w-[232px] bg-white border-r border-slate-200/85 flex flex-col justify-between px-4 py-5 transition-transform duration-200 ease-out ${
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
-        <div className="pointer-events-auto flex flex-col h-full">
-          {/* KEY BOW (Rounded circular/oval head of the key) */}
-          <div className="key-bow relative rounded-[34px] px-4 pt-3 pb-4 flex flex-col items-center text-center shrink-0">
-            {/* Keyring Eyelet */}
-            <div
-              className="w-6 h-3 rounded-full bg-white/90 border-2 border-indigo-400/60 shadow-inner mb-2.5"
-              aria-hidden="true"
+        <div className="flex flex-col min-h-0">
+          {/* Brand Header */}
+          <Link
+            to="/"
+            onClick={closeMobile}
+            className="flex items-center gap-3 px-1.5 pb-5 no-underline"
+          >
+            <img
+              src="/Logo.png"
+              alt="QuantZen logo"
+              className="w-8 h-8 object-contain rounded-lg shrink-0"
             />
-            <Link to="/" onClick={closeMobile} className="flex items-center gap-2.5 no-underline">
-              <img
-                src="/Logo.png"
-                alt="QuantZen logo"
-                className="w-9 h-9 object-contain rounded-xl bg-white/95 p-1 shadow-sm"
-              />
-              <div className="flex flex-col items-start leading-tight">
-                <span className="text-[18px] font-extrabold tracking-tight text-white">
-                  <QuantZenMark tmClassName="text-sky-400" />
-                </span>
-                <span className="text-[9px] font-semibold tracking-[0.08em] uppercase text-slate-400">
-                  by QuantNexus
-                </span>
-              </div>
-            </Link>
-
-            <div className="mt-3 w-full flex items-center justify-between px-2.5 py-1 rounded-full bg-[#040710] border border-slate-700/70">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] font-semibold tracking-[0.08em] uppercase text-emerald-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Secure Key
+            <div className="flex flex-col leading-tight">
+              <span className="text-[17px] font-bold tracking-tight text-slate-900">
+                <QuantZenMark tmClassName="text-indigo-600" />
               </span>
-              <span className="font-mono text-[9px] text-slate-300 uppercase tracking-wider">
-                Press 1-9
+              <span className="text-[10px] font-medium tracking-[0.06em] uppercase text-slate-400">
+                by QuantNexus
               </span>
             </div>
+          </Link>
+
+          {/* Subtle Secure Key Indicator */}
+          <div className="mb-4 mx-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/75 flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600">
+              <KeyRound size={12} className="text-indigo-600" />
+              Quick Key Nav
+            </span>
+            <span className="font-mono text-[10px] text-slate-400">
+              1-9
+            </span>
           </div>
 
-          {/* KEY COLLAR (Neck tapering from Key Bow to Key Blade) */}
-          <div className="flex items-center pl-4 shrink-0" aria-hidden="true">
-            <div className="w-[108px] h-2.5 bg-gradient-to-b from-[#1a2544] to-[#0f172a] border-x border-indigo-400/35" />
-          </div>
+          {/* Clean Navigation Links */}
+          <nav className="flex flex-col gap-0.5 overflow-y-auto pr-0.5" aria-label="Main navigation">
+            {navItems.map((item) => {
+              const active = isRouteActive(item.path);
+              const pressed = pressedKey === item.keyChar;
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => triggerKeyNav(item)}
+                  className={`group relative flex items-center justify-between px-3 py-2 rounded-lg text-[13.5px] no-underline transition-all duration-150 ${
+                    active
+                      ? "bg-indigo-50/90 text-indigo-700 font-semibold"
+                      : "text-slate-600 font-medium hover:bg-slate-50 hover:text-slate-900"
+                  } ${pressed ? "scale-[0.98]" : ""}`}
+                >
+                  {active && (
+                    <span
+                      className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-indigo-600"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="truncate">{item.label}</span>
+                  <kbd
+                    className={`inline-flex items-center justify-center w-5 h-5 rounded-[5px] font-mono text-[10.5px] transition-colors ${
+                      active
+                        ? "bg-white text-indigo-600 border border-indigo-200 font-semibold shadow-[0_1px_0_rgba(99,102,241,0.18)]"
+                        : "bg-slate-50 text-slate-400 border border-slate-200/90 group-hover:bg-white group-hover:text-slate-600 shadow-[0_1px_0_#e2e8f0]"
+                    }`}
+                  >
+                    {item.keyChar}
+                  </kbd>
+                </NavLink>
+              );
+            })}
+          </nav>
+        </div>
 
-          {/* KEY BLADE & PROTRUDING KEY TEETH */}
-          <div className="flex-1 flex min-h-0">
-            {/* Machined Key Spine (left shaft) */}
-            <div className="key-spine w-4 rounded-bl-2xl shrink-0 ml-1" aria-hidden="true" />
-
-            {/* Key Teeth Stack (each nav item is a protruding tooth on the right edge) */}
-            <nav
-              className="flex-1 flex flex-col justify-between py-1 overflow-y-auto pr-1"
-              aria-label="Main navigation"
+        {/* Bottom CTA & Social Links */}
+        <div className="pt-4 border-t border-slate-100 flex flex-col gap-3.5">
+          {ctaItem && (
+            <Link
+              to={ctaItem.path}
+              onClick={() => triggerKeyNav(ctaItem)}
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-semibold no-underline shadow-[0_4px_14px_rgba(79,70,229,0.25)] transition-all ${
+                pressedKey === ctaItem.keyChar ? "scale-[0.98]" : ""
+              }`}
             >
-              <div className="flex flex-col gap-1.5">
-                {SECURE_KEYS.map((item) => {
-                  const active = isRouteActive(item.path);
-                  const pressed = pressedKey === item.keyChar;
-                  return (
-                    <NavLink
-                      key={item.path}
-                      to={item.path}
-                      onClick={() => triggerKeyNav(item)}
-                      className={`key-tooth ${item.toothMargin} ${
-                        item.isCta ? "key-tooth-cta mt-1" : ""
-                      } ${active && !item.isCta ? "key-active" : ""} ${
-                        pressed ? "key-pressed" : ""
-                      }`}
-                    >
-                      <span className="key-num" aria-hidden="true">
-                        {item.keyChar}
-                      </span>
-                      <span className="text-[12.5px] font-semibold tracking-tight flex-1 truncate">
-                        {item.label}
-                      </span>
-                      {active && !item.isCta && (
-                        <span
-                          className="w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </NavLink>
-                  );
-                })}
-              </div>
+              <span className="inline-flex items-center gap-1.5">
+                {ctaItem.label}
+                <ArrowRight size={13} />
+              </span>
+              <kbd className="inline-flex items-center justify-center w-5 h-5 rounded-[5px] bg-white/15 border border-white/25 font-mono text-[10.5px] text-white">
+                {ctaItem.keyChar}
+              </kbd>
+            </Link>
+          )}
 
-              {/* Key Blade Tip */}
-              <div className="mt-2 mr-3 rounded-r-xl rounded-bl-xl bg-[#0b1122] border border-l-0 border-indigo-500/25 px-3 py-2 flex items-center justify-between shadow-md">
-                <span className="font-mono text-[9.5px] text-slate-400 uppercase tracking-wider">
-                  1-Key Nav
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <a
-                    href={SOCIAL_LINKS.x}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Follow QuantZen on X"
-                    className="w-6 h-6 rounded-md bg-slate-900 border border-slate-700/70 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400/50 transition-colors"
-                  >
-                    <XIcon />
-                  </a>
-                  <a
-                    href={SOCIAL_LINKS.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Follow QuantZen on LinkedIn"
-                    className="w-6 h-6 rounded-md bg-slate-900 border border-slate-700/70 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400/50 transition-colors"
-                  >
-                    <LinkedInIcon />
-                  </a>
-                </div>
-              </div>
-            </nav>
+          <div className="flex items-center justify-between px-1">
+            <span className="font-mono text-[10px] text-slate-400">
+              ISO 9001:2015
+            </span>
+            <div className="flex items-center gap-1.5">
+              <a
+                href={SOCIAL_LINKS.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow QuantZen on X"
+                className="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:border-indigo-300 transition-colors"
+              >
+                <XIcon />
+              </a>
+              <a
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow QuantZen on LinkedIn"
+                className="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:border-indigo-300 transition-colors"
+              >
+                <LinkedInIcon />
+              </a>
+            </div>
           </div>
         </div>
       </aside>
