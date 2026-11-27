@@ -7,9 +7,16 @@ import newsletterRoutes from "./routes/newsletter.routes.js";
 const app = express();
 
 // Allow requests from your frontend dev/prod origin(s)
-const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
-  .split(",")
-  .map((o) => o.trim());
+const allowedOrigins = [
+  ...(process.env.CLIENT_ORIGIN || "http://localhost:5173")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean),
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : null,
+].filter(Boolean);
 
 app.use(
   cors({

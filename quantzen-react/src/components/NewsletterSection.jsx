@@ -159,7 +159,7 @@ export default function NewsletterSection() {
     setStatus("loading");
     try {
       const res = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/newsletter`,
+        `${import.meta.env.VITE_API_URL || ""}/api/newsletter`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

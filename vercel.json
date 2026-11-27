@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "quantzen-react/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    },
+    {
+      "src": "backend/api/index.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/backend/api/index.js"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "/quantzen-react/assets/$1"
+    },
+    {
+      "src": "/(.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico|json|txt|woff2?|ttf|eot|css|js|mp4|webm|pdf))",
+      "dest": "/quantzen-react/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/quantzen-react/index.html"
+    }
+  ]
+}
