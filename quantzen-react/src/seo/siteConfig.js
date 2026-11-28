@@ -40,5 +40,10 @@ export const SITE_CONFIG = {
       jobTitle: "Chief Marketing Officer",
       url: "https://www.linkedin.com/in/nitish-naik-044b5377/",
     },
+    researchTeam: {
+      "@type": "Organization",
+      name: "QuantNexus Technology Private Limited Research Team",
+      url: "https://www.quantzenpqc.com/",
+    },
   },
 };

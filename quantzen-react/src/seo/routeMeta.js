@@ -326,6 +326,27 @@ export const ROUTE_META = [
     changefreq: "monthly",
     lastmod: "2026-11-27",
   },
+  // Whitepapers
+  {
+    path: "/resources/whitepapers/understanding-post-quantum-cryptography",
+    title: "Post-Quantum Cryptography Explained: The Quantum Era | QuantZen",
+    exactTitle: true,
+    description:
+      "A free, non-technical guide to quantum computing, post-quantum cryptography, digital security and how organisations can prepare for the quantum era.",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-11-28",
+    dateModified: "2026-11-28",
+    headline: "THE QUANTUM ERA: Understanding the Future of Digital Security",
+    breadcrumbs: [
+      { name: "Resources", path: "/knowledge" },
+      { name: "Whitepapers · The Quantum Era", path: "/resources/whitepapers/understanding-post-quantum-cryptography" },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+    lastmod: "2026-11-28",
+  },
   // Knowledge Hub & Cluster Pillar Guides
   {
     path: "/knowledge",

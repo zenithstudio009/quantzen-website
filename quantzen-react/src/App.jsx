@@ -11,6 +11,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import WhyNow from "./pages/Whynow";
 import NotFound from "./pages/NotFound";
+import WhitepaperQuantumEra from "./pages/WhitepaperQuantumEra";
 
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfUse = lazy(() => import("./pages/TermsOfUse"));
@@ -78,6 +79,12 @@ export default function App() {
           <Route path="/tools/pqc-algorithm-comparator" element={<PqcComparatorTool />} />
           <Route path="/tools/cbom-explorer" element={<CbomExplorerTool />} />
           <Route path="/tools/nist-pqc-reference" element={<NistReferenceTool />} />
+
+          {/* Whitepapers */}
+          <Route
+            path="/resources/whitepapers/understanding-post-quantum-cryptography"
+            element={<WhitepaperQuantumEra />}
+          />
 
           {/* 8-Cluster PQC Knowledge Hub & Pillar Guides */}
           <Route path="/knowledge" element={<KnowledgeHub />} />

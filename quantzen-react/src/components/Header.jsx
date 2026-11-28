@@ -138,7 +138,7 @@ const MENU_GROUPS = [
   {
     id: "resources",
     label: "Resources",
-    matchPrefixes: ["/knowledge", "/tools"],
+    matchPrefixes: ["/knowledge", "/tools", "/resources/"],
     columns: [
       {
         heading: "Interactive Tools",
@@ -170,8 +170,14 @@ const MENU_GROUPS = [
         ],
       },
       {
-        heading: "Knowledge Center",
+        heading: "Whitepapers & Knowledge",
         items: [
+          {
+            to: "/resources/whitepapers/understanding-post-quantum-cryptography",
+            title: "Whitepapers · The Quantum Era",
+            desc: "15-page non-technical guide to PQC, AI & digital trust",
+            icon: BookOpen,
+          },
           {
             to: "/knowledge",
             title: "PQC Knowledge Hub",
@@ -302,7 +308,7 @@ export default function Header() {
           : "bg-white/95 backdrop-blur-md border-b border-slate-100"
       }`}
     >
-      <div className="mx-auto max-w-[1160px] px-6 sm:px-10 h-[72px] flex items-center justify-between gap-6">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6 xl:px-10 h-[72px] flex items-center justify-between gap-3 xl:gap-6">
         {/* Left: Brand Wordmark */}
         <Link to="/" className="flex items-center gap-2.5 no-underline shrink-0">
           <img
@@ -321,7 +327,7 @@ export default function Header() {
         </Link>
 
         {/* Center: Clean Horizontal Wiz-Style Navigation */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Main navigation">
           {MENU_GROUPS.slice(0, 3).map((group) => {
             const isOpen = openMenu === group.id;
             const active = isGroupActive(group);
@@ -332,7 +338,7 @@ export default function Header() {
                 onMouseEnter={() => handleMouseEnter(group.id)}
                 onClick={() => handleGroupClick(group.id)}
                 aria-expanded={isOpen}
-                className={`inline-flex items-center gap-1 whitespace-nowrap px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3.5 py-2 rounded-full text-[13.5px] xl:text-[14px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
                   isOpen || active
                     ? "text-indigo-600 bg-indigo-50/70"
                     : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -351,7 +357,7 @@ export default function Header() {
             to="/whynow"
             onMouseEnter={() => setOpenMenu(null)}
             className={({ isActive }) =>
-              `inline-flex items-center whitespace-nowrap px-3.5 py-2 rounded-full text-[14px] font-medium no-underline transition-colors ${
+              `inline-flex items-center whitespace-nowrap px-2.5 xl:px-3.5 py-2 rounded-full text-[13.5px] xl:text-[14px] font-medium no-underline transition-colors ${
                 isActive
                   ? "text-indigo-600 bg-indigo-50/70"
                   : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -371,7 +377,7 @@ export default function Header() {
                 onMouseEnter={() => handleMouseEnter(group.id)}
                 onClick={() => handleGroupClick(group.id)}
                 aria-expanded={isOpen}
-                className={`inline-flex items-center gap-1 whitespace-nowrap px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3.5 py-2 rounded-full text-[13.5px] xl:text-[14px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
                   isOpen || active
                     ? "text-indigo-600 bg-indigo-50/70"
                     : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -388,16 +394,16 @@ export default function Header() {
         </nav>
 
         {/* Right: Utility Link + Wiz-Style Primary Conversion CTA */}
-        <div className="hidden lg:flex items-center gap-4 shrink-0">
+        <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
           <Link
             to="/tools/quantum-readiness-assessment"
-            className="whitespace-nowrap text-[13.5px] font-medium text-slate-700 hover:text-indigo-600 no-underline transition-colors"
+            className="hidden xl:inline-block whitespace-nowrap text-[13.5px] font-medium text-slate-700 hover:text-indigo-600 no-underline transition-colors"
           >
             Readiness Check
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-5 py-2.5 text-[13.5px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-4 xl:px-5 py-2.5 text-[13.5px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
           >
             <span>Request a Demo</span>
             <ArrowRight size={14} />

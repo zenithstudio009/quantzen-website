@@ -32,6 +32,12 @@ export default function KnowledgeHub() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
+                to="/resources/whitepapers/understanding-post-quantum-cryptography"
+                className="rounded-lg bg-[#13BCE5] px-5 py-2.5 text-sm font-semibold text-[#071B35] no-underline hover:bg-sky-300"
+              >
+                Read Whitepaper 001: The Quantum Era →
+              </Link>
+              <Link
                 to="/tools/quantum-readiness-assessment"
                 className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white no-underline hover:bg-indigo-700"
               >

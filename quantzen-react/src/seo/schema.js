@@ -96,9 +96,22 @@ export function buildSoftwareApplicationSchema(meta) {
 
 export function buildTechArticleSchema(meta) {
   const author = SITE_CONFIG.authors[meta.authorKey || "ashish"] || SITE_CONFIG.authors.ashish;
+  const authorSchema =
+    author["@type"] === "Organization"
+      ? {
+          "@type": "Organization",
+          name: author.name,
+          url: author.url,
+        }
+      : {
+          "@type": "Person",
+          name: author.name,
+          jobTitle: author.jobTitle,
+          url: author.url,
+        };
   return {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": meta.schemaType === "Article" ? "Article" : "TechArticle",
     headline: meta.headline || meta.title,
     description: meta.description,
     url: buildCanonicalUrl(meta.path),
@@ -106,12 +119,7 @@ export function buildTechArticleSchema(meta) {
     datePublished: meta.datePublished || "2026-11-27",
     dateModified: meta.dateModified || "2026-11-27",
     inLanguage: "en",
-    author: {
-      "@type": "Person",
-      name: author.name,
-      jobTitle: author.jobTitle,
-      url: author.url,
-    },
+    author: authorSchema,
     publisher: { "@id": `${SITE_CONFIG.domain}/#organization` },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -142,7 +150,7 @@ export function buildPageSchemas(meta) {
   if (meta.schemaType === "SoftwareApplication") {
     schemas.push(buildSoftwareApplicationSchema(meta));
   }
-  if (meta.schemaType === "TechArticle") {
+  if (meta.schemaType === "TechArticle" || meta.schemaType === "Article") {
     schemas.push(buildTechArticleSchema(meta));
   }
   if (meta.schemaType === "Person") {

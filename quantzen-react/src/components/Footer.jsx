@@ -48,6 +48,7 @@ const solutionLinks = [
 ];
 
 const knowledgeLinks = [
+  { label: "Whitepaper: The Quantum Era", to: "/resources/whitepapers/understanding-post-quantum-cryptography" },
   { label: "PQC Knowledge Hub", to: "/knowledge" },
   { label: "Free PQC & CBOM Tools", to: "/tools" },
   { label: "Readiness Assessment", to: "/tools/quantum-readiness-assessment" },

@@ -1,4 +1,15 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/QuantZen_Whitepaper_001_The_Quantum_Era.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.quantzenpqc.com/resources/whitepapers/understanding-post-quantum-cryptography>; rel=\"canonical\""
+        }
+      ]
+    }
+  ]
 }

@@ -80,18 +80,16 @@ export default function AnimatedHero() {
       />
 
       <div className="relative mx-auto max-w-[1160px] px-6 sm:px-10 pt-6 sm:pt-8 pb-6">
-        {/* Top-Right Cybersecurity Paper CTA */}
+        {/* Top-Right Whitepaper 001 CTA */}
         <div className="flex justify-end mb-5">
-          <a
-            href="/QuantNexus_QuantZen_Cybersecurity_Paper_v1.0.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/resources/whitepapers/understanding-post-quantum-cryptography"
             className="inline-flex items-center gap-2 rounded-full border border-indigo-200/90 bg-white/95 hover:border-indigo-500 hover:bg-indigo-50/70 px-4 py-2 text-[12.5px] font-semibold text-indigo-700 no-underline shadow-[0_4px_14px_rgba(79,70,229,0.08)] transition-all hover:-translate-y-0.5"
           >
             <FileText size={14} className="text-indigo-600 shrink-0" />
-            <span>QuantNexus &amp; QuantZen™ Cybersecurity Paper</span>
+            <span>Whitepaper 001: The Quantum Era</span>
             <ArrowUpRight size={14} className="text-indigo-500 shrink-0" />
-          </a>
+          </Link>
         </div>
 
         {/* Clean 2-Column Wiz-Style Hero */}
