@@ -1,9 +1,10 @@
 import { Router } from "express";
 import ContactMessage from "../models/ContactMessage.js";
+import { sendContactNotification } from "../services/mailer.js";
 
 const router = Router();
 
-// POST /api/contact  -> save a new contact form submission
+// POST /api/contact  -> save a new contact form submission and email notification
 router.post("/", async (req, res) => {
   try {
     const { organization, email, interest, context } = req.body;
@@ -15,10 +16,13 @@ router.post("/", async (req, res) => {
       context,
     });
 
+    const mailResult = await sendContactNotification(message);
+
     return res.status(201).json({
       success: true,
       message: "Thank you. Your message has been received.",
       data: message,
+      emailSent: mailResult.sent,
     });
   } catch (err) {
     if (err.name === "ValidationError") {

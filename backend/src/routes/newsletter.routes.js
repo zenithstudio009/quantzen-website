@@ -1,9 +1,10 @@
 import { Router } from "express";
 import Subscriber from "../models/Subscriber.js";
+import { sendNewsletterNotification } from "../services/mailer.js";
 
 const router = Router();
 
-// POST /api/newsletter -> subscribe a new email
+// POST /api/newsletter -> subscribe a new email and notify team
 router.post("/", async (req, res) => {
   try {
     const { email } = req.body;
@@ -19,11 +20,13 @@ router.post("/", async (req, res) => {
     }
 
     const subscriber = await Subscriber.create({ email });
+    const mailResult = await sendNewsletterNotification(subscriber);
 
     return res.status(201).json({
       success: true,
       message: "Subscribed successfully.",
       data: subscriber,
+      emailSent: mailResult.sent,
     });
   } catch (err) {
     if (err.code === 11000) {
