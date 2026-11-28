@@ -23,7 +23,6 @@ export function buildOrganizationSchema() {
     description:
       "QuantNexus Technology Private Limited develops QuantZen, an autonomous agentic AI and Post-Quantum Cryptography cybersecurity platform built around Verify, Route, and Prove.",
     email: SITE_CONFIG.email,
-    telephone: SITE_CONFIG.phone,
     address: {
       "@type": "PostalAddress",
       ...SITE_CONFIG.address,

@@ -493,12 +493,12 @@ export default function ResponsibleDisclosurePolicy() {
                 Email your security report directly to our engineering team.
               </p>
               <a
-                href="mailto:ashish.janghel@quantzenpqc.com"
+                href="mailto:support@quantzenpqc.com"
                 className="inline-flex items-center gap-2.5 rounded-full px-5 py-[11px] text-[13px] font-semibold text-white transition-transform duration-200 hover:-translate-y-[1px] no-underline"
                 style={{ background: "linear-gradient(135deg, #6366F1 0%, #38BFE3 100%)", boxShadow: "0 8px 22px rgba(99,102,241,0.3)" }}
               >
                 <MailIcon color="#fff" />
-                ashish.janghel@quantzenpqc.com
+                support@quantzenpqc.com
               </a>
             </div>
 

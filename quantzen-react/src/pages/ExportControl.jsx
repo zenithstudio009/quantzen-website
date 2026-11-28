@@ -469,10 +469,10 @@ export default function ExportControl() {
               Reach out to QuantNexus Technology Private Limited and we will help direct your inquiry.
             </p>
             <a
-              href="mailto:ashish.janghel@quantzenpqc.com"
+              href="mailto:support@quantzenpqc.com"
               className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-[10px] text-[13.5px] font-semibold text-indigo-700 transition-transform duration-200 hover:-translate-y-[1px] no-underline"
             >
-              ashish.janghel@quantzenpqc.com
+              support@quantzenpqc.com
             </a>
           </div>
         </Wrap>

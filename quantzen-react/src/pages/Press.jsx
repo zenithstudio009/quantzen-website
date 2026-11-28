@@ -14,7 +14,7 @@ const verifiedFactSheet = [
   ["Information Security", "ISO/IEC 27001:2022 (Certificate No. ECI/2608/4684, Euroswiss Certification Inc., valid through Aug 19, 2029)"],
   ["Startup & Mission Alignment", "DPIIT Startup Recognition (Cert. No. DIPP285619, issued Sept 29, 2026, valid through June 19, 2036) · National Quantum Mission (NQM) aligned"],
   ["Headquarters", "HSR Layout, Bengaluru, Karnataka, India"],
-  ["Press & Inquiries", "ashish.janghel@quantzenpqc.com · +91 8147875359"],
+  ["Press & Inquiries", "support@quantzenpqc.com"],
 ];
 
 export default function Press() {

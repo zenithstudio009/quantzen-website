@@ -97,8 +97,7 @@ const sections = [
           ["CIN", "U63999KA2026PTC222762"],
           ["GSTIN", "29AABCQ2904R1ZX"],
           ["Headquarters", "HSR Layout, Bengaluru, Karnataka, India"],
-          ["Email", "ashish.janghel@quantzenpqc.com"],
-          ["Phone", "+91 8147875359"],
+          ["Email", "support@quantzenpqc.com"],
           ["Website", "www.quantzenpqc.com"],
         ],
       },
@@ -218,7 +217,7 @@ const sections = [
         type: "list",
         items: ["Access personal information we hold about you", "Correct inaccurate information", "Request erasure or withdrawal of consent", "Restrict specific processing activities"],
       },
-      { type: "p", text: "Requests may be sent to ashish.janghel@quantzenpqc.com." },
+      { type: "p", text: "Requests may be sent to support@quantzenpqc.com." },
     ],
   },
   {
@@ -256,8 +255,7 @@ const sections = [
           ["Company", "QuantNexus Technology Private Limited"],
           ["CIN", "U63999KA2026PTC222762"],
           ["Address", "HSR Layout, Bengaluru, Karnataka, India"],
-          ["Email", "ashish.janghel@quantzenpqc.com"],
-          ["Phone", "+91 8147875359"],
+          ["Email", "support@quantzenpqc.com"],
         ],
       },
     ],
@@ -478,10 +476,10 @@ export default function PrivacyPolicy() {
                   <p className="text-white/85 text-[13.5px]">Reach our Bengaluru team for clarification on how website data is handled.</p>
                 </div>
                 <a
-                  href="mailto:ashish.janghel@quantzenpqc.com"
+                  href="mailto:support@quantzenpqc.com"
                   className="inline-flex items-center justify-center shrink-0 rounded-[10px] px-5 py-[10px] bg-white text-[13.5px] font-semibold text-indigo-600 no-underline whitespace-nowrap"
                 >
-                  ashish.janghel@quantzenpqc.com
+                  support@quantzenpqc.com
                 </a>
               </div>
             </div>

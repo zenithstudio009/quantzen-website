@@ -265,8 +265,7 @@ const sections = [
           ["CIN", "U63999KA2026PTC222762"],
           ["GSTIN", "29AABCQ2904R1ZX"],
           ["Address", "HSR Layout, Bengaluru, Karnataka, India"],
-          ["Email", "ashish.janghel@quantzenpqc.com"],
-          ["Phone", "+91 8147875359"],
+          ["Email", "support@quantzenpqc.com"],
           ["Website", "www.quantzenpqc.com"],
         ],
       },
@@ -532,10 +531,10 @@ export default function TermsOfUse() {
                   <p className="text-white/85 text-[13.5px]">Reach out and our Bengaluru team will clarify anything you need.</p>
                 </div>
                 <a
-                  href="mailto:ashish.janghel@quantzenpqc.com"
+                  href="mailto:support@quantzenpqc.com"
                   className="inline-flex items-center justify-center shrink-0 rounded-[10px] px-5 py-[10px] bg-white text-[13.5px] font-semibold text-indigo-600 no-underline whitespace-nowrap"
                 >
-                  ashish.janghel@quantzenpqc.com
+                  support@quantzenpqc.com
                 </a>
               </div>
             </div>

@@ -222,7 +222,7 @@ export default function Contact() {
         context: "",
       });
     } catch (err) {
-      setErrorMsg(err.message || "Unable to submit right now. Please email ashish.janghel@quantzenpqc.com.");
+      setErrorMsg(err.message || "Unable to submit right now. Please email support@quantzenpqc.com.");
     } finally {
       setSubmitting(false);
     }
@@ -299,12 +299,8 @@ export default function Contact() {
                       CIN: U63999KA2026PTC222762 · GSTIN: 29AABCQ2904R1ZX
                     </p>
                     <p className="mt-2 text-sm text-slate-700">
-                      <a href="mailto:ashish.janghel@quantzenpqc.com" className="font-semibold text-indigo-700 hover:underline">
-                        ashish.janghel@quantzenpqc.com
-                      </a>{" "}
-                      ·{" "}
-                      <a href="tel:+918147875359" className="font-semibold text-indigo-700 hover:underline">
-                        +91 8147875359
+                      <a href="mailto:support@quantzenpqc.com" className="font-semibold text-indigo-700 hover:underline">
+                        support@quantzenpqc.com
                       </a>
                     </p>
                   </div>
@@ -417,8 +413,8 @@ export default function Contact() {
 
                   <p className="mt-4 border-t border-slate-100 pt-4 font-mono text-xs text-slate-500">
                     Prefer email? Reach the team at{" "}
-                    <a href="mailto:ashish.janghel@quantzenpqc.com" className="text-indigo-600 hover:underline">
-                      ashish.janghel@quantzenpqc.com
+                    <a href="mailto:support@quantzenpqc.com" className="text-indigo-600 hover:underline">
+                      support@quantzenpqc.com
                     </a>
                   </p>
                 </form>
