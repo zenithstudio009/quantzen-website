@@ -37,6 +37,14 @@ export default function KnowledgeHub() {
               >
                 Read Whitepaper 001: The Quantum Era →
               </Link>
+              <a
+                href="/QuantNexus_QuantZen_Cybersecurity_Paper_v1.0.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg border border-sky-400/50 bg-white/10 px-5 py-2.5 text-sm font-semibold text-sky-100 no-underline hover:border-[#13BCE5] hover:text-white"
+              >
+                QuantNexus &amp; QuantZen™ Cybersecurity Paper (PDF) ↗
+              </a>
               <Link
                 to="/tools/quantum-readiness-assessment"
                 className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white no-underline hover:bg-indigo-700"

@@ -77,7 +77,7 @@ function buildMenuGroups(nav) {
     {
       id: "resources",
       label: nav.resources,
-      matchPrefixes: ["/knowledge", "/tools"],
+      matchPrefixes: ["/knowledge", "/tools", "/resources/"],
       columns: [
         {
           heading: nav.colTools,
@@ -91,6 +91,12 @@ function buildMenuGroups(nav) {
         {
           heading: nav.colKnowledge,
           items: [
+            {
+              to: "/resources/whitepapers/understanding-post-quantum-cryptography",
+              title: it.whitepaperTitle || "Whitepapers · The Quantum Era",
+              desc: it.whitepaperDesc || "15-page non-technical guide to PQC, AI & digital trust",
+              icon: BookOpen,
+            },
             { to: "/knowledge", title: it.knowledgeTitle, desc: it.knowledgeDesc, icon: BookOpen },
             { to: "/tools/nist-pqc-reference", title: it.nistTitle, desc: it.nistDesc, icon: BookOpen },
           ],
@@ -286,17 +292,17 @@ export default function Header() {
         </nav>
 
         {/* Right: Language Switcher + Utility Link + Primary CTA */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
           <LanguageSwitcher direction="down" align="right" compact={true} />
           <Link
             to="/tools/quantum-readiness-assessment"
-            className="whitespace-nowrap text-[13px] font-medium text-slate-700 hover:text-indigo-600 no-underline transition-colors"
+            className="hidden xl:inline-block whitespace-nowrap text-[13px] font-medium text-slate-700 hover:text-indigo-600 no-underline transition-colors"
           >
             {nav.readinessCheck}
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-4.5 py-2.5 text-[13px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-4 xl:px-4.5 py-2.5 text-[13px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
           >
             <span>{nav.requestDemo}</span>
             <ArrowRight size={14} />
