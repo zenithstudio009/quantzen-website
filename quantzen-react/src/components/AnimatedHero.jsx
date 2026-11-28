@@ -83,7 +83,7 @@ export default function AnimatedHero() {
         }}
       />
 
-      <div className="relative mx-auto max-w-[1160px] px-6 sm:px-10 pt-6 sm:pt-8 pb-6">
+      <div className="relative mx-auto max-w-[1220px] px-6 sm:px-8 pt-6 sm:pt-8 pb-6">
         {/* Top-Right Resource Hub / Paper CTA */}
         <div className="flex justify-end mb-5">
           <Link
@@ -156,9 +156,9 @@ export default function AnimatedHero() {
             </div>
           </div>
 
-          {/* Right Column: Animated Security Telemetry Graphic with PNG Shield */}
+          {/* Right Column: Transparent Animated PNG Security Graphic (Full Unclipped Wording) */}
           <div className="lg:col-span-6 relative flex items-center justify-center">
-            <div className="relative w-full max-w-[540px]">
+            <div className="relative w-full">
               <FooterSecurityGraphic
                 variant="hero"
                 labels={{

@@ -106,7 +106,7 @@ export const TRANSLATIONS = {
       graphicNodes: [
         { label: "6-Lang AST + Binary CBOM", code: "VERIFY", color: "text-sky-400", dot: "bg-sky-400" },
         { label: "ML-KEM-768 / ML-DSA Sandbox", code: "ROUTE", color: "text-indigo-300", dot: "bg-indigo-400" },
-        { label: "24/7 Red Agent & SHA-256", code: "PROVE", color: "text-emerald-400", dot: "bg-emerald-400" },
+        { label: "24/7 Red Agent · SHA-256 & AES-GCM Audit Chain", code: "PROVE", color: "text-emerald-400", dot: "bg-emerald-400" },
       ],
       legal:
         "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) is a Bengaluru-based deep-tech cybersecurity company developing QuantZen™, a Post-Quantum Cryptography and Autonomous AI Intelligence cybersecurity platform. The company focuses on banking, fintech, telecom, semiconductor, IoT, and critical infrastructure sectors, addressing both present-day cyber threats and emerging quantum-computing risks. With proprietary technology developed in-house, ISO 9001:2015 (E20260852167) and ISO/IEC 27001:2022 (ECI/2608/4684) certifications, DPIIT Startup Recognition (DIPP285619), and a pending Indian patent application (202641078837), QuantNexus builds globally scalable, indigenous cybersecurity infrastructure from Karnataka.",
@@ -223,7 +223,7 @@ export const TRANSLATIONS = {
       graphicNodes: [
         { label: "AST 6 Lenguajes + CBOM Binario", code: "VERIFICAR", color: "text-sky-400", dot: "bg-sky-400" },
         { label: "Sandbox ML-KEM-768 / ML-DSA", code: "ENRUTAR", color: "text-indigo-300", dot: "bg-indigo-400" },
-        { label: "Agente Rojo 24/7 y SHA-256", code: "PROBAR", color: "text-emerald-400", dot: "bg-emerald-400" },
+        { label: "Agente Rojo 24/7 · Cadena de Auditoría SHA-256 y AES-GCM", code: "PROBAR", color: "text-emerald-400", dot: "bg-emerald-400" },
       ],
       legal:
         "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) es una empresa de ciberseguridad deep-tech con sede en Bengaluru que desarrolla QuantZen™, con certificaciones ISO 9001:2015 (E20260852167) e ISO/IEC 27001:2022 (ECI/2608/4684), reconocimiento DPIIT (DIPP285619) y solicitud de patente india (202641078837).",
@@ -340,7 +340,7 @@ export const TRANSLATIONS = {
       graphicNodes: [
         { label: "AST 6 Linguaggi + CBOM Binario", code: "VERIFICA", color: "text-sky-400", dot: "bg-sky-400" },
         { label: "Sandbox ML-KEM-768 / ML-DSA", code: "INSTRADA", color: "text-indigo-300", dot: "bg-indigo-400" },
-        { label: "Red Agent 24/7 & SHA-256", code: "DIMOSTRA", color: "text-emerald-400", dot: "bg-emerald-400" },
+        { label: "Red Agent 24/7 · Audit Chain SHA-256 & AES-GCM", code: "DIMOSTRA", color: "text-emerald-400", dot: "bg-emerald-400" },
       ],
       legal:
         "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) è un'azienda deep-tech di cybersecurity a Bengaluru che sviluppa QuantZen™, certificata ISO 9001:2015 (E20260852167) e ISO/IEC 27001:2022 (ECI/2608/4684), riconosciuta DPIIT (DIPP285619) con domanda di brevetto indiano (202641078837).",
@@ -457,7 +457,7 @@ export const TRANSLATIONS = {
       graphicNodes: [
         { label: "AST 6 Linguagens + CBOM Binário", code: "VERIFICAR", color: "text-sky-400", dot: "bg-sky-400" },
         { label: "Sandbox ML-KEM-768 / ML-DSA", code: "ROTEAR", color: "text-indigo-300", dot: "bg-indigo-400" },
-        { label: "Red Agent 24/7 & SHA-256", code: "PROVAR", color: "text-emerald-400", dot: "bg-emerald-400" },
+        { label: "Red Agent 24/7 · Audit Chain SHA-256 & AES-GCM", code: "PROVAR", color: "text-emerald-400", dot: "bg-emerald-400" },
       ],
       legal:
         "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) é uma empresa de cibersegurança deep-tech em Bengaluru que desenvolve a plataforma QuantZen™, certificada ISO 9001:2015 (E20260852167) e ISO/IEC 27001:2022 (ECI/2608/4684), reconhecida DPIIT (DIPP285619) e com pedido de patente indiana (202641078837).",
@@ -574,7 +574,7 @@ export const TRANSLATIONS = {
       graphicNodes: [
         { label: "AST 6 Langages + CBOM Binaire", code: "VÉRIFIER", color: "text-sky-400", dot: "bg-sky-400" },
         { label: "Sandbox ML-KEM-768 / ML-DSA", code: "ROUTER", color: "text-indigo-300", dot: "bg-indigo-400" },
-        { label: "Red Agent 24/7 & SHA-256", code: "PROUVER", color: "text-emerald-400", dot: "bg-emerald-400" },
+        { label: "Red Agent 24/7 · Chaîne d'Audit SHA-256 & AES-GCM", code: "PROUVER", color: "text-emerald-400", dot: "bg-emerald-400" },
       ],
       legal:
         "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) est une entreprise deep-tech de cybersécurité basée à Bengaluru développant QuantZen™, certifiée ISO 9001:2015 (E20260852167) et ISO/IEC 27001:2022 (ECI/2608/4684), reconnue DPIIT (DIPP285619) et titulaire d'une demande de brevet indien (202641078837).",
@@ -691,7 +691,7 @@ export const TRANSLATIONS = {
       graphicNodes: [
         { label: "6-Sprachen AST + Binär-CBOM", code: "VERIFY", color: "text-sky-400", dot: "bg-sky-400" },
         { label: "ML-KEM-768 / ML-DSA Sandbox", code: "ROUTE", color: "text-indigo-300", dot: "bg-indigo-400" },
-        { label: "24/7 Red Agent & SHA-256", code: "PROVE", color: "text-emerald-400", dot: "bg-emerald-400" },
+        { label: "24/7 Red Agent · SHA-256 & AES-GCM Audit Chain", code: "PROVE", color: "text-emerald-400", dot: "bg-emerald-400" },
       ],
       legal:
         "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) ist ein Deep-Tech-Cybersicherheitsunternehmen in Bengaluru, das QuantZen™ entwickelt – zertifiziert nach ISO 9001:2015 (E20260852167) und ISO/IEC 27001:2022 (ECI/2608/4684), DPIIT-anerkannt (DIPP285619) mit anhängigem Patent (202641078837).",
@@ -808,7 +808,7 @@ export const TRANSLATIONS = {
       graphicNodes: [
         { label: "6言語 AST + バイナリ CBOM", code: "VERIFY", color: "text-sky-400", dot: "bg-sky-400" },
         { label: "ML-KEM-768 / ML-DSA 検証環境", code: "ROUTE", color: "text-indigo-300", dot: "bg-indigo-400" },
-        { label: "24/7 Red Agent & SHA-256", code: "PROVE", color: "text-emerald-400", dot: "bg-emerald-400" },
+        { label: "24/7 Red Agent · SHA-256 & AES-GCM 監査チェーン", code: "PROVE", color: "text-emerald-400", dot: "bg-emerald-400" },
       ],
       legal:
         "QuantNexus Technology Private Limited（CIN : U63999KA2026PTC222762）はベンガルール拠点のサイバーセキュリティ企業であり、ISO 9001:2015（E20260852167）、ISO/IEC 27001:2022（ECI/2608/4684）、DPIITスタートアップ認定（DIPP285619）、インド特許出願（202641078837）のもと QuantZen™ を開発しています。",
@@ -925,7 +925,7 @@ export const TRANSLATIONS = {
       graphicNodes: [
         { label: "6개 언어 AST + 바이너리 CBOM", code: "VERIFY", color: "text-sky-400", dot: "bg-sky-400" },
         { label: "ML-KEM-768 / ML-DSA 샌드박스", code: "ROUTE", color: "text-indigo-300", dot: "bg-indigo-400" },
-        { label: "24/7 Red Agent & SHA-256", code: "PROVE", color: "text-emerald-400", dot: "bg-emerald-400" },
+        { label: "24/7 Red Agent · SHA-256 & AES-GCM 감사 체인", code: "PROVE", color: "text-emerald-400", dot: "bg-emerald-400" },
       ],
       legal:
         "QuantNexus Technology Private Limited(CIN : U63999KA2026PTC222762)는 벵갈루루 소재 딥테크 사이버보안 기업으로, ISO 9001:2015(E20260852167), ISO/IEC 27001:2022(ECI/2608/4684), DPIIT 스타트업 인증(DIPP285619) 및 인도 특허 출원(202641078837)을 바탕으로 QuantZen™을 개발하고 있습니다.",
