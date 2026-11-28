@@ -160,7 +160,6 @@ export default function AnimatedHero() {
           <div className="lg:col-span-6 relative flex items-center justify-center">
             <div className="relative w-full">
               <FooterSecurityGraphic
-                variant="hero"
                 labels={{
                   title: tr.footer.graphicTitle,
                   status: tr.footer.graphicStatus,
