@@ -21,212 +21,105 @@ import {
   Mail,
 } from "lucide-react";
 import { QuantZenMark } from "./QuantZenMark";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useLanguage } from "../i18n/LanguageContext";
 
-const MENU_GROUPS = [
-  {
-    id: "platform",
-    label: "Platform",
-    matchPrefixes: ["/product", "/platform/", "/security", "/deployment"],
-    columns: [
-      {
-        heading: "Verify · Route · Prove",
-        items: [
-          {
-            to: "/product",
-            title: "QuantZen Platform",
-            desc: "Unified CBOM, crypto-agility & PQC architecture",
-            icon: ShieldCheck,
-          },
-          {
-            to: "/platform/cbom-cryptographic-discovery",
-            title: "CBOM & Discovery",
-            desc: "6-language AST, binaries, AWS & eBPF probing",
-            icon: SearchCode,
-          },
-          {
-            to: "/platform/crypto-agility",
-            title: "Crypto-Agility",
-            desc: "Fixed-buffer scoring & secret custody provenance",
-            icon: RefreshCw,
-          },
-          {
-            to: "/platform/pqc-migration",
-            title: "PQC Migration",
-            desc: "Sandboxed ML-KEM, ML-DSA & SLH-DSA upgrades",
-            icon: Lock,
-          },
-        ],
-      },
-      {
-        heading: "Assurance & Perimeter",
-        items: [
-          {
-            to: "/platform/agentic-ai-security",
-            title: "Autonomous AI Red Agent",
-            desc: "24/7 SSRF-safe validation & SHA-256 audit chain",
-            icon: Bot,
-          },
-          {
-            to: "/security",
-            title: "Security Model",
-            desc: "Zero-exfiltration architecture & risk validation",
-            icon: ShieldCheck,
-          },
-          {
-            to: "/deployment",
-            title: "Deployment",
-            desc: "Air-gapped, on-premises & private cloud setups",
-            icon: Server,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "solutions",
-    label: "Solutions",
-    matchPrefixes: ["/use-cases", "/solutions/", "/regulations/"],
-    columns: [
-      {
-        heading: "Industries",
-        items: [
-          {
-            to: "/use-cases",
-            title: "All Industry Use Cases",
-            desc: "Cross-sector quantum & AI security workflows",
-            icon: Cpu,
-          },
-          {
-            to: "/solutions/banking-fintech",
-            title: "Banking & Fintech",
-            desc: "Core banking, payments, HSMs & mobile SDKs",
-            icon: Landmark,
-          },
-          {
-            to: "/solutions/embedded-iot-telecom",
-            title: "Embedded, IoT & Telecom",
-            desc: "Firmware binaries, RTOS & critical networks",
-            icon: Cpu,
-          },
-        ],
-      },
-      {
-        heading: "Regulatory Mandates",
-        items: [
-          {
-            to: "/regulations/india-rbi-dpdp",
-            title: "India · RBI Q-SAFE & DPDP",
-            desc: "DPDP Rules 2025, RBI & CERT-In readiness",
-            icon: FileCheck2,
-          },
-          {
-            to: "/regulations/us-nist-cnsa",
-            title: "US · NIST PQC & CNSA 2.0",
-            desc: "FIPS 203/204/205 & Jan 2027 transition gates",
-            icon: FileCheck2,
-          },
-          {
-            to: "/regulations/eu-uk-cra-ncsc",
-            title: "EU & UK · CRA & NCSC",
-            desc: "EU Cyber Resilience Act & NCSC timelines",
-            icon: FileCheck2,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "resources",
-    label: "Resources",
-    matchPrefixes: ["/knowledge", "/tools", "/resources/"],
-    columns: [
-      {
-        heading: "Interactive Tools",
-        items: [
-          {
-            to: "/tools",
-            title: "PQC Security Toolkit",
-            desc: "All interactive assessment & mapping tools",
-            icon: Wrench,
-          },
-          {
-            to: "/tools/quantum-readiness-assessment",
-            title: "Readiness Assessment",
-            desc: "Evaluate migration scope & transition urgency",
-            icon: FileCheck2,
-          },
-          {
-            to: "/tools/cbom-explorer",
-            title: "CBOM Explorer",
-            desc: "Inspect sample CycloneDX cryptographic trees",
-            icon: SearchCode,
-          },
-          {
-            to: "/tools/pqc-algorithm-comparator",
-            title: "PQC Algorithm Comparator",
-            desc: "Compare ML-KEM, ML-DSA & SLH-DSA profiles",
-            icon: RefreshCw,
-          },
-        ],
-      },
-      {
-        heading: "Whitepapers & Knowledge",
-        items: [
-          {
-            to: "/resources/whitepapers/understanding-post-quantum-cryptography",
-            title: "Whitepapers · The Quantum Era",
-            desc: "15-page non-technical guide to PQC, AI & digital trust",
-            icon: BookOpen,
-          },
-          {
-            to: "/knowledge",
-            title: "PQC Knowledge Hub",
-            desc: "Deep-dive research across 8 security clusters",
-            icon: BookOpen,
-          },
-          {
-            to: "/tools/nist-pqc-reference",
-            title: "NIST Standards Reference",
-            desc: "Quick reference for FIPS 203, 204 & 205",
-            icon: BookOpen,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "company",
-    label: "Company",
-    matchPrefixes: ["/about", "/press", "/contact"],
-    columns: [
-      {
-        heading: "QuantNexus",
-        items: [
-          {
-            to: "/about",
-            title: "About QuantNexus",
-            desc: "Leadership, mission & deep-tech engineering lab",
-            icon: Building2,
-          },
-          {
-            to: "/press",
-            title: "Press & Credentials",
-            desc: "ISO 9001:2015, ISO/IEC 27001:2022, DPIIT & Patent",
-            icon: Newspaper,
-          },
-          {
-            to: "/contact",
-            title: "Contact Us",
-            desc: "Schedule a demo or technical architecture review",
-            icon: Mail,
-          },
-        ],
-      },
-    ],
-  },
-];
+function buildMenuGroups(nav) {
+  const it = nav.items;
+  return [
+    {
+      id: "platform",
+      label: nav.platform,
+      matchPrefixes: ["/product", "/platform/", "/security", "/deployment"],
+      columns: [
+        {
+          heading: nav.colVerify,
+          items: [
+            { to: "/product", title: it.productTitle, desc: it.productDesc, icon: ShieldCheck },
+            { to: "/platform/cbom-cryptographic-discovery", title: it.cbomTitle, desc: it.cbomDesc, icon: SearchCode },
+            { to: "/platform/crypto-agility", title: it.agilityTitle, desc: it.agilityDesc, icon: RefreshCw },
+            { to: "/platform/pqc-migration", title: it.pqcTitle, desc: it.pqcDesc, icon: Lock },
+          ],
+        },
+        {
+          heading: nav.colAssurance,
+          items: [
+            { to: "/platform/agentic-ai-security", title: it.agentTitle, desc: it.agentDesc, icon: Bot },
+            { to: "/security", title: it.securityTitle, desc: it.securityDesc, icon: ShieldCheck },
+            { to: "/deployment", title: it.deploymentTitle, desc: it.deploymentDesc, icon: Server },
+          ],
+        },
+      ],
+    },
+    {
+      id: "solutions",
+      label: nav.solutions,
+      matchPrefixes: ["/use-cases", "/solutions/", "/regulations/"],
+      columns: [
+        {
+          heading: nav.colIndustries,
+          items: [
+            { to: "/use-cases", title: it.useCasesTitle, desc: it.useCasesDesc, icon: Cpu },
+            { to: "/solutions/banking-fintech", title: it.bankingTitle, desc: it.bankingDesc, icon: Landmark },
+            { to: "/solutions/embedded-iot-telecom", title: it.embeddedTitle, desc: it.embeddedDesc, icon: Cpu },
+          ],
+        },
+        {
+          heading: nav.colRegulations,
+          items: [
+            { to: "/regulations/india-rbi-dpdp", title: it.indiaTitle, desc: it.indiaDesc, icon: FileCheck2 },
+            { to: "/regulations/us-nist-cnsa", title: it.usTitle, desc: it.usDesc, icon: FileCheck2 },
+            { to: "/regulations/eu-uk-cra-ncsc", title: it.euTitle, desc: it.euDesc, icon: FileCheck2 },
+          ],
+        },
+      ],
+    },
+    {
+      id: "resources",
+      label: nav.resources,
+      matchPrefixes: ["/knowledge", "/tools"],
+      columns: [
+        {
+          heading: nav.colTools,
+          items: [
+            { to: "/tools", title: it.toolsTitle, desc: it.toolsDesc, icon: Wrench },
+            { to: "/tools/quantum-readiness-assessment", title: it.readinessTitle, desc: it.readinessDesc, icon: FileCheck2 },
+            { to: "/tools/cbom-explorer", title: it.explorerTitle, desc: it.explorerDesc, icon: SearchCode },
+            { to: "/tools/pqc-algorithm-comparator", title: it.comparatorTitle, desc: it.comparatorDesc, icon: RefreshCw },
+          ],
+        },
+        {
+          heading: nav.colKnowledge,
+          items: [
+            { to: "/knowledge", title: it.knowledgeTitle, desc: it.knowledgeDesc, icon: BookOpen },
+            { to: "/tools/nist-pqc-reference", title: it.nistTitle, desc: it.nistDesc, icon: BookOpen },
+          ],
+        },
+      ],
+    },
+    {
+      id: "company",
+      label: nav.company,
+      matchPrefixes: ["/about", "/press", "/contact"],
+      columns: [
+        {
+          heading: nav.colCompany,
+          items: [
+            { to: "/about", title: it.aboutTitle, desc: it.aboutDesc, icon: Building2 },
+            { to: "/press", title: it.pressTitle, desc: it.pressDesc, icon: Newspaper },
+            { to: "/contact", title: it.contactTitle, desc: it.contactDesc, icon: Mail },
+          ],
+        },
+      ],
+    },
+  ];
+}
 
 export default function Header() {
+  const { tr } = useLanguage();
+  const nav = tr.nav;
+  const menuGroups = buildMenuGroups(nav);
+
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState(null);
@@ -280,7 +173,6 @@ export default function Header() {
   };
 
   const handleGroupClick = (id) => {
-    // Prevent immediate close when mouseenter just opened the menu right before click
     if (openMenu === id && Date.now() - openedAtRef.current < 400) {
       return;
     }
@@ -296,7 +188,7 @@ export default function Header() {
   const isGroupActive = (group) =>
     group.matchPrefixes.some((prefix) => location.pathname.startsWith(prefix));
 
-  const activeGroupData = MENU_GROUPS.find((g) => g.id === openMenu);
+  const activeGroupData = menuGroups.find((g) => g.id === openMenu);
 
   return (
     <header
@@ -308,7 +200,7 @@ export default function Header() {
           : "bg-white/95 backdrop-blur-md border-b border-slate-100"
       }`}
     >
-      <div className="mx-auto max-w-[1160px] px-4 sm:px-6 xl:px-10 h-[72px] flex items-center justify-between gap-3 xl:gap-6">
+      <div className="mx-auto max-w-[1160px] px-6 sm:px-10 h-[72px] flex items-center justify-between gap-4">
         {/* Left: Brand Wordmark */}
         <Link to="/" className="flex items-center gap-2.5 no-underline shrink-0">
           <img
@@ -327,8 +219,8 @@ export default function Header() {
         </Link>
 
         {/* Center: Clean Horizontal Wiz-Style Navigation */}
-        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Main navigation">
-          {MENU_GROUPS.slice(0, 3).map((group) => {
+        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
+          {menuGroups.slice(0, 3).map((group) => {
             const isOpen = openMenu === group.id;
             const active = isGroupActive(group);
             return (
@@ -338,7 +230,7 @@ export default function Header() {
                 onMouseEnter={() => handleMouseEnter(group.id)}
                 onClick={() => handleGroupClick(group.id)}
                 aria-expanded={isOpen}
-                className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3.5 py-2 rounded-full text-[13.5px] xl:text-[14px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 rounded-full text-[13.5px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
                   isOpen || active
                     ? "text-indigo-600 bg-indigo-50/70"
                     : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -346,7 +238,7 @@ export default function Header() {
               >
                 <span>{group.label}</span>
                 <ChevronDown
-                  size={14}
+                  size={13}
                   className={`transition-transform duration-150 ${isOpen ? "rotate-180 text-indigo-600" : "text-slate-400"}`}
                 />
               </button>
@@ -357,17 +249,17 @@ export default function Header() {
             to="/whynow"
             onMouseEnter={() => setOpenMenu(null)}
             className={({ isActive }) =>
-              `inline-flex items-center whitespace-nowrap px-2.5 xl:px-3.5 py-2 rounded-full text-[13.5px] xl:text-[14px] font-medium no-underline transition-colors ${
+              `inline-flex items-center whitespace-nowrap px-3 py-2 rounded-full text-[13.5px] font-medium no-underline transition-colors ${
                 isActive
                   ? "text-indigo-600 bg-indigo-50/70"
                   : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
               }`
             }
           >
-            Why Now
+            {nav.whyNow}
           </NavLink>
 
-          {MENU_GROUPS.slice(3).map((group) => {
+          {menuGroups.slice(3).map((group) => {
             const isOpen = openMenu === group.id;
             const active = isGroupActive(group);
             return (
@@ -377,7 +269,7 @@ export default function Header() {
                 onMouseEnter={() => handleMouseEnter(group.id)}
                 onClick={() => handleGroupClick(group.id)}
                 aria-expanded={isOpen}
-                className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3.5 py-2 rounded-full text-[13.5px] xl:text-[14px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 rounded-full text-[13.5px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
                   isOpen || active
                     ? "text-indigo-600 bg-indigo-50/70"
                     : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -385,7 +277,7 @@ export default function Header() {
               >
                 <span>{group.label}</span>
                 <ChevronDown
-                  size={14}
+                  size={13}
                   className={`transition-transform duration-150 ${isOpen ? "rotate-180 text-indigo-600" : "text-slate-400"}`}
                 />
               </button>
@@ -393,30 +285,32 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Right: Utility Link + Wiz-Style Primary Conversion CTA */}
-        <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
+        {/* Right: Language Switcher + Utility Link + Primary CTA */}
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <LanguageSwitcher direction="down" align="right" compact={true} />
           <Link
             to="/tools/quantum-readiness-assessment"
-            className="hidden xl:inline-block whitespace-nowrap text-[13.5px] font-medium text-slate-700 hover:text-indigo-600 no-underline transition-colors"
+            className="whitespace-nowrap text-[13px] font-medium text-slate-700 hover:text-indigo-600 no-underline transition-colors"
           >
-            Readiness Check
+            {nav.readinessCheck}
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-4 xl:px-5 py-2.5 text-[13.5px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-4.5 py-2.5 text-[13px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
           >
-            <span>Request a Demo</span>
+            <span>{nav.requestDemo}</span>
             <ArrowRight size={14} />
           </Link>
         </div>
 
         {/* Mobile Actions */}
-        <div className="flex lg:hidden items-center gap-2.5">
+        <div className="flex lg:hidden items-center gap-2">
+          <LanguageSwitcher direction="down" align="right" compact={true} />
           <Link
             to="/contact"
-            className="inline-flex items-center rounded-full bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white no-underline"
+            className="inline-flex items-center whitespace-nowrap rounded-full bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white no-underline"
           >
-            Request Demo
+            {nav.requestDemoShort}
           </Link>
           <button
             type="button"
@@ -484,7 +378,7 @@ export default function Header() {
       {mobileOpen && (
         <div className="lg:hidden border-t border-slate-100 bg-white max-h-[calc(100vh-72px)] overflow-y-auto px-5 py-4 shadow-lg">
           <div className="flex flex-col gap-1">
-            {MENU_GROUPS.map((group) => {
+            {menuGroups.map((group) => {
               const expanded = mobileGroup === group.id;
               return (
                 <div key={group.id} className="border-b border-slate-100 py-1">
@@ -522,21 +416,21 @@ export default function Header() {
               to="/whynow"
               className="py-3 px-1 text-[14.5px] font-semibold text-slate-900 border-b border-slate-100 no-underline"
             >
-              Why Now
+              {nav.whyNow}
             </Link>
 
             <Link
               to="/tools/quantum-readiness-assessment"
               className="py-3 px-1 text-[14.5px] font-semibold text-indigo-700 border-b border-slate-100 no-underline"
             >
-              Readiness Check
+              {nav.readinessCheck}
             </Link>
 
             <Link
               to="/contact"
               className="mt-4 flex items-center justify-center gap-2 rounded-full bg-indigo-600 py-3 px-5 text-[14px] font-semibold text-white no-underline shadow-sm"
             >
-              <span>Request a Demo</span>
+              <span>{nav.requestDemo}</span>
               <ArrowRight size={15} />
             </Link>
           </div>

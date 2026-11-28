@@ -3,6 +3,10 @@ import Wrap from "./Wrap";
 import QuantumReadinessSection from "./QuantumReadinessSection";
 import AtomDivider from "./AtomDivider";
 import { QuantZenMark } from "./QuantZenMark";
+import FooterSecurityGraphic from "./FooterSecurityGraphic";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useLanguage } from "../i18n/LanguageContext";
+import { FOOTER_I18N } from "../i18n/footerLinks";
 
 function XIcon(props) {
   return (
@@ -27,51 +31,13 @@ const footerHeadingClass =
   "mb-3 font-mono text-[11px] tracking-[0.12em] text-slate-400 uppercase";
 
 const ctaButtonClass =
-  "inline-flex items-center px-[18px] py-[9px] rounded-[9px] bg-gradient-to-br from-sky-500 to-indigo-500 !text-white text-[13.5px] font-semibold no-underline whitespace-nowrap border-none cursor-pointer shadow-[0_4px_18px_rgba(99,102,241,0.30),inset_0_1px_0_rgba(255,255,255,0.14)] transition-[transform,box-shadow] duration-[180ms] ease-out hover:shadow-[0_6px_22px_rgba(99,102,241,0.38),inset_0_1px_0_rgba(255,255,255,0.14)]";
-
-const platformLinks = [
-  { label: "Home", to: "/" },
-  { label: "Why Now", to: "/whynow" },
-  { label: "Platform Overview", to: "/product" },
-  { label: "CBOM Scanner", to: "/platform/cbom-cryptographic-discovery" },
-  { label: "Crypto-Agility", to: "/platform/crypto-agility" },
-  { label: "PQC Migration", to: "/platform/pqc-migration" },
-  { label: "Agentic AI Security", to: "/platform/agentic-ai-security" },
-];
-
-const solutionLinks = [
-  { label: "Banking & Fintech", to: "/solutions/banking-fintech" },
-  { label: "Embedded, IoT & Telecom", to: "/solutions/embedded-iot-telecom" },
-  { label: "Security Architecture", to: "/security" },
-  { label: "Deployment", to: "/deployment" },
-  { label: "Use Cases", to: "/use-cases" },
-];
-
-const knowledgeLinks = [
-  { label: "Whitepaper: The Quantum Era", to: "/resources/whitepapers/understanding-post-quantum-cryptography" },
-  { label: "PQC Knowledge Hub", to: "/knowledge" },
-  { label: "Free PQC & CBOM Tools", to: "/tools" },
-  { label: "Readiness Assessment", to: "/tools/quantum-readiness-assessment" },
-  { label: "India RBI & DPDP", to: "/regulations/india-rbi-dpdp" },
-  { label: "US NIST & CNSA 2.0", to: "/regulations/us-nist-cnsa" },
-  { label: "EU CRA & UK NCSC", to: "/regulations/eu-uk-cra-ncsc" },
-];
-
-const companyLinks = [
-  { label: "Press & Credentials", to: "/press" },
-  { label: "About QuantNexus", to: "/about" },
-  { label: "Contact", to: "/contact" },
-];
-
-const legalLinks = [
-  { label: "Privacy Policy", to: "/privacypolicy" },
-  { label: "Terms of Use", to: "/termsofuse" },
-  { label: "Cookie Policy", to: "/cookie" },
-  { label: "Responsible Disclosure", to: "/responsibledisclosurepolicy" },
-  { label: "Export Control Notice", to: "/exportcontrol" },
-];
+  "inline-flex items-center justify-center px-[18px] py-[9px] rounded-[9px] bg-gradient-to-br from-sky-500 to-indigo-500 !text-white text-[13.5px] font-semibold no-underline whitespace-nowrap border-none cursor-pointer shadow-[0_4px_18px_rgba(99,102,241,0.30),inset_0_1px_0_rgba(255,255,255,0.14)] transition-[transform,box-shadow] duration-[180ms] ease-out hover:shadow-[0_6px_22px_rgba(99,102,241,0.38),inset_0_1px_0_rgba(255,255,255,0.14)]";
 
 export default function Footer() {
+  const { lang, tr } = useLanguage();
+  const f = tr.footer;
+  const links = FOOTER_I18N[lang] || FOOTER_I18N.en;
+
   return (
     <footer className="bg-white pb-10">
       <QuantumReadinessSection />
@@ -79,8 +45,9 @@ export default function Footer() {
       <AtomDivider from="#ffffff" to="#ffffff" />
 
       <Wrap>
-        <div className="flex flex-wrap items-start justify-between gap-8 pt-[54px]">
-          <div className="max-w-[380px]">
+        {/* Top Row: Left Brand Summary + Right Animated Security Telemetry Graphic (Zero Empty Whitespace) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10 pt-[52px] pb-10 border-b border-slate-100">
+          <div className="lg:col-span-5">
             <div className="flex flex-wrap items-center gap-4">
               <Link to="/" className="flex items-center gap-[10px] font-disp text-[19px] font-semibold tracking-[-0.01em] text-slate-900 no-underline">
                 <img src="/Logo.png" alt="QuantZen logo" width="30" height="31" loading="lazy" decoding="async" className="h-[30px] w-auto object-contain" />
@@ -99,13 +66,13 @@ export default function Footer() {
             </div>
 
             <p className="mt-3.5 text-[13px] leading-relaxed text-slate-600">
-              Autonomous Agentic AI and Post-Quantum Cryptography (PQC) platform designed to help banks, fintechs, telecom operators, semiconductor manufacturers, and critical infrastructure providers discover cryptographic vulnerabilities, automate security assessments, and transition towards quantum-safe security without replacing their existing infrastructure.
+              {f.desc}
             </p>
             <p className="mt-2.5 font-mono text-[12px] text-slate-500">
-              Indian Patent Application No.: 202641078837 | Patent Pending
+              {f.patentLine}
             </p>
 
-            <div className="mt-5 flex items-center gap-2.5">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href="https://x.com/quant_zen"
                 target="_blank"
@@ -124,66 +91,77 @@ export default function Footer() {
               >
                 <LinkedInIcon />
               </a>
+              <span className="h-4 w-px bg-slate-200 mx-0.5" aria-hidden="true" />
+              <LanguageSwitcher direction="up" align="left" />
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-[36px]">
-            <div>
-              <h5 className={footerHeadingClass}>Platform</h5>
-              {platformLinks.map((link) => (
-                <Link key={link.label} className={footerLinkClass} to={link.to}>
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+          <div className="lg:col-span-7">
+            <FooterSecurityGraphic
+              labels={{
+                title: f.graphicTitle,
+                status: f.graphicStatus,
+                nodes: f.graphicNodes,
+              }}
+            />
+          </div>
+        </div>
 
-            <div>
-              <h5 className={footerHeadingClass}>Solutions</h5>
-              {solutionLinks.map((link) => (
-                <Link key={link.label} className={footerLinkClass} to={link.to}>
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+        {/* Sitemap Row: Full-Width 5-Column Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 pt-10">
+          <div>
+            <h5 className={footerHeadingClass}>{f.headings.platform}</h5>
+            {links.platform.map((link) => (
+              <Link key={link.to} className={footerLinkClass} to={link.to}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
 
-            <div>
-              <h5 className={footerHeadingClass}>Knowledge &amp; Tools</h5>
-              {knowledgeLinks.map((link) => (
-                <Link key={link.label} className={footerLinkClass} to={link.to}>
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+          <div>
+            <h5 className={footerHeadingClass}>{f.headings.solutions}</h5>
+            {links.solutions.map((link) => (
+              <Link key={link.to} className={footerLinkClass} to={link.to}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
 
-            <div>
-              <h5 className={footerHeadingClass}>Company &amp; Legal</h5>
-              {companyLinks.map((link) => (
-                <Link key={link.label} className={footerLinkClass} to={link.to}>
-                  {link.label}
-                </Link>
-              ))}
-              {legalLinks.map((link) => (
-                <Link key={link.label} className={footerLinkClass} to={link.to}>
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+          <div>
+            <h5 className={footerHeadingClass}>{f.headings.knowledge}</h5>
+            {links.knowledge.map((link) => (
+              <Link key={link.to} className={footerLinkClass} to={link.to}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
 
-            <div>
-              <h5 className={footerHeadingClass}>Engage</h5>
-              <div className="flex flex-col gap-2.5">
-                <Link className={ctaButtonClass} to="/contact">
-                  Request a Demo
-                </Link>
-              </div>
+          <div>
+            <h5 className={footerHeadingClass}>{f.headings.company}</h5>
+            {links.company.map((link) => (
+              <Link key={link.to} className={footerLinkClass} to={link.to}>
+                {link.label}
+              </Link>
+            ))}
+            {links.legal.map((link) => (
+              <Link key={link.to} className={footerLinkClass} to={link.to}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
+
+          <div>
+            <h5 className={footerHeadingClass}>{f.headings.engage}</h5>
+            <div className="flex flex-col gap-2.5">
+              <Link className={ctaButtonClass} to="/contact">
+                {f.cta}
+              </Link>
             </div>
           </div>
         </div>
 
         <div className="mt-10 border-t border-slate-200 pt-5.5 font-mono text-[12.5px] leading-relaxed text-slate-500">
-          <p>
-            QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) is a Bengaluru-based deep-tech cybersecurity company developing <QuantZenMark />, a Post-Quantum Cryptography and Autonomous AI Intelligence cybersecurity platform. The company focuses on banking, fintech, telecom, semiconductor, IoT, and critical infrastructure sectors, addressing both present-day cyber threats and emerging quantum-computing risks. With proprietary technology developed in-house, ISO 9001:2015 (E20260852167) and ISO/IEC 27001:2022 (ECI/2608/4684) certifications, DPIIT Startup Recognition (DIPP285619), and a pending Indian patent application (202641078837), QuantNexus builds globally scalable, indigenous cybersecurity infrastructure from Karnataka.
-          </p>
+          <p>{f.legal}</p>
         </div>
       </Wrap>
     </footer>

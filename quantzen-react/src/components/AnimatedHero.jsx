@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ShieldCheck, CheckCircle2, FileText, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, CheckCircle2, FileText } from "lucide-react";
 import { QuantZenMark } from "./QuantZenMark";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const MARQUEE_ICONS = [
   {
@@ -26,7 +27,6 @@ const MARQUEE_ICONS = [
 ];
 
 function MarqueeTrackSet({ keyPrefix }) {
-  // Repeat 2x per half (wide horizontal HQ banners) so wide viewports never show empty gaps
   const items = [...MARQUEE_ICONS, ...MARQUEE_ICONS];
   return (
     <div className="flex items-center shrink-0 gap-10 sm:gap-14 pr-10 sm:pr-14">
@@ -45,6 +45,9 @@ function MarqueeTrackSet({ keyPrefix }) {
 }
 
 export default function AnimatedHero() {
+  const { tr } = useLanguage();
+  const h = tr.hero;
+
   return (
     <section className="relative overflow-hidden bg-white border-b border-slate-100">
       <style>{`
@@ -80,16 +83,18 @@ export default function AnimatedHero() {
       />
 
       <div className="relative mx-auto max-w-[1160px] px-6 sm:px-10 pt-6 sm:pt-8 pb-6">
-        {/* Top-Right Whitepaper 001 CTA */}
+        {/* Top-Right Cybersecurity Paper CTA */}
         <div className="flex justify-end mb-5">
-          <Link
-            to="/resources/whitepapers/understanding-post-quantum-cryptography"
+          <a
+            href="/QuantNexus_QuantZen_Cybersecurity_Paper_v1.0.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-indigo-200/90 bg-white/95 hover:border-indigo-500 hover:bg-indigo-50/70 px-4 py-2 text-[12.5px] font-semibold text-indigo-700 no-underline shadow-[0_4px_14px_rgba(79,70,229,0.08)] transition-all hover:-translate-y-0.5"
           >
             <FileText size={14} className="text-indigo-600 shrink-0" />
-            <span>Whitepaper 001: The Quantum Era</span>
+            <span>{h.paperCta}</span>
             <ArrowUpRight size={14} className="text-indigo-500 shrink-0" />
-          </Link>
+          </a>
         </div>
 
         {/* Clean 2-Column Wiz-Style Hero */}
@@ -99,27 +104,25 @@ export default function AnimatedHero() {
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50/70 px-3.5 py-1 mb-6">
               <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" />
               <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-indigo-700">
-                Indian Patent App. No.: 202641078837 · Patent Pending
+                {h.patentBadge}
               </span>
             </div>
 
             <h1 className="font-disp text-[34px] sm:text-[44px] lg:text-[46px] font-bold tracking-[-0.03em] leading-[1.1] text-slate-950 m-0">
-              The Autonomous Agentic AI Platform for{" "}
+              {h.headlineLead}{" "}
               <span
                 className="bg-clip-text text-transparent"
                 style={{
                   backgroundImage: "linear-gradient(135deg, #4f46e5, #0284c7, #0d9488)",
                 }}
               >
-                Post-Quantum Cybersecurity.
+                {h.headlineHighlight}
               </span>
             </h1>
 
             <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.65] text-slate-600 max-w-[540px]">
-              Built by <strong className="font-semibold text-slate-900">QuantNexus Technology Private Limited</strong>,{" "}
-              <strong className="font-semibold text-slate-900"><QuantZenMark tmClassName="text-indigo-600" /></strong> unifies
-              CycloneDX CBOM discovery, crypto-agility remediation, sandboxed NIST PQC migration, and
-              24/7 AI security verification without replacing existing infrastructure.
+              {h.subPrefix} <strong className="font-semibold text-slate-900">QuantNexus Technology Private Limited</strong>,{" "}
+              <strong className="font-semibold text-slate-900"><QuantZenMark tmClassName="text-indigo-600" /></strong> {h.subBody}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -127,29 +130,29 @@ export default function AnimatedHero() {
                 to="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-indigo-600 hover:bg-indigo-700 px-6 py-3 text-[14px] font-semibold text-white no-underline shadow-[0_8px_22px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
               >
-                Request a Demo
+                {h.ctaPrimary}
                 <ArrowRight size={15} />
               </Link>
               <Link
                 to="/product"
                 className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white hover:border-indigo-400 hover:text-indigo-700 px-6 py-3 text-[14px] font-semibold text-slate-800 no-underline transition-all"
               >
-                Explore Platform Architecture
+                {h.ctaSecondary}
               </Link>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] font-medium text-slate-500">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-teal-600" />
-                6-Language AST &amp; Binary CBOM
+                {h.feat1}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-teal-600" />
-                Sandboxed NIST PQC Migration
+                {h.feat2}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-teal-600" />
-                Air-Gapped &amp; On-Prem Ready
+                {h.feat3}
               </span>
             </div>
           </div>
@@ -167,7 +170,7 @@ export default function AnimatedHero() {
               <div className="hidden sm:inline-flex items-center gap-2 absolute top-4 right-2 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 px-3.5 py-1.5 shadow-[0_8px_24px_rgba(15,23,42,0.08)]">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="font-mono text-[11px] font-semibold text-slate-800">
-                  Verify → Route → Prove
+                  {h.floatTop}
                 </span>
               </div>
 
@@ -175,7 +178,7 @@ export default function AnimatedHero() {
               <div className="hidden sm:inline-flex items-center gap-2 absolute bottom-4 left-2 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 px-3.5 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.08)]">
                 <ShieldCheck size={15} className="text-indigo-600 shrink-0" />
                 <span className="text-[11.5px] font-semibold text-slate-800">
-                  Zero Code Exfiltration · Private Perimeter
+                  {h.floatBottom}
                 </span>
               </div>
             </div>

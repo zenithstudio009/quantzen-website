@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Mail } from "lucide-react";
 import { trackEvent } from "../lib/analytics";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export default function NewsletterSection() {
+  const { tr } = useLanguage();
+  const n = tr.newsletter;
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
@@ -95,14 +98,12 @@ export default function NewsletterSection() {
                 <Mail size={16} />
               </span>
               <span className="font-mono text-[13px] font-bold tracking-[0.08em] uppercase text-slate-900">
-                QuantNexus Intelligence Brief
+                {n.title}
               </span>
             </div>
 
             <p className="max-w-[460px] text-[15px] leading-relaxed text-slate-600">
-              Engineering briefings on Post-Quantum Cryptography, CycloneDX CBOM,
-              Autonomous AI Security Intelligence, and regulatory timelines (RBI Q-SAFE,
-              DPDP, CNSA 2.0, and EU CRA).
+              {n.body}
             </p>
 
             <form
@@ -110,7 +111,7 @@ export default function NewsletterSection() {
               className="mt-7 flex w-full max-w-[400px] flex-col gap-3"
             >
               <label htmlFor="newsletter-email" className="sr-only">
-                Work email address
+                {n.placeholder}
               </label>
               <input
                 id="newsletter-email"
@@ -118,7 +119,7 @@ export default function NewsletterSection() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your work email address"
+                placeholder={n.placeholder}
                 className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-[14px] text-slate-700 placeholder:text-slate-400 outline-none transition-colors focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
               />
               <button
@@ -130,10 +131,10 @@ export default function NewsletterSection() {
                 }}
               >
                 {status === "loading"
-                  ? "Subscribing..."
+                  ? n.loading
                   : status === "success"
-                  ? "Subscribed ✓"
-                  : "Subscribe to Briefings"}
+                  ? n.success
+                  : n.button}
               </button>
             </form>
 

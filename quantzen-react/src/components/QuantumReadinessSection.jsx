@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ShieldCheck, ArrowRight, FileCheck2, Cpu, Landmark } from "lucide-react";
 import { QuantZenMark } from "./QuantZenMark";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const readinessMilestones = [
   {
@@ -30,6 +31,9 @@ const readinessMilestones = [
 ];
 
 export default function QuantumReadinessSection() {
+  const { tr } = useLanguage();
+  const r = tr.readiness;
+
   return (
     <div className="relative overflow-hidden pt-4 pb-14">
       <div
@@ -42,7 +46,7 @@ export default function QuantumReadinessSection() {
 
       <div className="relative mx-auto flex max-w-[1040px] flex-col items-center px-6 text-center">
         <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.14em] text-indigo-700 uppercase">
-          Evidence-Based Quantum Readiness
+          {r.badge}
         </span>
 
         <h2
@@ -54,14 +58,11 @@ export default function QuantumReadinessSection() {
             backgroundClip: "text",
           }}
         >
-          Regulatory deadlines are fixed. Readiness starts with proof.
+          {r.heading}
         </h2>
 
         <p className="mt-3 max-w-[680px] text-[15px] leading-relaxed text-slate-600 max-[600px]:text-[14px]">
-          Rather than guessing a single calendar date, <QuantZenMark /> separates verifiable
-          regulatory transition gates from cryptographically relevant quantum computer
-          (CRQC) resource modeling - so enterprises can inventory cryptography, eliminate
-          agility bottlenecks, and prove compliance inside their own perimeter.
+          <QuantZenMark /> {r.body}
         </p>
 
         <div className="mt-8 grid w-full grid-cols-4 gap-4 text-left max-[960px]:grid-cols-2 max-[560px]:grid-cols-1">
@@ -92,13 +93,13 @@ export default function QuantumReadinessSection() {
             to="/whynow"
             className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-white px-5 py-2.5 text-[13.5px] font-semibold text-indigo-700 no-underline transition-colors hover:border-indigo-400 hover:bg-indigo-50"
           >
-            View Regulatory Timeline
+            {r.timelineBtn}
           </Link>
           <Link
             to="/contact"
             className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 px-5 py-2.5 text-[13.5px] font-semibold !text-white no-underline shadow-[0_4px_18px_rgba(99,102,241,0.28)] transition-transform hover:-translate-y-0.5"
           >
-            Schedule Readiness Assessment
+            {r.assessBtn}
             <ArrowRight size={15} />
           </Link>
         </div>
