@@ -1,0 +1,277 @@
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { ROUTE_META, SITE_CONFIG } from "../src/seo/routeMeta.js";
+import { KNOWLEDGE_ARTICLES } from "../src/data/knowledgeData.js";
+import { buildCanonicalUrl } from "../src/seo/schema.js";
+import { parseIsoDate } from "../src/seo/dateUtils.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, "..");
+
+const EXCLUDED_SEGMENT_RE =
+  /^\/(?:admin|login|signin|signup|register|auth|test|testing|private|draft|preview|internal|api|404)(?:\/|$)/i;
+
+const ROUTE_SOURCE_FILES = {
+  "/": [
+    "src/pages/Home.jsx",
+    "src/components/AnimatedHero.jsx",
+    "src/components/QuantumReadinessSection.jsx",
+  ],
+  "/whynow": ["src/pages/Whynow.jsx"],
+  "/product": ["src/pages/Product.jsx"],
+  "/security": ["src/pages/Security.jsx"],
+  "/use-cases": ["src/pages/UseCases.jsx", "src/data/useCases.js"],
+  "/deployment": ["src/pages/Deployment.jsx"],
+  "/press": ["src/pages/Press.jsx"],
+  "/about": ["src/pages/About.jsx"],
+  "/contact": ["src/pages/Contact.jsx"],
+  "/tools": ["src/pages/ToolsHub.jsx"],
+  "/tools/quantum-readiness-assessment": ["src/pages/ReadinessAssessmentTool.jsx"],
+  "/tools/pqc-algorithm-comparator": [
+    "src/pages/PqcComparatorTool.jsx",
+    "src/data/pqcReferenceData.js",
+  ],
+  "/tools/cbom-explorer": ["src/pages/CbomExplorerTool.jsx"],
+  "/tools/nist-pqc-reference": [
+    "src/pages/NistReferenceTool.jsx",
+    "src/data/pqcReferenceData.js",
+  ],
+  "/resources/whitepapers/understanding-post-quantum-cryptography": [
+    "src/pages/WhitepaperQuantumEra.jsx",
+  ],
+  "/knowledge": ["src/pages/KnowledgeHub.jsx", "src/data/knowledgeData.js"],
+  "/privacypolicy": ["src/pages/PrivacyPolicy.jsx"],
+  "/termsofuse": ["src/pages/TermsOfUse.jsx"],
+  "/cookie": ["src/pages/CookiePolicy.jsx"],
+  "/responsibledisclosurepolicy": ["src/pages/ResponsibleDisclosurePolicy.jsx"],
+  "/exportcontrol": ["src/pages/ExportControl.jsx"],
+};
+
+const gitDateCache = new Map();
+
+export function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+export function normalizeRoutePath(pathname) {
+  if (!pathname || pathname === "/") return "/";
+  const withSlash = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  const cleaned = withSlash.replace(/\/+$/, "");
+  return cleaned || "/";
+}
+
+function getSourceFilesForRoute(routePath) {
+  if (ROUTE_SOURCE_FILES[routePath]) return ROUTE_SOURCE_FILES[routePath];
+  if (routePath.startsWith("/platform/") || routePath.startsWith("/solutions/")) {
+    return ["src/pages/SolutionPage.jsx", "src/data/solutionsData.js"];
+  }
+  if (routePath.startsWith("/regulations/")) {
+    return ["src/pages/RegulationPage.jsx", "src/data/solutionsData.js"];
+  }
+  if (routePath.startsWith("/knowledge/")) {
+    return ["src/pages/KnowledgeArticle.jsx", "src/data/knowledgeData.js"];
+  }
+  return [];
+}
+
+function getGenuineGitDate(files) {
+  if (!files.length) return null;
+  const key = files.join("|");
+  if (gitDateCache.has(key)) return gitDateCache.get(key);
+
+  let resolved = null;
+  try {
+    const out = execFileSync(
+      "git",
+      ["log", "-1", "--format=%cs", "--", ...files],
+      { cwd: rootDir, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) {
+      resolved = out;
+    }
+  } catch {
+    resolved = null;
+  }
+
+  gitDateCache.set(key, resolved);
+  return resolved;
+}
+
+function extractDeclaredAppRoutes() {
+  const appPath = path.join(rootDir, "src", "App.jsx");
+  const source = fs.readFileSync(appPath, "utf-8");
+  const exactPaths = new Set();
+  const dynamicPrefixes = [];
+
+  for (const m of source.matchAll(/<Route\b[^>]*\bpath="([^"]+)"/g)) {
+    const routePattern = m[1].trim();
+    if (routePattern === "*") continue;
+    if (routePattern.includes(":")) {
+      const prefix = routePattern.split(":")[0];
+      dynamicPrefixes.push(prefix);
+    } else {
+      exactPaths.add(normalizeRoutePath(routePattern));
+    }
+  }
+  return { exactPaths, dynamicPrefixes };
+}
+
+function isRouteRegisteredInApp(routePath, { exactPaths, dynamicPrefixes }) {
+  if (exactPaths.has(routePath)) return true;
+  return dynamicPrefixes.some(
+    (prefix) => routePath.startsWith(prefix) && routePath.length > prefix.length
+  );
+}
+
+function buildArticleMetaFromData(article) {
+  const pathStr = normalizeRoutePath(article.path || `/knowledge/${article.slug}`);
+  const pubIso = parseIsoDate(article.publishedAt);
+  const modIso = parseIsoDate(article.updatedAt) || pubIso;
+
+  return {
+    path: pathStr,
+    title: `${article.title} | QuantZen`,
+    exactTitle: true,
+    description: article.summary,
+    schemaType: "TechArticle",
+    ogType: "article",
+    authorKey: "ashish",
+    ...(pubIso ? { datePublished: pubIso } : {}),
+    ...(modIso ? { dateModified: modIso } : {}),
+    headline: article.title,
+    breadcrumbs: [
+      { name: "Knowledge Hub", path: "/knowledge" },
+      { name: article.title, path: pathStr },
+    ],
+    priority: "0.85",
+    changefreq: "monthly",
+  };
+}
+
+function isExcludedRoute(route) {
+  if (!route || !route.path) return true;
+  if (route.noindex || route.private || route.excludeFromSitemap) return true;
+  if (route.status && /draft|private|hidden|unpublished/i.test(String(route.status))) {
+    return true;
+  }
+  const clean = normalizeRoutePath(route.path);
+  if (/[?#*]/.test(clean) || clean.includes(":")) return true;
+  if (EXCLUDED_SEGMENT_RE.test(clean)) return true;
+  return false;
+}
+
+/**
+ * Returns the deduplicated, verified list of all canonical indexable public routes,
+ * combining ROUTE_META with any newly published articles in KNOWLEDGE_ARTICLES
+ * and validating each route against App.jsx declarations.
+ */
+export function getIndexableRoutes() {
+  const appRoutes = extractDeclaredAppRoutes();
+  const baseByPath = new Map();
+
+  for (const route of ROUTE_META) {
+    const clean = normalizeRoutePath(route.path);
+    if (!isExcludedRoute({ ...route, path: clean })) {
+      baseByPath.set(clean, { ...route, path: clean });
+    }
+  }
+
+  for (const article of KNOWLEDGE_ARTICLES) {
+    const clean = normalizeRoutePath(article.path || `/knowledge/${article.slug}`);
+    const isDraftOrPrivate =
+      article.private ||
+      article.noindex ||
+      /draft|private|hidden|unpublished/i.test(String(article.status || ""));
+
+    if (isDraftOrPrivate) {
+      baseByPath.delete(clean);
+      continue;
+    }
+
+    const articleMeta = buildArticleMetaFromData(article);
+    if (baseByPath.has(clean)) {
+      const existing = baseByPath.get(clean);
+      baseByPath.set(clean, {
+        ...existing,
+        ...(articleMeta.datePublished ? { datePublished: articleMeta.datePublished } : {}),
+        ...(articleMeta.dateModified ? { dateModified: articleMeta.dateModified } : {}),
+      });
+    } else {
+      baseByPath.set(clean, articleMeta);
+    }
+  }
+
+  const seenLocs = new Set();
+  const verified = [];
+
+  for (const route of baseByPath.values()) {
+    if (!isRouteRegisteredInApp(route.path, appRoutes)) {
+      continue;
+    }
+    const loc = buildCanonicalUrl(route.path);
+    if (seenLocs.has(loc)) continue;
+    seenLocs.add(loc);
+
+    // Derive genuine lastmod from article updatedAt/dateModified or git commit history; never fabricate
+    const articleModDate = parseIsoDate(route.dateModified);
+    const gitDate = getGenuineGitDate(getSourceFilesForRoute(route.path));
+    const genuineLastmod =
+      route.path.startsWith("/knowledge/") && articleModDate
+        ? articleModDate
+        : gitDate || articleModDate || null;
+
+    verified.push({
+      ...route,
+      loc,
+      ...(genuineLastmod ? { lastmod: genuineLastmod } : {}),
+    });
+  }
+
+  return verified;
+}
+
+export function generateSitemapXml() {
+  const routes = getIndexableRoutes();
+  const urls = routes
+    .map((r) => {
+      const lines = [
+        `  <url>`,
+        `    <loc>${escapeXml(r.loc)}</loc>`,
+      ];
+      if (r.lastmod) {
+        lines.push(`    <lastmod>${escapeXml(r.lastmod)}</lastmod>`);
+      }
+      if (r.changefreq) {
+        lines.push(`    <changefreq>${escapeXml(r.changefreq)}</changefreq>`);
+      }
+      if (r.priority) {
+        lines.push(`    <priority>${escapeXml(r.priority)}</priority>`);
+      }
+      lines.push(`  </url>`);
+      return lines.join("\n");
+    })
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`;
+}
+
+export function writeSitemapFile(targetDir = path.join(rootDir, "dist")) {
+  const xml = generateSitemapXml();
+  fs.mkdirSync(targetDir, { recursive: true });
+  const outPath = path.join(targetDir, "sitemap.xml");
+  fs.writeFileSync(outPath, xml, "utf-8");
+  return outPath;
+}
+
+export { SITE_CONFIG };

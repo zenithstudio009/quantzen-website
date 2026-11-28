@@ -1,0 +1,36 @@
+# QuantZen™ by QuantNexus Technology Private Limited
+# Canonical domain: https://www.quantzenpqc.com/
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /login/
+
+# Search-indexing crawlers (allowed for discovery & AI Search citations)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Model-training crawlers (policy-separated from search indexing)
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://www.quantzenpqc.com/sitemap.xml

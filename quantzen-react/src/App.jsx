@@ -88,44 +88,9 @@ export default function App() {
             element={<WhitepaperQuantumEra />}
           />
 
-          {/* 8-Cluster PQC Knowledge Hub & Pillar Guides */}
+          {/* 8-Cluster PQC Knowledge Hub & Pillar Guides (dynamically backed by knowledgeData.js) */}
           <Route path="/knowledge" element={<KnowledgeHub />} />
-          <Route
-            path="/knowledge/what-is-post-quantum-cryptography"
-            element={<KnowledgeArticle slug="what-is-post-quantum-cryptography" />}
-          />
-          <Route
-            path="/knowledge/harvest-now-decrypt-later"
-            element={<KnowledgeArticle slug="harvest-now-decrypt-later" />}
-          />
-          <Route
-            path="/knowledge/nist-pqc-standards-explained"
-            element={<KnowledgeArticle slug="nist-pqc-standards-explained" />}
-          />
-          <Route
-            path="/knowledge/what-is-cryptographic-bill-of-materials"
-            element={<KnowledgeArticle slug="what-is-cryptographic-bill-of-materials" />}
-          />
-          <Route
-            path="/knowledge/what-is-crypto-agility"
-            element={<KnowledgeArticle slug="what-is-crypto-agility" />}
-          />
-          <Route
-            path="/knowledge/how-to-perform-quantum-readiness-assessment"
-            element={<KnowledgeArticle slug="how-to-perform-quantum-readiness-assessment" />}
-          />
-          <Route
-            path="/knowledge/post-quantum-cryptography-for-banks"
-            element={<KnowledgeArticle slug="post-quantum-cryptography-for-banks" />}
-          />
-          <Route
-            path="/knowledge/autonomous-agentic-ai-in-cybersecurity"
-            element={<KnowledgeArticle slug="autonomous-agentic-ai-in-cybersecurity" />}
-          />
-          <Route
-            path="/knowledge/quantzen-verify-route-prove-architecture"
-            element={<KnowledgeArticle slug="quantzen-verify-route-prove-architecture" />}
-          />
+          <Route path="/knowledge/:slug" element={<KnowledgeArticle />} />
 
           {/* Legal & Compliance */}
           <Route path="/privacypolicy" element={<PrivacyPolicy />} />

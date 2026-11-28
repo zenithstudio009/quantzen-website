@@ -3,7 +3,8 @@ import http from "node:http";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { ROUTE_META, SITE_CONFIG } from "../src/seo/routeMeta.js";
+import { SITE_CONFIG } from "../src/seo/routeMeta.js";
+import { getIndexableRoutes } from "./sitemap.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -61,29 +62,60 @@ function stripTags(html) {
 
 async function runTests() {
   assert.ok(fs.existsSync(distDir), "dist/ directory must exist. Run npm run build first.");
+  const publicRobotsPath = path.join(rootDir, "public", "robots.txt");
   const robotsPath = path.join(distDir, "robots.txt");
   const sitemapPath = path.join(distDir, "sitemap.xml");
+  assert.ok(fs.existsSync(publicRobotsPath), "public/robots.txt missing");
   assert.ok(fs.existsSync(robotsPath), "dist/robots.txt missing");
   assert.ok(fs.existsSync(sitemapPath), "dist/sitemap.xml missing");
 
-  const robotsTxt = fs.readFileSync(robotsPath, "utf-8");
-  assert.match(robotsTxt, /Sitemap:\s*https:\/\/www\.quantzenpqc\.com\/sitemap\.xml/);
-
-  const sitemapXml = fs.readFileSync(sitemapPath, "utf-8");
-  const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(
-    locs.length,
-    ROUTE_META.filter((r) => !r.noindex).length,
-    "sitemap.xml URL count must match indexable ROUTE_META count"
-  );
-
+  const expectedRoutes = getIndexableRoutes();
+  const knownRoutes = new Set(expectedRoutes.map((r) => r.path));
   const { server, baseUrl } = await startStaticServer();
   const seenTitles = new Map();
   const seenDescs = new Map();
-  const knownRoutes = new Set(ROUTE_META.map((r) => r.path));
   let brokenLinks = [];
 
   try {
+    // 0. Verify HTTP /robots.txt and /sitemap.xml return proper status, content-type, and valid XML
+    const robotsResp = await fetch(`${baseUrl}/robots.txt`);
+    assert.equal(robotsResp.status, 200, `Expected HTTP 200 for /robots.txt, got ${robotsResp.status}`);
+    assert.match(robotsResp.headers.get("content-type") || "", /text\/plain/);
+    const robotsTxt = await robotsResp.text();
+    assert.match(robotsTxt, /Sitemap:\s*https:\/\/www\.quantzenpqc\.com\/sitemap\.xml/);
+
+    const sitemapResp = await fetch(`${baseUrl}/sitemap.xml`);
+    assert.equal(sitemapResp.status, 200, `Expected HTTP 200 for /sitemap.xml, got ${sitemapResp.status}`);
+    assert.match(sitemapResp.headers.get("content-type") || "", /xml/);
+    const sitemapXml = await sitemapResp.text();
+    assert.doesNotMatch(sitemapXml, /<!doctype html|<div id="root">/i, "sitemap.xml must return XML, not React HTML");
+    assert.match(sitemapXml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+    assert.match(sitemapXml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+
+    const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    assert.equal(
+      new Set(locs).size,
+      locs.length,
+      "sitemap.xml must not contain duplicate <loc> entries"
+    );
+    assert.equal(
+      locs.length,
+      expectedRoutes.length,
+      `sitemap.xml URL count (${locs.length}) must match verified indexable route count (${expectedRoutes.length})`
+    );
+    for (const loc of locs) {
+      assert.doesNotMatch(
+        loc,
+        /\/(?:admin|login|signin|signup|auth|test|testing|private|draft|preview|internal|api|404)(?:\/|$)/i,
+        `Excluded route leaked into sitemap.xml: ${loc}`
+      );
+    }
+
+    const lastmods = [...sitemapXml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1]);
+    for (const d of lastmods) {
+      assert.match(d, /^\d{4}-\d{2}-\d{2}$/, `Invalid <lastmod> date format: ${d}`);
+    }
+
     // 1. Verify every sitemap URL returns HTTP 200 and meets technical SEO invariants
     for (const loc of locs) {
       const urlObj = new URL(loc);
@@ -171,7 +203,7 @@ async function runTests() {
     assert.match(contactHtml, /id="contact-email"/);
     assert.match(contactHtml, /id="contact-interest"/);
 
-    console.log(`[seo-audit-test] PASS: Verified ${locs.length} canonical routes (HTTP 200), unique titles/descriptions, JSON-LD, internal links, 404 handling, and content compliance.`);
+    console.log(`[seo-audit-test] PASS: Verified /robots.txt, /sitemap.xml (${locs.length} valid XML URLs), HTTP 200 HTML SEO checks, JSON-LD, internal links, and 404 handling.`);
   } finally {
     server.close();
   }

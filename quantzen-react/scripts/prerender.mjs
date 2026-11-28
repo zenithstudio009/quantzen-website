@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { ROUTE_META, SITE_CONFIG } from "../src/seo/routeMeta.js";
 import { buildCanonicalUrl, buildPageSchemas } from "../src/seo/schema.js";
+import { getIndexableRoutes, writeSitemapFile, SITE_CONFIG } from "./sitemap.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -86,64 +86,6 @@ function injectHeadAndBody(template, meta, appHtml, { isNotFound = false } = {})
   return html;
 }
 
-function generateSitemap() {
-  const urls = ROUTE_META.filter((r) => !r.noindex)
-    .map((r) => {
-      const loc = buildCanonicalUrl(r.path);
-      return `  <url>
-    <loc>${escapeHtml(loc)}</loc>
-    <lastmod>${r.lastmod || "2026-11-27"}</lastmod>
-    <changefreq>${r.changefreq || "monthly"}</changefreq>
-    <priority>${r.priority || "0.7"}</priority>
-  </url>`;
-    })
-    .join("\n");
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls}
-</urlset>
-`;
-}
-
-function generateRobotsTxt() {
-  return `# QuantZen™ by QuantNexus Technology Private Limited
-# Canonical domain: ${SITE_CONFIG.domain}/
-
-User-agent: *
-Allow: /
-Disallow: /api/
-
-# Search-indexing crawlers (allowed for discovery & AI Search citations)
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-# Model-training crawlers (policy-separated from search indexing)
-User-agent: Google-Extended
-Disallow: /
-
-User-agent: GPTBot
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
-
-Sitemap: ${SITE_CONFIG.domain}/sitemap.xml
-`;
-}
-
 async function main() {
   console.log("[prerender] Building SSR bundle...");
   fs.rmSync(ssrDir, { recursive: true, force: true });
@@ -155,8 +97,9 @@ async function main() {
   const templatePath = path.join(distDir, "index.html");
   const template = fs.readFileSync(templatePath, "utf-8");
   const serverEntry = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
+  const routes = getIndexableRoutes();
 
-  for (const meta of ROUTE_META) {
+  for (const meta of routes) {
     const appHtml = await serverEntry.render(meta.path);
     const outHtml = injectHeadAndBody(template, meta, appHtml);
     const outFile =
@@ -183,12 +126,15 @@ async function main() {
   );
   fs.writeFileSync(path.join(distDir, "404.html"), notFoundOut, "utf-8");
 
-  // Write sitemap.xml and robots.txt
-  fs.writeFileSync(path.join(distDir, "sitemap.xml"), generateSitemap(), "utf-8");
-  fs.writeFileSync(path.join(distDir, "robots.txt"), generateRobotsTxt(), "utf-8");
+  // Write fresh sitemap.xml and ensure dist/robots.txt matches public/robots.txt
+  writeSitemapFile(distDir);
+  const publicRobotsPath = path.join(rootDir, "public", "robots.txt");
+  if (fs.existsSync(publicRobotsPath)) {
+    fs.copyFileSync(publicRobotsPath, path.join(distDir, "robots.txt"));
+  }
 
   fs.rmSync(ssrDir, { recursive: true, force: true });
-  console.log(`[prerender] Successfully rendered ${ROUTE_META.length} routes + 404.html + sitemap.xml + robots.txt`);
+  console.log(`[prerender] Successfully rendered ${routes.length} routes + 404.html + sitemap.xml + robots.txt`);
 }
 
 main().catch((err) => {

@@ -1,10 +1,26 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { writeSitemapFile } from "./scripts/sitemap.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+function quantzenSitemapPlugin(isSsrBuild) {
+  return {
+    name: "quantzen-sitemap-generator",
+    closeBundle() {
+      if (!isSsrBuild) {
+        writeSitemapFile(path.resolve(__dirname, "dist"));
+      }
+    },
+  };
+}
 
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), quantzenSitemapPlugin(isSsrBuild)],
   build: isSsrBuild
     ? {}
     : {

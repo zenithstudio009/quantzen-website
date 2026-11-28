@@ -12,7 +12,6 @@ export const ROUTE_META = [
     breadcrumbs: [],
     priority: "1.0",
     changefreq: "weekly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/whynow",
@@ -24,7 +23,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Why Now", path: "/whynow" }],
     priority: "0.9",
     changefreq: "weekly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/product",
@@ -37,7 +35,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Platform", path: "/product" }],
     priority: "0.95",
     changefreq: "weekly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/security",
@@ -49,7 +46,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Security", path: "/security" }],
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/use-cases",
@@ -61,7 +57,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Use Cases", path: "/use-cases" }],
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/deployment",
@@ -73,7 +68,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Deployment", path: "/deployment" }],
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/press",
@@ -85,7 +79,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Press & Credentials", path: "/press" }],
     priority: "0.75",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/about",
@@ -97,7 +90,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "About QuantNexus", path: "/about" }],
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/contact",
@@ -109,7 +101,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Contact", path: "/contact" }],
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   // Commercial Platform Solutions
   {
@@ -126,7 +117,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "weekly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/platform/crypto-agility",
@@ -142,7 +132,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "weekly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/platform/pqc-migration",
@@ -158,7 +147,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "weekly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/platform/agentic-ai-security",
@@ -174,7 +162,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "weekly",
-    lastmod: "2026-11-27",
   },
   // Commercial Industry Landing Pages
   {
@@ -190,7 +177,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "weekly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/solutions/embedded-iot-telecom",
@@ -205,7 +191,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "weekly",
-    lastmod: "2026-11-27",
   },
   // International / Regional Regulatory Pages
   {
@@ -221,7 +206,6 @@ export const ROUTE_META = [
     ],
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/regulations/us-nist-cnsa",
@@ -236,7 +220,6 @@ export const ROUTE_META = [
     ],
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/regulations/eu-uk-cra-ncsc",
@@ -251,7 +234,6 @@ export const ROUTE_META = [
     ],
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   // Interactive Tools Hub & Tools
   {
@@ -264,7 +246,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Tools", path: "/tools" }],
     priority: "0.9",
     changefreq: "weekly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/tools/quantum-readiness-assessment",
@@ -279,7 +260,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/tools/pqc-algorithm-comparator",
@@ -294,7 +274,6 @@ export const ROUTE_META = [
     ],
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/tools/cbom-explorer",
@@ -309,7 +288,6 @@ export const ROUTE_META = [
     ],
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/tools/nist-pqc-reference",
@@ -324,7 +302,6 @@ export const ROUTE_META = [
     ],
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   // Whitepapers
   {
@@ -345,7 +322,6 @@ export const ROUTE_META = [
     ],
     priority: "0.95",
     changefreq: "monthly",
-    lastmod: "2026-11-28",
   },
   // Knowledge Hub & Cluster Pillar Guides
   {
@@ -358,7 +334,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Knowledge Hub", path: "/knowledge" }],
     priority: "0.95",
     changefreq: "weekly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/knowledge/what-is-post-quantum-cryptography",
@@ -378,7 +353,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/knowledge/harvest-now-decrypt-later",
@@ -398,7 +372,6 @@ export const ROUTE_META = [
     ],
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/knowledge/nist-pqc-standards-explained",
@@ -418,7 +391,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/knowledge/what-is-cryptographic-bill-of-materials",
@@ -438,7 +410,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/knowledge/what-is-crypto-agility",
@@ -458,7 +429,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/knowledge/how-to-perform-quantum-readiness-assessment",
@@ -478,7 +448,6 @@ export const ROUTE_META = [
     ],
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/knowledge/post-quantum-cryptography-for-banks",
@@ -498,7 +467,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/knowledge/autonomous-agentic-ai-in-cybersecurity",
@@ -518,7 +486,6 @@ export const ROUTE_META = [
     ],
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/knowledge/quantzen-verify-route-prove-architecture",
@@ -538,7 +505,6 @@ export const ROUTE_META = [
     ],
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: "2026-11-27",
   },
   // Legal pages
   {
@@ -551,7 +517,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Privacy Policy", path: "/privacypolicy" }],
     priority: "0.3",
     changefreq: "yearly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/termsofuse",
@@ -563,7 +528,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Terms of Use", path: "/termsofuse" }],
     priority: "0.3",
     changefreq: "yearly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/cookie",
@@ -575,7 +539,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Cookie Policy", path: "/cookie" }],
     priority: "0.3",
     changefreq: "yearly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/responsibledisclosurepolicy",
@@ -587,7 +550,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Responsible Disclosure", path: "/responsibledisclosurepolicy" }],
     priority: "0.4",
     changefreq: "yearly",
-    lastmod: "2026-11-27",
   },
   {
     path: "/exportcontrol",
@@ -599,7 +561,6 @@ export const ROUTE_META = [
     breadcrumbs: [{ name: "Export Control", path: "/exportcontrol" }],
     priority: "0.3",
     changefreq: "yearly",
-    lastmod: "2026-11-27",
   },
 ];
 

@@ -1,24 +1,36 @@
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import PageMeta from "../components/PageMeta";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import CtaBand from "../components/CtaBand";
+import NotFound from "./NotFound";
 import { KNOWLEDGE_ARTICLES } from "../data/knowledgeData";
 import { getRouteMeta } from "../seo/routeMeta";
+import { parseIsoDate } from "../seo/dateUtils";
 
-export default function KnowledgeArticle({ slug }) {
-  const article = KNOWLEDGE_ARTICLES.find((a) => a.slug === slug);
-  if (!article) return null;
+export default function KnowledgeArticle({ slug: propSlug }) {
+  const { slug: paramSlug } = useParams();
+  const slug = propSlug || paramSlug;
+  const article = KNOWLEDGE_ARTICLES.find(
+    (a) =>
+      a.slug === slug &&
+      !a.private &&
+      !a.noindex &&
+      !/draft|private|hidden|unpublished/i.test(String(a.status || ""))
+  );
+  if (!article) return <NotFound />;
 
   const meta = getRouteMeta(article.path) || {
     path: article.path,
-    title: article.title,
+    title: `${article.title} | QuantZen`,
     description: article.summary,
     breadcrumbs: [
       { name: "Knowledge Hub", path: "/knowledge" },
       { name: article.title, path: article.path },
     ],
   };
+  const datePublished = meta.datePublished || parseIsoDate(article.publishedAt) || undefined;
+  const dateModified = meta.dateModified || parseIsoDate(article.updatedAt) || datePublished;
 
   return (
     <>
@@ -30,8 +42,8 @@ export default function KnowledgeArticle({ slug }) {
         ogType="article"
         schemaType="TechArticle"
         authorKey="ashish"
-        datePublished="2026-11-27"
-        dateModified="2026-11-27"
+        datePublished={datePublished}
+        dateModified={dateModified}
         headline={article.title}
         breadcrumbs={meta.breadcrumbs}
       />
