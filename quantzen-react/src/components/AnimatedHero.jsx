@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ShieldCheck, CheckCircle2, FileText } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileText } from "lucide-react";
 import { QuantZenMark } from "./QuantZenMark";
+import FooterSecurityGraphic from "./FooterSecurityGraphic";
 import { useLanguage } from "../i18n/LanguageContext";
 
 const MARQUEE_ICONS = [
@@ -155,30 +156,17 @@ export default function AnimatedHero() {
             </div>
           </div>
 
-          {/* Right Column: Clean Seamless HQ Cybersecurity Illustration */}
+          {/* Right Column: Animated Security Telemetry Graphic with PNG Shield */}
           <div className="lg:col-span-6 relative flex items-center justify-center">
             <div className="relative w-full max-w-[540px]">
-              <img
-                src="/hero-cyber-bg.jpg"
-                alt="QuantZen enterprise cybersecurity padlock, cryptographic key, and security engineer"
-                className="w-full h-auto object-contain select-none mix-blend-multiply"
+              <FooterSecurityGraphic
+                variant="hero"
+                labels={{
+                  title: tr.footer.graphicTitle,
+                  status: tr.footer.graphicStatus,
+                  nodes: tr.footer.graphicNodes,
+                }}
               />
-
-              {/* Subtle Floating Verify-Route-Prove Tag */}
-              <div className="hidden sm:inline-flex items-center gap-2 absolute top-4 right-2 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 px-3.5 py-1.5 shadow-[0_8px_24px_rgba(15,23,42,0.08)]">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="font-mono text-[11px] font-semibold text-slate-800">
-                  {h.floatTop}
-                </span>
-              </div>
-
-              {/* Subtle Floating Perimeter Readiness Tag */}
-              <div className="hidden sm:inline-flex items-center gap-2 absolute bottom-4 left-2 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 px-3.5 py-2 shadow-[0_8px_24px_rgba(15,23,42,0.08)]">
-                <ShieldCheck size={15} className="text-indigo-600 shrink-0" />
-                <span className="text-[11.5px] font-semibold text-slate-800">
-                  {h.floatBottom}
-                </span>
-              </div>
             </div>
           </div>
         </div>

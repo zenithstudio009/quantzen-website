@@ -236,7 +236,7 @@ export default function Header() {
                 onMouseEnter={() => handleMouseEnter(group.id)}
                 onClick={() => handleGroupClick(group.id)}
                 aria-expanded={isOpen}
-                className={`inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 rounded-full text-[13.5px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-full text-[13px] xl:text-[13.5px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
                   isOpen || active
                     ? "text-indigo-600 bg-indigo-50/70"
                     : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -255,7 +255,7 @@ export default function Header() {
             to="/whynow"
             onMouseEnter={() => setOpenMenu(null)}
             className={({ isActive }) =>
-              `inline-flex items-center whitespace-nowrap px-3 py-2 rounded-full text-[13.5px] font-medium no-underline transition-colors ${
+              `inline-flex items-center whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-full text-[13px] xl:text-[13.5px] font-medium no-underline transition-colors ${
                 isActive
                   ? "text-indigo-600 bg-indigo-50/70"
                   : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -275,7 +275,7 @@ export default function Header() {
                 onMouseEnter={() => handleMouseEnter(group.id)}
                 onClick={() => handleGroupClick(group.id)}
                 aria-expanded={isOpen}
-                className={`inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 rounded-full text-[13.5px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
+                className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-full text-[13px] xl:text-[13.5px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
                   isOpen || active
                     ? "text-indigo-600 bg-indigo-50/70"
                     : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -291,18 +291,18 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Right: Language Switcher + Utility Link + Primary CTA */}
-        <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
+        {/* Right: Language Switcher + Readiness Pill CTA + Request Demo Pill CTA */}
+        <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
           <LanguageSwitcher direction="down" align="right" compact={true} />
           <Link
             to="/tools/quantum-readiness-assessment"
-            className="hidden xl:inline-block whitespace-nowrap text-[13px] font-medium text-slate-700 hover:text-indigo-600 no-underline transition-colors"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-3.5 xl:px-4.5 py-2 xl:py-2.5 text-[12.5px] xl:text-[13px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
           >
-            {nav.readinessCheck}
+            <span>{nav.readinessCheck}</span>
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-4 xl:px-4.5 py-2.5 text-[13px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-3.5 xl:px-4.5 py-2 xl:py-2.5 text-[12.5px] xl:text-[13px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
           >
             <span>{nav.requestDemo}</span>
             <ArrowRight size={14} />
@@ -312,6 +312,12 @@ export default function Header() {
         {/* Mobile Actions */}
         <div className="flex lg:hidden items-center gap-2">
           <LanguageSwitcher direction="down" align="right" compact={true} />
+          <Link
+            to="/tools/quantum-readiness-assessment"
+            className="hidden sm:inline-flex items-center whitespace-nowrap rounded-full bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white no-underline"
+          >
+            {nav.readinessCheck}
+          </Link>
           <Link
             to="/contact"
             className="inline-flex items-center whitespace-nowrap rounded-full bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white no-underline"

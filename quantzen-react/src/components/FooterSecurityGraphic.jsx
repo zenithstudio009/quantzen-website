@@ -1,6 +1,7 @@
 import { ShieldCheck, Lock, Cpu, Activity } from "lucide-react";
 
-export default function FooterSecurityGraphic({ labels = {} }) {
+export default function FooterSecurityGraphic({ labels = {}, variant = "footer" }) {
+  const isHero = variant === "hero";
   const title = labels.title || "Autonomous PQC Assurance Telemetry";
   const status = labels.status || "PRIVATE PERIMETER ACTIVE";
   const nodes = labels.nodes || [
@@ -10,7 +11,13 @@ export default function FooterSecurityGraphic({ labels = {} }) {
   ];
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-indigo-500/20 bg-gradient-to-br from-[#070c1b] via-[#0d1530] to-[#0a1328] p-5 sm:p-6 text-white shadow-[0_18px_45px_rgba(15,23,42,0.18)]">
+    <div
+      className={`relative overflow-hidden rounded-2xl border border-indigo-500/20 bg-gradient-to-br from-[#070c1b] via-[#0d1530] to-[#0a1328] text-white ${
+        isHero
+          ? "p-6 sm:p-7 shadow-[0_24px_60px_rgba(15,23,42,0.22)]"
+          : "p-5 sm:p-6 shadow-[0_18px_45px_rgba(15,23,42,0.18)]"
+      }`}
+    >
       <style>{`
         @keyframes qzRadarSpin {
           from { transform: rotate(0deg); }
@@ -69,24 +76,24 @@ export default function FooterSecurityGraphic({ labels = {} }) {
         </span>
       </div>
 
-      {/* Main Content: Animated Shield Radar + Live Telemetry Nodes */}
-      <div className="relative z-10 mt-4 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-        {/* Left: Animated Orbital Shield SVG */}
+      {/* Main Content: Animated Orbital Radar + PNG Security Shield + Live Telemetry Nodes */}
+      <div className={`relative z-10 ${isHero ? "mt-6 gap-6" : "mt-4 gap-5"} grid grid-cols-1 sm:grid-cols-12 items-center`}>
+        {/* Left: Animated Orbital Rings + Crisp PNG Shield Core */}
         <div className="sm:col-span-5 flex items-center justify-center">
-          <div className="relative w-[156px] h-[156px] flex items-center justify-center">
+          <div className={`relative flex items-center justify-center ${isHero ? "w-[180px] h-[180px]" : "w-[156px] h-[156px]"}`}>
             <svg viewBox="0 0 180 180" className="w-full h-full overflow-visible" aria-hidden="true">
               <defs>
-                <radialGradient id="qzShieldCore" cx="50%" cy="50%" r="50%">
+                <radialGradient id={`qzShieldCore-${variant}`} cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stopColor="rgba(56,189,248,0.28)" />
                   <stop offset="100%" stopColor="rgba(79,70,229,0.02)" />
                 </radialGradient>
-                <linearGradient id="qzRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id={`qzRingGrad-${variant}`} x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#38bdf8" />
                   <stop offset="100%" stopColor="#818cf8" />
                 </linearGradient>
               </defs>
 
-              <circle cx="90" cy="90" r="76" fill="url(#qzShieldCore)" stroke="rgba(148,163,184,0.16)" strokeWidth="1" />
+              <circle cx="90" cy="90" r="76" fill={`url(#qzShieldCore-${variant})`} stroke="rgba(148,163,184,0.16)" strokeWidth="1" />
 
               {/* Outer Dashed Rotating Ring */}
               <g className="qz-radar-spin">
@@ -95,7 +102,7 @@ export default function FooterSecurityGraphic({ labels = {} }) {
                   cy="90"
                   r="66"
                   fill="none"
-                  stroke="url(#qzRingGrad)"
+                  stroke={`url(#qzRingGrad-${variant})`}
                   strokeWidth="1.5"
                   strokeDasharray="10 8"
                   opacity="0.7"
@@ -117,23 +124,16 @@ export default function FooterSecurityGraphic({ labels = {} }) {
                 />
                 <circle cx="42" cy="90" r="2.8" fill="#a5b4fc" />
               </g>
-
-              {/* Center Shield Emblem */}
-              <path
-                d="M90 54L114 63V85C114 102 103.5 114.8 90 120C76.5 114.8 66 102 66 85V63L90 54Z"
-                fill="rgba(15,23,42,0.85)"
-                stroke="#38bdf8"
-                strokeWidth="2"
-              />
-              <path
-                d="M82 87L87.5 92.5L99 80"
-                fill="none"
-                stroke="#34d399"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
             </svg>
+
+            {/* Centered Transparent PNG Security Shield */}
+            <img
+              src="/hero-security-shield.png"
+              alt="QuantZen Post-Quantum Security Shield"
+              width="76"
+              height="76"
+              className={`pointer-events-none absolute object-contain select-none ${isHero ? "w-[76px] h-[76px]" : "w-[66px] h-[66px]"}`}
+            />
 
             {/* Vertical Scanning Laser Line */}
             <div
@@ -150,7 +150,9 @@ export default function FooterSecurityGraphic({ labels = {} }) {
             return (
               <div
                 key={node.code}
-                className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5 backdrop-blur-xs"
+                className={`flex items-center justify-between gap-3 rounded-xl bg-white/[0.04] border border-white/10 backdrop-blur-xs ${
+                  isHero ? "px-4 py-3" : "px-3.5 py-2.5"
+                }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-500/20 text-sky-300">
