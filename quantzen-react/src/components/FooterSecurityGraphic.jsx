@@ -29,21 +29,6 @@ export default function FooterSecurityGraphic({ labels = {} }) {
 
   return (
     <div className="relative bg-transparent text-slate-900">
-      <style>{`
-        @keyframes qzNodePulse {
-          0%, 100% { transform: scale(1); opacity: 0.85; }
-          50% { transform: scale(1.35); opacity: 0.3; }
-        }
-        .qz-node-pulse {
-          animation: qzNodePulse 2.4s ease-in-out infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .qz-node-pulse {
-            animation: none !important;
-          }
-        }
-      `}</style>
-
       {/* Top Header Strip */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-200/80">
         <div className="flex items-center gap-2 min-w-0">

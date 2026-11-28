@@ -110,10 +110,10 @@ export default function LanguageSwitcher({ direction = "down", align = "right", 
     const onKey = (e) => {
       if (e.key === "Escape") setOpen(false);
     };
-    document.addEventListener("mousedown", onOutside);
+    document.addEventListener("pointerdown", onOutside);
     window.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("mousedown", onOutside);
+      document.removeEventListener("pointerdown", onOutside);
       window.removeEventListener("keydown", onKey);
     };
   }, []);
@@ -126,8 +126,8 @@ export default function LanguageSwitcher({ direction = "down", align = "right", 
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label="Select language"
-        className={`inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white hover:border-indigo-300 hover:bg-slate-50 text-slate-700 font-medium transition-colors cursor-pointer ${
-          compact ? "px-2.5 py-1.5 text-[12px]" : "px-3 py-1.5 text-[13px]"
+        className={`inline-flex items-center rounded-full border border-slate-200/90 bg-white hover:border-indigo-300 hover:bg-slate-50 text-slate-700 font-medium transition-colors cursor-pointer min-h-[38px] ${
+          compact ? "gap-1.5 px-2.5 py-1.5 text-[11.5px]" : "gap-2 px-3.5 py-2 text-[13px]"
         }`}
       >
         <CircularFlag code={current.code} size={17} />
@@ -139,7 +139,7 @@ export default function LanguageSwitcher({ direction = "down", align = "right", 
         <div
           role="listbox"
           aria-label="Language options"
-          className={`absolute z-50 w-[198px] rounded-2xl border border-slate-200/95 bg-white shadow-[0_16px_44px_rgba(15,23,42,0.14)] overflow-hidden divide-y divide-slate-100 ${
+          className={`absolute z-50 w-[198px] max-w-[calc(100vw-24px)] rounded-2xl border border-slate-200/95 bg-white shadow-[0_16px_44px_rgba(15,23,42,0.14)] overflow-hidden divide-y divide-slate-100 ${
             direction === "up" ? "bottom-full mb-2" : "top-full mt-2"
           } ${align === "left" ? "left-0" : "right-0"}`}
         >
@@ -155,7 +155,7 @@ export default function LanguageSwitcher({ direction = "down", align = "right", 
                   setLang(item.code);
                   setOpen(false);
                 }}
-                className={`w-full flex items-center gap-3 px-4 py-2.5 text-left text-[13.5px] bg-white hover:bg-slate-50 transition-colors cursor-pointer border-0 ${
+                className={`w-full min-h-[44px] flex items-center gap-3 px-4 py-2.5 text-left text-[14px] bg-white hover:bg-slate-50 transition-colors cursor-pointer border-0 ${
                   active ? "text-[#2563EB] font-semibold" : "text-slate-800 font-normal"
                 }`}
               >

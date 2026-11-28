@@ -25,7 +25,7 @@ function LinkedInIcon(props) {
 }
 
 const footerLinkClass =
-  "block cursor-pointer py-1 text-sm text-slate-600 hover:text-indigo-600 transition-colors";
+  "block cursor-pointer py-2 sm:py-1.5 text-sm text-slate-600 hover:text-indigo-600 transition-colors";
 
 const footerHeadingClass =
   "mb-3 font-mono text-[11px] tracking-[0.12em] text-slate-400 uppercase";
@@ -78,7 +78,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="QuantZen on X"
-                className="grid h-8 w-8 place-items-center rounded-full border-[1.5px] border-slate-200 text-slate-500 transition-colors hover:border-indigo-500 hover:text-indigo-600"
+                className="grid h-10 w-10 place-items-center rounded-full border-[1.5px] border-slate-200 text-slate-500 transition-colors hover:border-indigo-500 hover:text-indigo-600"
               >
                 <XIcon />
               </a>
@@ -87,7 +87,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="QuantZen on LinkedIn"
-                className="grid h-8 w-8 place-items-center rounded-full border-[1.5px] border-slate-200 text-slate-500 transition-colors hover:border-indigo-500 hover:text-indigo-600"
+                className="grid h-10 w-10 place-items-center rounded-full border-[1.5px] border-slate-200 text-slate-500 transition-colors hover:border-indigo-500 hover:text-indigo-600"
               >
                 <LinkedInIcon />
               </a>

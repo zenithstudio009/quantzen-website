@@ -51,28 +51,6 @@ export default function AnimatedHero() {
 
   return (
     <section className="relative overflow-hidden bg-white border-b border-slate-100">
-      <style>{`
-        @keyframes qz-marquee-ltr {
-          0% { transform: translateX(-50%); }
-          100% { transform: translateX(0%); }
-        }
-        .qz-marquee-track {
-          display: flex;
-          width: max-content;
-          animation: qz-marquee-ltr 38s linear infinite;
-          will-change: transform;
-        }
-        .qz-marquee-wrap:hover .qz-marquee-track {
-          animation-play-state: paused;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .qz-marquee-track {
-            animation: none;
-            transform: translateX(0%);
-          }
-        }
-      `}</style>
-
       {/* Subtle Clean Ambient Tint */}
       <div
         aria-hidden="true"
@@ -83,7 +61,7 @@ export default function AnimatedHero() {
         }}
       />
 
-      <div className="relative mx-auto max-w-[1220px] px-6 sm:px-8 pt-6 sm:pt-8 pb-6">
+      <div className="relative mx-auto max-w-[1220px] px-4 sm:px-8 pt-5 sm:pt-8 pb-6">
         {/* Top-Right Resource Hub / Paper CTA */}
         <div className="flex justify-end mb-5">
           <Link

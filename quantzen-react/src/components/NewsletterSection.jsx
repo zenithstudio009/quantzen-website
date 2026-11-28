@@ -120,12 +120,12 @@ export default function NewsletterSection() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={n.placeholder}
-                className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-[14px] text-slate-700 placeholder:text-slate-400 outline-none transition-colors focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+                className="w-full min-h-[46px] rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-base sm:text-[14px] text-slate-700 placeholder:text-slate-400 outline-none transition-colors focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="w-full rounded-lg py-2.5 text-[14px] font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-70 cursor-pointer border-0"
+                className="w-full min-h-[46px] rounded-lg py-2.5 text-[14.5px] font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-70 cursor-pointer border-0"
                 style={{
                   background: "linear-gradient(135deg, #0ea5e9, #4f46e5)",
                 }}

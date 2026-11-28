@@ -41,19 +41,58 @@
   }
 }
 
+@keyframes qzNodePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.3;
+  }
+}
+
+@keyframes qz-marquee-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
 @layer base {
   * {
     box-sizing: border-box;
   }
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     background: var(--color-ink);
     color: var(--color-text);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
   a {
     color: inherit;
@@ -69,6 +108,14 @@
   }
   ::selection {
     background: rgba(92, 157, 255, 0.3);
+  }
+  /* Prevent iOS Safari automatic page zoom when focusing inputs/selects/textareas (< 16px) */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px;
+    }
   }
 }
 
@@ -105,6 +152,21 @@
     letter-spacing: 0.03em;
     font-style: normal;
   }
+
+  .qz-node-pulse {
+    animation: qzNodePulse 2.4s ease-in-out infinite;
+  }
+
+  .qz-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: qz-marquee-ltr 38s linear infinite;
+    will-change: transform;
+  }
+
+  .qz-marquee-wrap:hover .qz-marquee-track {
+    animation-play-state: paused;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -113,16 +175,7 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
-}
-
-
-
-
-@keyframes shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
+  .qz-marquee-track {
+    transform: translateX(0%);
   }
 }

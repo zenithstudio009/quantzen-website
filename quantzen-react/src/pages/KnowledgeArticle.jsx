@@ -83,14 +83,48 @@ export default function KnowledgeArticle({ slug: propSlug }) {
               <span>Published {article.publishedAt} · Updated {article.updatedAt}</span>
             </div>
 
-            {/* Inline SVG Technical Architecture Diagram */}
-            <div className="my-8 rounded-2xl border border-indigo-100 bg-slate-50 p-5">
+            {/* Responsive Technical Architecture Flow Diagram (Vertical Cards on Mobile, SVG on Tablet/Desktop) */}
+            <div className="my-8 rounded-2xl border border-indigo-100 bg-slate-50 p-4 sm:p-5">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-indigo-700 mb-3">
                 Technical Flow Diagram · {article.diagramTitle}
               </p>
+
+              {/* Mobile Vertical Stepper */}
+              <ol className="sm:hidden flex flex-col items-center gap-2 list-none p-0 m-0">
+                {article.diagramSteps.map((step, i) => {
+                  const isLast = i === article.diagramSteps.length - 1;
+                  return (
+                    <li key={step} className="w-full flex flex-col items-center">
+                      <div
+                        className={`w-full rounded-xl border px-4 py-3 text-center text-[13.5px] font-bold leading-snug ${
+                          isLast
+                            ? "border-indigo-600 bg-indigo-600 text-white"
+                            : "border-indigo-300 bg-white text-slate-900"
+                        }`}
+                      >
+                        <span
+                          className={`mr-1.5 font-mono text-[11px] ${
+                            isLast ? "text-indigo-200" : "text-indigo-600"
+                          }`}
+                        >
+                          0{i + 1}
+                        </span>
+                        {step}
+                      </div>
+                      {!isLast && (
+                        <span aria-hidden="true" className="my-1 text-indigo-500 font-bold text-sm leading-none">
+                          ↓
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+
+              {/* Desktop / Tablet Horizontal SVG Diagram */}
               <svg
                 viewBox="0 0 820 96"
-                className="w-full h-auto"
+                className="hidden sm:block w-full h-auto"
                 role="img"
                 aria-label={article.diagramTitle}
               >
@@ -148,9 +182,14 @@ export default function KnowledgeArticle({ slug: propSlug }) {
                     ))}
                   </div>
                   {sec.code && (
-                    <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-950 p-4 font-mono text-[12.5px] leading-relaxed text-sky-200">
-                      <code>{sec.code}</code>
-                    </pre>
+                    <div className="mt-4">
+                      <p className="sm:hidden mb-1.5 font-mono text-[10.5px] text-slate-500">
+                        ← Swipe code horizontally →
+                      </p>
+                      <pre className="overflow-x-auto rounded-xl bg-slate-950 p-4 font-mono text-[12px] sm:text-[12.5px] leading-relaxed text-sky-200 [-webkit-overflow-scrolling:touch]">
+                        <code>{sec.code}</code>
+                      </pre>
+                    </div>
                   )}
                 </section>
               ))}

@@ -206,19 +206,19 @@ export default function Header() {
           : "bg-white/95 backdrop-blur-md border-b border-slate-100"
       }`}
     >
-      <div className="mx-auto max-w-[1160px] px-6 sm:px-10 h-[72px] flex items-center justify-between gap-4">
+      <div className="mx-auto max-w-[1160px] px-3.5 sm:px-6 lg:px-10 h-[68px] sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Brand Wordmark */}
-        <Link to="/" className="flex items-center gap-2.5 no-underline shrink-0">
+        <Link to="/" className="flex items-center gap-2 sm:gap-2.5 no-underline shrink-0 min-w-0">
           <img
             src="/Logo.png"
             alt="QuantZen logo"
-            className="w-8 h-8 object-contain rounded-lg"
+            className="w-7 h-7 sm:w-8 sm:h-8 object-contain rounded-lg shrink-0"
           />
           <div className="flex flex-col leading-none">
-            <span className="font-disp text-[18px] font-bold tracking-tight text-slate-950">
+            <span className="font-disp text-[16px] sm:text-[18px] font-bold tracking-tight text-slate-950 whitespace-nowrap">
               <QuantZenMark tmClassName="text-indigo-600" />
             </span>
-            <span className="text-[9px] font-semibold tracking-[0.08em] uppercase text-slate-400 mt-0.5">
+            <span className="text-[8px] sm:text-[9px] font-semibold tracking-[0.07em] uppercase text-slate-400 mt-0.5 whitespace-nowrap">
               by QuantNexus
             </span>
           </div>
@@ -310,17 +310,17 @@ export default function Header() {
         </div>
 
         {/* Mobile Actions */}
-        <div className="flex lg:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
           <LanguageSwitcher direction="down" align="right" compact={true} />
           <Link
             to="/tools/quantum-readiness-assessment"
-            className="hidden sm:inline-flex items-center whitespace-nowrap rounded-full bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white no-underline"
+            className="hidden md:inline-flex items-center justify-center whitespace-nowrap rounded-full bg-indigo-600 px-3.5 min-h-[38px] text-xs font-semibold text-white no-underline"
           >
             {nav.readinessCheck}
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center whitespace-nowrap rounded-full bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white no-underline"
+            className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-3 sm:px-3.5 min-h-[38px] text-[12px] font-semibold text-white no-underline"
           >
             {nav.requestDemoShort}
           </Link>
@@ -329,9 +329,9 @@ export default function Header() {
             onClick={() => setMobileOpen((o) => !o)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 cursor-pointer shrink-0"
           >
-            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+            {mobileOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
       </div>
@@ -388,32 +388,32 @@ export default function Header() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-100 bg-white max-h-[calc(100vh-72px)] overflow-y-auto px-5 py-4 shadow-lg">
-          <div className="flex flex-col gap-1">
+        <div className="lg:hidden border-t border-slate-100 bg-white max-h-[calc(100dvh-68px)] sm:max-h-[calc(100dvh-72px)] overscroll-contain overflow-y-auto px-4 sm:px-5 pt-3 pb-[max(1.75rem,env(safe-area-inset-bottom))] shadow-lg">
+          <div className="flex flex-col gap-0.5">
             {menuGroups.map((group) => {
               const expanded = mobileGroup === group.id;
               return (
-                <div key={group.id} className="border-b border-slate-100 py-1">
+                <div key={group.id} className="border-b border-slate-100 py-0.5">
                   <button
                     type="button"
                     onClick={() => setMobileGroup((cur) => (cur === group.id ? null : group.id))}
-                    className="w-full flex items-center justify-between py-2.5 px-1 text-[14.5px] font-semibold text-slate-900 bg-transparent border-0 text-left"
+                    className="w-full min-h-[46px] flex items-center justify-between py-2.5 px-1 text-[15px] font-semibold text-slate-900 bg-transparent border-0 text-left cursor-pointer"
                   >
                     <span>{group.label}</span>
                     <ChevronDown
-                      size={16}
+                      size={17}
                       className={`text-slate-400 transition-transform ${expanded ? "rotate-180 text-indigo-600" : ""}`}
                     />
                   </button>
                   {expanded && (
-                    <div className="pb-2 pl-2 flex flex-col gap-1">
+                    <div className="pb-2 pl-2 flex flex-col gap-0.5">
                       {group.columns
                         .flatMap((c) => c.items)
                         .map((item) => (
                           <Link
                             key={item.to}
                             to={item.to}
-                            className="block rounded-lg px-3 py-2 text-[13.5px] font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 no-underline"
+                            className="flex items-center min-h-[44px] rounded-lg px-3 py-2 text-[14px] font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 no-underline"
                           >
                             {item.title}
                           </Link>
@@ -426,21 +426,21 @@ export default function Header() {
 
             <Link
               to="/whynow"
-              className="py-3 px-1 text-[14.5px] font-semibold text-slate-900 border-b border-slate-100 no-underline"
+              className="flex items-center min-h-[46px] py-2.5 px-1 text-[15px] font-semibold text-slate-900 border-b border-slate-100 no-underline"
             >
               {nav.whyNow}
             </Link>
 
             <Link
               to="/tools/quantum-readiness-assessment"
-              className="py-3 px-1 text-[14.5px] font-semibold text-indigo-700 border-b border-slate-100 no-underline"
+              className="flex items-center min-h-[46px] py-2.5 px-1 text-[15px] font-semibold text-indigo-700 border-b border-slate-100 no-underline"
             >
               {nav.readinessCheck}
             </Link>
 
             <Link
               to="/contact"
-              className="mt-4 flex items-center justify-center gap-2 rounded-full bg-indigo-600 py-3 px-5 text-[14px] font-semibold text-white no-underline shadow-sm"
+              className="mt-4 min-h-[48px] flex items-center justify-center gap-2 rounded-full bg-indigo-600 py-3 px-5 text-[15px] font-semibold text-white no-underline shadow-sm"
             >
               <span>{nav.requestDemo}</span>
               <ArrowRight size={15} />

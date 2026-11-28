@@ -81,8 +81,24 @@ function injectHeadAndBody(template, meta, appHtml, { isNotFound = false } = {})
     /<meta\s+name="twitter:image"\s+content="[\s\S]*?"\s*\/>/,
     `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />`
   );
+  // React 19 renderToPipeableStream hoists <link rel="preload"> resource hints at the
+  // start of the stream. Move them into <head> so <div id="root"> matches client hydrateRoot.
+  const hoistedLinks = [];
+  const cleanAppHtml = appHtml.replace(
+    /^(?:<link\b[^>]*rel="preload"[^>]*\/?>)+/,
+    (matched) => {
+      hoistedLinks.push(matched);
+      return "";
+    }
+  );
+  if (hoistedLinks.length > 0) {
+    html = html.replace("</head>", `    ${hoistedLinks.join("\n    ")}\n  </head>`);
+  }
   html = html.replace("<!--SEO_SCHEMA-->", schemaTags);
-  html = html.replace("<!--SSR_OUTLET-->", appHtml);
+  html = html.replace(
+    '<div id="root"><!--SSR_OUTLET--></div>',
+    `<div id="root" data-ssr-path="${escapeHtml(meta.path)}">${cleanAppHtml}</div>`
+  );
   return html;
 }
 

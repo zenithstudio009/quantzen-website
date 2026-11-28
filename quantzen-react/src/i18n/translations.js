@@ -19,7 +19,7 @@ export const TRANSLATIONS = {
       company: "Company",
       readinessCheck: "Readiness Check",
       requestDemo: "Request a Demo",
-      requestDemoShort: "Request Demo",
+      requestDemoShort: "Demo",
       colVerify: "Verify · Route · Prove",
       colAssurance: "Assurance & Perimeter",
       colIndustries: "Industries",

@@ -171,8 +171,13 @@ function Cite({ id, label }) {
 
 function FigureCard({ caption, children }) {
   return (
-    <figure className="my-7 rounded-2xl border border-[#DCE6F2] bg-[#F8FBFF] p-4 sm:p-6">
-      <div className="overflow-x-auto">{children}</div>
+    <figure className="my-7 rounded-2xl border border-[#DCE6F2] bg-[#F8FBFF] p-3.5 sm:p-6">
+      <p className="sm:hidden mb-2 text-center font-mono text-[10.5px] text-[#4A5D78]">
+        ← Swipe diagram horizontally to inspect details →
+      </p>
+      <div className="overflow-x-auto [-webkit-overflow-scrolling:touch] [&_svg]:min-w-[520px] sm:[&_svg]:min-w-0">
+        {children}
+      </div>
       <figcaption className="mt-3 text-center text-[13px] leading-relaxed text-[#4A5D78]">
         {caption}
       </figcaption>

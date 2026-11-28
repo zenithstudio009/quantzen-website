@@ -136,8 +136,11 @@ export default function KnowledgeHub() {
               <p className="text-[14px] text-slate-600 mb-5">
                 Every article enters public indexing only after engineering accuracy and standard-version review.
               </p>
-              <div className="overflow-x-auto rounded-2xl border border-slate-200">
-                <table className="w-full border-collapse text-left text-[13px]">
+              <p className="sm:hidden mb-1.5 font-mono text-[11px] text-slate-500">
+                ← Swipe table horizontally →
+              </p>
+              <div className="overflow-x-auto rounded-2xl border border-slate-200 [-webkit-overflow-scrolling:touch]">
+                <table className="w-full min-w-[540px] border-collapse text-left text-[13px]">
                   <thead className="bg-slate-900 text-white">
                     <tr>
                       <th className="px-4 py-3 font-semibold">#</th>

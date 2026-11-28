@@ -99,8 +99,11 @@ export default function SolutionPage({ slug }) {
               <h2 className="text-[24px] font-bold text-slate-900 mb-4">
                 Technical Capabilities &amp; Scope
               </h2>
-              <div className="overflow-x-auto rounded-2xl border border-slate-200">
-                <table className="w-full border-collapse text-left text-[14px]">
+              <p className="sm:hidden mb-1.5 font-mono text-[11px] text-slate-500">
+                ← Swipe table horizontally →
+              </p>
+              <div className="overflow-x-auto rounded-2xl border border-slate-200 [-webkit-overflow-scrolling:touch]">
+                <table className="w-full min-w-[560px] border-collapse text-left text-[13.5px] sm:text-[14px]">
                   <thead className="bg-slate-900 text-white">
                     <tr>
                       <th className="px-5 py-3.5 font-semibold">Module / Target</th>

@@ -111,7 +111,7 @@ export default function CbomExplorerTool() {
                   key={sev}
                   type="button"
                   onClick={() => setSeverityFilter(sev)}
-                  className={`rounded-full px-4 py-1.5 font-mono text-[12px] font-semibold cursor-pointer border ${
+                  className={`min-h-[40px] rounded-full px-4 py-2 font-mono text-[12px] font-semibold cursor-pointer border ${
                     severityFilter === sev
                       ? "bg-slate-900 text-white border-slate-900"
                       : "bg-white text-slate-600 border-slate-200 hover:border-indigo-300"
@@ -122,8 +122,11 @@ export default function CbomExplorerTool() {
               ))}
             </div>
 
-            <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
-              <table className="w-full border-collapse text-left text-[13px]">
+            <p className="sm:hidden mt-4 mb-1.5 font-mono text-[11px] text-slate-500">
+              ← Swipe table horizontally to inspect all findings →
+            </p>
+            <div className="mt-2 sm:mt-5 overflow-x-auto rounded-2xl border border-slate-200 [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[700px] border-collapse text-left text-[13px]">
                 <thead className="bg-slate-900 text-white">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Asset &amp; Layer</th>
@@ -168,7 +171,7 @@ export default function CbomExplorerTool() {
               </table>
             </div>
 
-            <div className="mt-10 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-7">
+            <div className="mt-10 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-4 sm:p-7">
               <h2 className="text-[20px] font-bold text-slate-900">
                 Cryptographic Discovery Effort Planner (Illustrative)
               </h2>
@@ -187,7 +190,7 @@ export default function CbomExplorerTool() {
                     max={100}
                     value={repos}
                     onChange={(e) => setRepos(Number(e.target.value))}
-                    className="mt-2 w-full accent-indigo-600"
+                    className="mt-2 w-full h-9 accent-indigo-600 cursor-pointer"
                   />
                 </div>
                 <div>
@@ -201,7 +204,7 @@ export default function CbomExplorerTool() {
                     max={100}
                     value={apis}
                     onChange={(e) => setApis(Number(e.target.value))}
-                    className="mt-2 w-full accent-indigo-600"
+                    className="mt-2 w-full h-9 accent-indigo-600 cursor-pointer"
                   />
                 </div>
                 <div>
@@ -215,7 +218,7 @@ export default function CbomExplorerTool() {
                     max={50}
                     value={binaries}
                     onChange={(e) => setBinaries(Number(e.target.value))}
-                    className="mt-2 w-full accent-indigo-600"
+                    className="mt-2 w-full h-9 accent-indigo-600 cursor-pointer"
                   />
                 </div>
               </div>

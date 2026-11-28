@@ -72,7 +72,7 @@ const contactItems = [
 ];
 
 const fieldInputClass =
-  "w-full rounded-[10px] border border-slate-200 bg-white px-[13px] py-3 font-body text-sm text-slate-900 placeholder-slate-400 outline-none transition-all duration-150 focus:border-indigo-500 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.12)] hover:border-slate-300";
+  "w-full rounded-[10px] border border-slate-200 bg-white px-[13px] py-3 font-body text-base sm:text-sm text-slate-900 placeholder-slate-400 outline-none transition-all duration-150 focus:border-indigo-500 focus:shadow-[0_0_0_3px_rgba(99,102,241,0.12)] hover:border-slate-300";
 
 const fieldLabelClass =
   "mb-1.5 block font-mono text-[11.5px] font-medium uppercase tracking-[0.08em] text-slate-600";
@@ -295,7 +295,7 @@ export default function Contact() {
                     <p className="mt-1.5 text-sm text-slate-700">
                       HSR Layout, Bengaluru, Karnataka, India
                     </p>
-                    <p className="mt-1 text-sm text-slate-600 font-mono">
+                    <p className="mt-1 text-xs sm:text-sm text-slate-600 font-mono break-words">
                       CIN: U63999KA2026PTC222762 · GSTIN: 29AABCQ2904R1ZX
                     </p>
                     <p className="mt-2 text-sm text-slate-700">
@@ -308,7 +308,7 @@ export default function Contact() {
 
                 <form
                   onSubmit={handleSubmit}
-                  className="relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-7.5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-24px_rgba(30,27,75,0.35)]"
+                  className="relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-4 sm:p-7.5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-24px_rgba(30,27,75,0.35)]"
                 >
                   <div
                     aria-hidden="true"
@@ -376,7 +376,7 @@ export default function Contact() {
                     </label>
                     <textarea
                       id="contact-context"
-                      rows={3}
+                      rows={4}
                       placeholder="Your sector, code/cloud/firmware scope, or regulatory timeline"
                       value={form.context}
                       onChange={handleChange("context")}
@@ -387,7 +387,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-[9px] bg-gradient-to-br from-sky-500 to-indigo-600 px-[22px] py-[13px] font-body text-[15px] font-semibold text-white border-0 cursor-pointer shadow-[0_10px_30px_-10px_rgba(99,102,241,0.65)] transition-transform duration-150 hover:-translate-y-0.5 disabled:opacity-70"
+                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[9px] bg-gradient-to-br from-sky-500 to-indigo-600 px-5 py-3 font-body text-[15px] font-semibold text-white border-0 cursor-pointer shadow-[0_10px_30px_-10px_rgba(99,102,241,0.65)] transition-transform duration-150 hover:-translate-y-0.5 disabled:opacity-70"
                   >
                     {submitting ? "Sending request..." : "Request engagement →"}
                   </button>

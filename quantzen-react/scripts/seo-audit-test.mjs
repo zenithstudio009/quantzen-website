@@ -145,7 +145,7 @@ async function runTests() {
       assert.ok(robotsMatch && robotsMatch[1].includes("index"), `Unexpected noindex on ${pathname}`);
 
       // Verify crawlable body content inside #root
-      const rootSplit = html.split('<div id="root">')[1] || "";
+      const rootSplit = html.split(/<div id="root"[^>]*>/)[1] || "";
       const visibleWords = stripTags(rootSplit).split(" ").filter(Boolean);
       assert.ok(visibleWords.length >= 120, `Thin SSR content (${visibleWords.length} words) on ${pathname}`);
 

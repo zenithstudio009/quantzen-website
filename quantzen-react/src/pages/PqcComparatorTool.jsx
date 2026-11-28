@@ -49,7 +49,7 @@ export default function PqcComparatorTool() {
               plus packet fragmentation across constrained MTUs.
             </p>
 
-            <div className="mt-8 grid grid-cols-3 gap-4 max-[760px]:grid-cols-1 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-5">
+            <div className="mt-8 grid grid-cols-3 gap-4 max-[760px]:grid-cols-1 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-4 sm:p-5">
               <div>
                 <label htmlFor="buf-input" className="block font-mono text-[11px] font-semibold uppercase text-slate-600">
                   Simulated Fixed Buffer (Bytes)
@@ -61,7 +61,7 @@ export default function PqcComparatorTool() {
                   max={32768}
                   value={bufferSize}
                   onChange={(e) => setBufferSize(Math.max(1, Number(e.target.value) || 64))}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900"
+                  className="mt-1.5 w-full min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-base sm:text-sm text-slate-900"
                 />
                 <p className="mt-1 text-[11.5px] text-slate-500">e.g. char buf[256] or uint8_t sig[64]</p>
               </div>
@@ -74,7 +74,7 @@ export default function PqcComparatorTool() {
                   id="mtu-select"
                   value={mtuSize}
                   onChange={(e) => setMtuSize(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900"
+                  className="mt-1.5 w-full min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-base sm:text-sm text-slate-900"
                 >
                   <option value={128}>128 B (IEEE 802.15.4 / Constrained IoT)</option>
                   <option value={512}>512 B (Legacy DTLS / Embedded)</option>
@@ -90,7 +90,7 @@ export default function PqcComparatorTool() {
                   id="alg-filter"
                   value={filterType}
                   onChange={(e) => setFilterType(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900"
+                  className="mt-1.5 w-full min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-base sm:text-sm text-slate-900"
                 >
                   <option value="ALL">All Classical + NIST PQC</option>
                   <option value="PQC">NIST PQC Only (FIPS 203/204/205)</option>
@@ -99,8 +99,11 @@ export default function PqcComparatorTool() {
               </div>
             </div>
 
-            <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
-              <table className="w-full border-collapse text-left text-[13.5px]">
+            <p className="sm:hidden mt-5 mb-1.5 font-mono text-[11px] text-slate-500">
+              ← Swipe table horizontally to compare all columns →
+            </p>
+            <div className="mt-2 sm:mt-6 overflow-x-auto rounded-2xl border border-slate-200 [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[640px] border-collapse text-left text-[13.5px]">
                 <thead className="bg-slate-900 text-white">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Algorithm</th>

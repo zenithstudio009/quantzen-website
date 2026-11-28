@@ -53,20 +53,20 @@ export default function NistReferenceTool() {
               NIST, OWASP CycloneDX, India (RBI Q-SAFE / DPDP), US (CNSA 2.0), EU (CRA), and UK (NCSC).
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-col sm:flex-row flex-wrap gap-3">
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search FIPS 203, ML-KEM, RBI, DPDP, CRA..."
                 aria-label="Search PQC standards and mandates"
-                className="flex-1 min-w-[240px] rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-500"
+                className="w-full sm:flex-1 sm:min-w-[240px] min-h-[44px] rounded-xl border border-slate-300 px-4 py-2.5 text-base sm:text-sm text-slate-900 outline-none focus:border-indigo-500"
               />
               <select
                 value={jurisdiction}
                 onChange={(e) => setJurisdiction(e.target.value)}
                 aria-label="Filter by jurisdiction"
-                className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900"
+                className="w-full sm:w-auto min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base sm:text-sm text-slate-900"
               >
                 <option value="ALL">All Jurisdictions</option>
                 <option value="Global">Global / Standards</option>

@@ -152,7 +152,7 @@ export default function PressRelease() {
           Indigenous deep-tech cybersecurity engineering from Bengaluru, India
         </p>
 
-        <div className="mt-5 flex items-center justify-center gap-2">
+        <div className="mt-4 flex items-center justify-center gap-1">
           {SLIDES.map((s, idx) => (
             <button
               key={s.id}
@@ -164,10 +164,14 @@ export default function PressRelease() {
                 slideStartRef.current = performance.now();
               }}
               aria-label={`Show update ${idx + 1}`}
-              className={`h-2 rounded-full transition-all cursor-pointer border-0 ${
-                idx === index ? "w-7 bg-indigo-600" : "w-2 bg-slate-300 hover:bg-slate-400"
-              }`}
-            />
+              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center bg-transparent border-0 p-2 cursor-pointer"
+            >
+              <span
+                className={`block h-2 rounded-full transition-all ${
+                  idx === index ? "w-7 bg-indigo-600" : "w-2 bg-slate-300 hover:bg-slate-400"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>
@@ -305,23 +309,23 @@ function ArchitectureDarkCard() {
   return (
     <div className="relative w-full max-w-[560px] mx-auto">
       <div
-        className="relative rounded-2xl overflow-hidden bg-slate-950 border border-indigo-500/30 p-6"
+        className="relative rounded-2xl overflow-hidden bg-slate-950 border border-indigo-500/30 p-4 sm:p-6"
         style={{ boxShadow: "0 30px 60px -15px rgba(30,20,80,0.42)" }}
       >
-        <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
-          <div className="flex items-center gap-3">
-            <img src="/Logo.png" alt="QuantZen" className="w-10 h-10 object-contain" />
-            <div>
-              <p className="text-white font-bold text-base"><QuantZenMark /> Readiness Matrix</p>
-              <p className="text-xs font-mono text-slate-400">Built &amp; Tested Software Capabilities</p>
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800 pb-4 mb-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <img src="/Logo.png" alt="QuantZen" className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0" />
+            <div className="min-w-0">
+              <p className="text-white font-bold text-sm sm:text-base"><QuantZenMark /> Readiness Matrix</p>
+              <p className="text-[11px] sm:text-xs font-mono text-slate-400">Built &amp; Tested Software Capabilities</p>
             </div>
           </div>
-          <span className="rounded-full bg-teal-500/15 border border-teal-400/30 px-2.5 py-1 text-[10px] font-mono font-semibold text-teal-300">
+          <span className="rounded-full bg-teal-500/15 border border-teal-400/30 px-2.5 py-1 text-[10px] font-mono font-semibold text-teal-300 whitespace-nowrap">
             AIR-GAPPED READY
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
           <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5">
             <p className="font-mono text-[10px] uppercase tracking-wider text-sky-300">Discovery</p>
             <p className="text-xs text-slate-200 font-semibold mt-1">
@@ -360,7 +364,7 @@ function ReadMoreButton({ to, label }) {
   return (
     <Link
       to={to}
-      className="inline-flex items-center gap-1.5 bg-gray-900 hover:bg-indigo-700 text-white text-[11px] sm:text-xs font-semibold px-3.5 py-2 rounded-full whitespace-nowrap no-underline shadow-lg transition-colors"
+      className="inline-flex min-h-[40px] items-center gap-1.5 bg-gray-900 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-full whitespace-nowrap no-underline shadow-lg transition-colors"
     >
       {label}
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="flex-shrink-0">

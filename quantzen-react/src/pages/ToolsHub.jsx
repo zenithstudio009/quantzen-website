@@ -102,13 +102,14 @@ export default function ToolsHub() {
               <button
                 type="button"
                 onClick={downloadChecklist}
-                className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer border-0"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 sm:px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 cursor-pointer border-0 text-center"
               >
-                Download PQC Migration Checklist (.md) ↓
+                <span>Download PQC Migration Checklist</span>
+                <span className="whitespace-nowrap">(.md) ↓</span>
               </button>
               <Link
                 to="/contact"
-                className="rounded-lg border border-slate-600 px-5 py-2.5 text-sm font-semibold text-slate-200 no-underline hover:border-sky-400 hover:text-white"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-600 px-4 sm:px-5 py-2.5 text-sm font-semibold text-slate-200 no-underline hover:border-sky-400 hover:text-white"
               >
                 Request Air-Gapped Evaluation →
               </Link>
