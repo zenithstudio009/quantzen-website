@@ -1,3 +1,4 @@
+import { Resend } from "resend";
 import nodemailer from "nodemailer";
 
 const DEFAULT_NOTIFY_EMAIL = "ashish.janghel@quantzenpqc.com";
@@ -22,7 +23,20 @@ function getFromAddress() {
   if (process.env.SMTP_USER && process.env.SMTP_USER.trim()) {
     return `QuantZen Website <${process.env.SMTP_USER.trim()}>`;
   }
-  return "QuantZen Website <onboarding@resend.dev>";
+  return "onboarding@resend.dev";
+}
+
+let cachedResendClient = null;
+let cachedResendKey = "";
+
+function getResendClient() {
+  const key = process.env.RESEND_API_KEY?.trim();
+  if (!key) return null;
+  if (!cachedResendClient || cachedResendKey !== key) {
+    cachedResendClient = new Resend(key);
+    cachedResendKey = key;
+  }
+  return cachedResendClient;
 }
 
 let cachedTransporter = null;
@@ -55,39 +69,45 @@ async function deliverEmail({ subject, text, html, replyTo }) {
   const to = getNotifyRecipient();
   const from = getFromAddress();
 
-  const resendKey = process.env.RESEND_API_KEY?.trim();
-  if (resendKey) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
+  const resend = getResendClient();
+  if (resend) {
     try {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from,
-          to: [to],
-          subject,
-          text,
-          html,
-          ...(replyTo ? { reply_to: replyTo } : {}),
-        }),
-        signal: controller.signal,
-      });
+      const payload = {
+        from,
+        to,
+        subject,
+        text,
+        html,
+        ...(replyTo ? { replyTo } : {}),
+      };
 
-      if (!res.ok) {
-        const errBody = await res.text();
-        console.error("Resend email delivery failed:", res.status, errBody);
-        return { sent: false, provider: "resend", reason: errBody };
+      const { data, error } = await resend.emails.send(payload);
+
+      if (error) {
+        const fallback = process.env.RESEND_FALLBACK_EMAIL?.trim();
+        const isSandboxError =
+          typeof error.message === "string" &&
+          error.message.toLowerCase().includes("testing emails");
+
+        if (isSandboxError && fallback && fallback.toLowerCase() !== to.toLowerCase()) {
+          const retry = await resend.emails.send({
+            ...payload,
+            to: fallback,
+            subject: `[Forward to ${to}] ${subject}`,
+          });
+          if (!retry.error) {
+            return { sent: true, provider: "resend-fallback", id: retry.data?.id };
+          }
+        }
+
+        console.error("Resend delivery error:", error);
+        return { sent: false, provider: "resend", reason: error.message || String(error) };
       }
-      return { sent: true, provider: "resend" };
+
+      return { sent: true, provider: "resend", id: data?.id };
     } catch (err) {
-      console.error("Resend email error:", err);
+      console.error("Resend SDK exception:", err);
       return { sent: false, provider: "resend", reason: err.message };
-    } finally {
-      clearTimeout(timer);
     }
   }
 
@@ -110,7 +130,7 @@ async function deliverEmail({ subject, text, html, replyTo }) {
   }
 
   console.warn(
-    `[mailer] Notification skipped (configure SMTP_USER/SMTP_PASS or RESEND_API_KEY). Target recipient: ${to}`
+    `[mailer] Notification skipped (configure RESEND_API_KEY or SMTP_USER/SMTP_PASS). Target recipient: ${to}`
   );
   return { sent: false, reason: "no_mail_provider_configured" };
 }
@@ -120,7 +140,9 @@ export async function sendContactNotification(record) {
   const email = record.email || "";
   const interest = record.interest || "General inquiry";
   const context = record.context || "(No additional context provided)";
-  const createdAt = record.createdAt ? new Date(record.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : "";
+  const createdAt = record.createdAt
+    ? new Date(record.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
+    : "";
 
   const subject = `[QuantZen Demo Request] ${org} - ${interest}`;
 
@@ -184,7 +206,9 @@ export async function sendContactNotification(record) {
 
 export async function sendNewsletterNotification(subscriber) {
   const email = subscriber.email || "";
-  const createdAt = subscriber.createdAt ? new Date(subscriber.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : "";
+  const createdAt = subscriber.createdAt
+    ? new Date(subscriber.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
+    : "";
 
   const subject = `[QuantZen Brief] New Subscriber: ${email}`;
   const text = `New newsletter subscriber on QuantZen:\n\nEmail: ${email}\nSubscribed At: ${createdAt} IST\nRecord ID: ${subscriber._id}`;
