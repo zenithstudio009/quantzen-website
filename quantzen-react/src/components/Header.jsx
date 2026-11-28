@@ -1,275 +1,541 @@
-import { useState, useEffect, useCallback } from "react";
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { KeyRound, ArrowRight } from "lucide-react";
-import { navLinks } from "../data/navLinks";
+import { useState, useEffect, useRef } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import {
+  ChevronDown,
+  Menu,
+  X,
+  ArrowRight,
+  ShieldCheck,
+  SearchCode,
+  RefreshCw,
+  Bot,
+  Lock,
+  Server,
+  Landmark,
+  Cpu,
+  BookOpen,
+  Wrench,
+  FileCheck2,
+  Building2,
+  Newspaper,
+  Mail,
+} from "lucide-react";
 import { QuantZenMark } from "./QuantZenMark";
 
-const SOCIAL_LINKS = {
-  x: "https://x.com/quant_zen",
-  linkedin: "https://www.linkedin.com/company/quantzen009/",
-};
-
-const SECURE_KEYS = [
-  ...navLinks.map((link, idx) => ({
-    ...link,
-    keyChar: String(idx + 1),
-  })),
-  { path: "/press", label: "Press", keyChar: "8" },
-  { path: "/contact", label: "Request Demo", keyChar: "9", isCta: true },
+const MENU_GROUPS = [
+  {
+    id: "platform",
+    label: "Platform",
+    matchPrefixes: ["/product", "/platform/", "/security", "/deployment"],
+    columns: [
+      {
+        heading: "Verify · Route · Prove",
+        items: [
+          {
+            to: "/product",
+            title: "QuantZen Platform",
+            desc: "Unified CBOM, crypto-agility & PQC architecture",
+            icon: ShieldCheck,
+          },
+          {
+            to: "/platform/cbom-cryptographic-discovery",
+            title: "CBOM & Discovery",
+            desc: "6-language AST, binaries, AWS & eBPF probing",
+            icon: SearchCode,
+          },
+          {
+            to: "/platform/crypto-agility",
+            title: "Crypto-Agility",
+            desc: "Fixed-buffer scoring & secret custody provenance",
+            icon: RefreshCw,
+          },
+          {
+            to: "/platform/pqc-migration",
+            title: "PQC Migration",
+            desc: "Sandboxed ML-KEM, ML-DSA & SLH-DSA upgrades",
+            icon: Lock,
+          },
+        ],
+      },
+      {
+        heading: "Assurance & Perimeter",
+        items: [
+          {
+            to: "/platform/agentic-ai-security",
+            title: "Autonomous AI Red Agent",
+            desc: "24/7 SSRF-safe validation & SHA-256 audit chain",
+            icon: Bot,
+          },
+          {
+            to: "/security",
+            title: "Security Model",
+            desc: "Zero-exfiltration architecture & risk validation",
+            icon: ShieldCheck,
+          },
+          {
+            to: "/deployment",
+            title: "Deployment",
+            desc: "Air-gapped, on-premises & private cloud setups",
+            icon: Server,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "solutions",
+    label: "Solutions",
+    matchPrefixes: ["/use-cases", "/solutions/", "/regulations/"],
+    columns: [
+      {
+        heading: "Industries",
+        items: [
+          {
+            to: "/use-cases",
+            title: "All Industry Use Cases",
+            desc: "Cross-sector quantum & AI security workflows",
+            icon: Cpu,
+          },
+          {
+            to: "/solutions/banking-fintech",
+            title: "Banking & Fintech",
+            desc: "Core banking, payments, HSMs & mobile SDKs",
+            icon: Landmark,
+          },
+          {
+            to: "/solutions/embedded-iot-telecom",
+            title: "Embedded, IoT & Telecom",
+            desc: "Firmware binaries, RTOS & critical networks",
+            icon: Cpu,
+          },
+        ],
+      },
+      {
+        heading: "Regulatory Mandates",
+        items: [
+          {
+            to: "/regulations/india-rbi-dpdp",
+            title: "India · RBI Q-SAFE & DPDP",
+            desc: "DPDP Rules 2025, RBI & CERT-In readiness",
+            icon: FileCheck2,
+          },
+          {
+            to: "/regulations/us-nist-cnsa",
+            title: "US · NIST PQC & CNSA 2.0",
+            desc: "FIPS 203/204/205 & Jan 2027 transition gates",
+            icon: FileCheck2,
+          },
+          {
+            to: "/regulations/eu-uk-cra-ncsc",
+            title: "EU & UK · CRA & NCSC",
+            desc: "EU Cyber Resilience Act & NCSC timelines",
+            icon: FileCheck2,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "resources",
+    label: "Resources",
+    matchPrefixes: ["/knowledge", "/tools"],
+    columns: [
+      {
+        heading: "Interactive Tools",
+        items: [
+          {
+            to: "/tools",
+            title: "PQC Security Toolkit",
+            desc: "All interactive assessment & mapping tools",
+            icon: Wrench,
+          },
+          {
+            to: "/tools/quantum-readiness-assessment",
+            title: "Readiness Assessment",
+            desc: "Evaluate migration scope & transition urgency",
+            icon: FileCheck2,
+          },
+          {
+            to: "/tools/cbom-explorer",
+            title: "CBOM Explorer",
+            desc: "Inspect sample CycloneDX cryptographic trees",
+            icon: SearchCode,
+          },
+          {
+            to: "/tools/pqc-algorithm-comparator",
+            title: "PQC Algorithm Comparator",
+            desc: "Compare ML-KEM, ML-DSA & SLH-DSA profiles",
+            icon: RefreshCw,
+          },
+        ],
+      },
+      {
+        heading: "Knowledge Center",
+        items: [
+          {
+            to: "/knowledge",
+            title: "PQC Knowledge Hub",
+            desc: "Deep-dive research across 8 security clusters",
+            icon: BookOpen,
+          },
+          {
+            to: "/tools/nist-pqc-reference",
+            title: "NIST Standards Reference",
+            desc: "Quick reference for FIPS 203, 204 & 205",
+            icon: BookOpen,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "company",
+    label: "Company",
+    matchPrefixes: ["/about", "/press", "/contact"],
+    columns: [
+      {
+        heading: "QuantNexus",
+        items: [
+          {
+            to: "/about",
+            title: "About QuantNexus",
+            desc: "Leadership, mission & deep-tech engineering lab",
+            icon: Building2,
+          },
+          {
+            to: "/press",
+            title: "Press & Credentials",
+            desc: "ISO 9001:2015, ISO/IEC 27001:2022, DPIIT & Patent",
+            icon: Newspaper,
+          },
+          {
+            to: "/contact",
+            title: "Contact Us",
+            desc: "Schedule a demo or technical architecture review",
+            icon: Mail,
+          },
+        ],
+      },
+    ],
+  },
 ];
 
-function XIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
-      />
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg viewBox="0 0 382 382" className="w-3.5 h-3.5" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M347.445,0H34.555C15.471,0,0,15.471,0,34.555v312.889C0,366.529,15.471,382,34.555,382h312.889
-	C366.529,382,382,366.529,382,347.444V34.555C382,15.471,366.529,0,347.445,0z M118.207,329.844c0,5.554-4.502,10.056-10.056,10.056
-	H65.345c-5.554,0-10.056-4.502-10.056-10.056V150.403c0-5.554,4.502-10.056,10.056-10.056h42.806
-	c5.554,0,10.056,4.502,10.056,10.056V329.844z M86.748,123.432c-22.459,0-40.666-18.207-40.666-40.666S64.289,42.1,86.748,42.1
-	s40.666,18.207,40.666,40.666S109.208,123.432,86.748,123.432z M341.91,330.654c0,5.106-4.14,9.246-9.246,9.246H286.73
-	c-5.106,0-9.246-4.14-9.246-9.246v-84.168c0-12.556,3.683-55.021-32.813-55.021c-28.309,0-34.051,29.066-35.204,42.11v97.079
-	c0,5.106-4.139,9.246-9.246,9.246h-44.426c-5.106,0-9.246-4.14-9.246-9.246V149.593c0-5.106,4.14-9.246,9.246-9.246h44.426
-	c5.106,0,9.246,4.14,9.246,9.246v15.655c10.497-15.753,26.097-27.912,59.312-27.912c73.552,0,73.131,68.716,73.131,106.472
-	L341.91,330.654L341.91,330.654z"
-      />
-    </svg>
-  );
-}
-
 export default function Header() {
+  const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [pressedKey, setPressedKey] = useState(null);
+  const [mobileGroup, setMobileGroup] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
+  const closeTimerRef = useRef(null);
+  const openedAtRef = useRef(0);
+  const headerRef = useRef(null);
   const location = useLocation();
-  const navigate = useNavigate();
-
-  const closeMobile = useCallback(() => setMobileOpen(false), []);
-
-  const triggerKeyNav = useCallback(
-    (item) => {
-      setPressedKey(item.keyChar);
-      navigate(item.path);
-      closeMobile();
-      window.setTimeout(() => {
-        setPressedKey((cur) => (cur === item.keyChar ? null : cur));
-      }, 180);
-    },
-    [navigate, closeMobile]
-  );
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-      const tag = document.activeElement?.tagName;
-      if (
-        tag === "INPUT" ||
-        tag === "TEXTAREA" ||
-        tag === "SELECT" ||
-        document.activeElement?.isContentEditable
-      ) {
-        return;
-      }
-      const match = SECURE_KEYS.find((k) => k.keyChar === e.key);
-      if (match) {
-        e.preventDefault();
-        triggerKeyNav(match);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+        setMobileOpen(false);
       }
     };
+    const onClickOutside = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setOpenMenu(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onClickOutside);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onClickOutside);
+    };
+  }, []);
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [triggerKeyNav]);
-
-  const isRouteActive = (path) => {
-    if (path === "/") return location.pathname === "/";
-    return location.pathname.startsWith(path);
+  const handleMouseEnter = (id) => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    if (openMenu !== id) {
+      openedAtRef.current = Date.now();
+    }
+    setOpenMenu(id);
   };
 
-  const navItems = SECURE_KEYS.filter((k) => !k.isCta);
-  const ctaItem = SECURE_KEYS.find((k) => k.isCta);
+  const handleGroupClick = (id) => {
+    // Prevent immediate close when mouseenter just opened the menu right before click
+    if (openMenu === id && Date.now() - openedAtRef.current < 400) {
+      return;
+    }
+    setOpenMenu((cur) => (cur === id ? null : id));
+  };
+
+  const handleMouseLeave = () => {
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpenMenu(null);
+    }, 120);
+  };
+
+  const isGroupActive = (group) =>
+    group.matchPrefixes.some((prefix) => location.pathname.startsWith(prefix));
+
+  const activeGroupData = MENU_GROUPS.find((g) => g.id === openMenu);
 
   return (
-    <>
-      {/* Mobile Top Header (< 1024px) */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 h-[60px] bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5 no-underline" onClick={closeMobile}>
-          <img src="/Logo.png" alt="QuantZen logo" className="w-8 h-8 object-contain rounded-lg" />
+    <header
+      ref={headerRef}
+      onMouseLeave={handleMouseLeave}
+      className={`sticky top-0 z-50 w-full transition-all duration-200 ${
+        scrolled
+          ? "bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_4px_24px_rgba(15,23,42,0.06)]"
+          : "bg-white/95 backdrop-blur-md border-b border-slate-100"
+      }`}
+    >
+      <div className="mx-auto max-w-[1160px] px-6 sm:px-10 h-[72px] flex items-center justify-between gap-6">
+        {/* Left: Brand Wordmark */}
+        <Link to="/" className="flex items-center gap-2.5 no-underline shrink-0">
+          <img
+            src="/Logo.png"
+            alt="QuantZen logo"
+            className="w-8 h-8 object-contain rounded-lg"
+          />
           <div className="flex flex-col leading-none">
-            <span className="text-[16px] font-bold tracking-tight text-slate-900">
+            <span className="font-disp text-[18px] font-bold tracking-tight text-slate-950">
               <QuantZenMark tmClassName="text-indigo-600" />
             </span>
-            <span className="text-[9px] font-semibold tracking-[0.08em] uppercase text-slate-500">
+            <span className="text-[9px] font-semibold tracking-[0.08em] uppercase text-slate-400 mt-0.5">
               by QuantNexus
             </span>
           </div>
         </Link>
 
-        <div className="flex items-center gap-2">
+        {/* Center: Clean Horizontal Wiz-Style Navigation */}
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+          {MENU_GROUPS.slice(0, 3).map((group) => {
+            const isOpen = openMenu === group.id;
+            const active = isGroupActive(group);
+            return (
+              <button
+                key={group.id}
+                type="button"
+                onMouseEnter={() => handleMouseEnter(group.id)}
+                onClick={() => handleGroupClick(group.id)}
+                aria-expanded={isOpen}
+                className={`inline-flex items-center gap-1 whitespace-nowrap px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
+                  isOpen || active
+                    ? "text-indigo-600 bg-indigo-50/70"
+                    : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
+                }`}
+              >
+                <span>{group.label}</span>
+                <ChevronDown
+                  size={14}
+                  className={`transition-transform duration-150 ${isOpen ? "rotate-180 text-indigo-600" : "text-slate-400"}`}
+                />
+              </button>
+            );
+          })}
+
+          <NavLink
+            to="/whynow"
+            onMouseEnter={() => setOpenMenu(null)}
+            className={({ isActive }) =>
+              `inline-flex items-center whitespace-nowrap px-3.5 py-2 rounded-full text-[14px] font-medium no-underline transition-colors ${
+                isActive
+                  ? "text-indigo-600 bg-indigo-50/70"
+                  : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
+              }`
+            }
+          >
+            Why Now
+          </NavLink>
+
+          {MENU_GROUPS.slice(3).map((group) => {
+            const isOpen = openMenu === group.id;
+            const active = isGroupActive(group);
+            return (
+              <button
+                key={group.id}
+                type="button"
+                onMouseEnter={() => handleMouseEnter(group.id)}
+                onClick={() => handleGroupClick(group.id)}
+                aria-expanded={isOpen}
+                className={`inline-flex items-center gap-1 whitespace-nowrap px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
+                  isOpen || active
+                    ? "text-indigo-600 bg-indigo-50/70"
+                    : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
+                }`}
+              >
+                <span>{group.label}</span>
+                <ChevronDown
+                  size={14}
+                  className={`transition-transform duration-150 ${isOpen ? "rotate-180 text-indigo-600" : "text-slate-400"}`}
+                />
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Right: Utility Link + Wiz-Style Primary Conversion CTA */}
+        <div className="hidden lg:flex items-center gap-4 shrink-0">
+          <Link
+            to="/tools/quantum-readiness-assessment"
+            className="whitespace-nowrap text-[13.5px] font-medium text-slate-700 hover:text-indigo-600 no-underline transition-colors"
+          >
+            Readiness Check
+          </Link>
           <Link
             to="/contact"
-            onClick={closeMobile}
-            className="px-3.5 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-semibold no-underline"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-5 py-2.5 text-[13.5px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
+          >
+            <span>Request a Demo</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        {/* Mobile Actions */}
+        <div className="flex lg:hidden items-center gap-2.5">
+          <Link
+            to="/contact"
+            className="inline-flex items-center rounded-full bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white no-underline"
           >
             Request Demo
           </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
-            aria-label="Toggle navigation"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-medium"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
           >
-            <KeyRound size={13} className="text-indigo-600" />
-            <span>{mobileOpen ? "Close" : "Menu"}</span>
+            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
-      </header>
+      </div>
 
-      {/* Mobile Backdrop */}
-      {mobileOpen && (
+      {/* Desktop Mega-Menu Dropdown Panel */}
+      {activeGroupData && (
         <div
-          className="lg:hidden fixed inset-0 z-40 bg-slate-900/25 backdrop-blur-[2px]"
-          onClick={closeMobile}
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Clean Left-Side Enterprise Sidebar with Single-Key Shortcuts */}
-      <aside
-        aria-label="Primary Navigation"
-        className={`fixed top-0 left-0 bottom-0 z-50 w-[232px] bg-white border-r border-slate-200/85 flex flex-col justify-between px-4 py-5 transition-transform duration-200 ease-out ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
-        }`}
-      >
-        <div className="flex flex-col min-h-0">
-          {/* Brand Header */}
-          <Link
-            to="/"
-            onClick={closeMobile}
-            className="flex items-center gap-3 px-1.5 pb-5 no-underline"
-          >
-            <img
-              src="/Logo.png"
-              alt="QuantZen logo"
-              className="w-8 h-8 object-contain rounded-lg shrink-0"
-            />
-            <div className="flex flex-col leading-tight">
-              <span className="text-[17px] font-bold tracking-tight text-slate-900">
-                <QuantZenMark tmClassName="text-indigo-600" />
-              </span>
-              <span className="text-[10px] font-medium tracking-[0.06em] uppercase text-slate-400">
-                by QuantNexus
-              </span>
-            </div>
-          </Link>
-
-          {/* Subtle Secure Key Indicator */}
-          <div className="mb-4 mx-1 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/75 flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600">
-              <KeyRound size={12} className="text-indigo-600" />
-              Quick Key Nav
-            </span>
-            <span className="font-mono text-[10px] text-slate-400">
-              1-9
-            </span>
-          </div>
-
-          {/* Clean Navigation Links */}
-          <nav className="flex flex-col gap-0.5 overflow-y-auto pr-0.5" aria-label="Main navigation">
-            {navItems.map((item) => {
-              const active = isRouteActive(item.path);
-              const pressed = pressedKey === item.keyChar;
-              return (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  onClick={() => triggerKeyNav(item)}
-                  className={`group relative flex items-center justify-between px-3 py-2 rounded-lg text-[13.5px] no-underline transition-all duration-150 ${
-                    active
-                      ? "bg-indigo-50/90 text-indigo-700 font-semibold"
-                      : "text-slate-600 font-medium hover:bg-slate-50 hover:text-slate-900"
-                  } ${pressed ? "scale-[0.98]" : ""}`}
-                >
-                  {active && (
-                    <span
-                      className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-indigo-600"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="truncate">{item.label}</span>
-                  <kbd
-                    className={`inline-flex items-center justify-center w-5 h-5 rounded-[5px] font-mono text-[10.5px] transition-colors ${
-                      active
-                        ? "bg-white text-indigo-600 border border-indigo-200 font-semibold shadow-[0_1px_0_rgba(99,102,241,0.18)]"
-                        : "bg-slate-50 text-slate-400 border border-slate-200/90 group-hover:bg-white group-hover:text-slate-600 shadow-[0_1px_0_#e2e8f0]"
-                    }`}
-                  >
-                    {item.keyChar}
-                  </kbd>
-                </NavLink>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* Bottom CTA & Social Links */}
-        <div className="pt-4 border-t border-slate-100 flex flex-col gap-3.5">
-          {ctaItem && (
-            <Link
-              to={ctaItem.path}
-              onClick={() => triggerKeyNav(ctaItem)}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-semibold no-underline shadow-[0_4px_14px_rgba(79,70,229,0.25)] transition-all ${
-                pressedKey === ctaItem.keyChar ? "scale-[0.98]" : ""
+          onMouseEnter={() => handleMouseEnter(activeGroupData.id)}
+          className="hidden lg:block absolute left-0 right-0 top-[72px] bg-white border-b border-slate-200 shadow-[0_20px_50px_rgba(15,23,42,0.10)]"
+        >
+          <div className="mx-auto max-w-[1160px] px-8 py-7">
+            <div
+              className={`grid gap-8 ${
+                activeGroupData.columns.length === 1
+                  ? "grid-cols-1 max-w-[460px] mx-auto"
+                  : "grid-cols-2"
               }`}
             >
-              <span className="inline-flex items-center gap-1.5">
-                {ctaItem.label}
-                <ArrowRight size={13} />
-              </span>
-              <kbd className="inline-flex items-center justify-center w-5 h-5 rounded-[5px] bg-white/15 border border-white/25 font-mono text-[10.5px] text-white">
-                {ctaItem.keyChar}
-              </kbd>
-            </Link>
-          )}
-
-          <div className="flex items-center justify-between px-1">
-            <span className="font-mono text-[10px] text-slate-400">
-              ISO 9001:2015
-            </span>
-            <div className="flex items-center gap-1.5">
-              <a
-                href={SOCIAL_LINKS.x}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow QuantZen on X"
-                className="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:border-indigo-300 transition-colors"
-              >
-                <XIcon />
-              </a>
-              <a
-                href={SOCIAL_LINKS.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow QuantZen on LinkedIn"
-                className="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:border-indigo-300 transition-colors"
-              >
-                <LinkedInIcon />
-              </a>
+              {activeGroupData.columns.map((col) => (
+                <div key={col.heading}>
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-slate-400 mb-3 px-2.5">
+                    {col.heading}
+                  </p>
+                  <div className="grid grid-cols-1 gap-1">
+                    {col.items.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.to}
+                          to={item.to}
+                          className="group flex items-start gap-3 rounded-xl p-2.5 no-underline hover:bg-slate-50 transition-colors"
+                        >
+                          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                            <Icon size={16} />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-[13.5px] font-semibold text-slate-900 group-hover:text-indigo-700 m-0 leading-snug">
+                              {item.title}
+                            </p>
+                            <p className="text-[12px] text-slate-500 m-0 mt-0.5 leading-snug">
+                              {item.desc}
+                            </p>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
-      </aside>
-    </>
+      )}
+
+      {/* Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden border-t border-slate-100 bg-white max-h-[calc(100vh-72px)] overflow-y-auto px-5 py-4 shadow-lg">
+          <div className="flex flex-col gap-1">
+            {MENU_GROUPS.map((group) => {
+              const expanded = mobileGroup === group.id;
+              return (
+                <div key={group.id} className="border-b border-slate-100 py-1">
+                  <button
+                    type="button"
+                    onClick={() => setMobileGroup((cur) => (cur === group.id ? null : group.id))}
+                    className="w-full flex items-center justify-between py-2.5 px-1 text-[14.5px] font-semibold text-slate-900 bg-transparent border-0 text-left"
+                  >
+                    <span>{group.label}</span>
+                    <ChevronDown
+                      size={16}
+                      className={`text-slate-400 transition-transform ${expanded ? "rotate-180 text-indigo-600" : ""}`}
+                    />
+                  </button>
+                  {expanded && (
+                    <div className="pb-2 pl-2 flex flex-col gap-1">
+                      {group.columns
+                        .flatMap((c) => c.items)
+                        .map((item) => (
+                          <Link
+                            key={item.to}
+                            to={item.to}
+                            className="block rounded-lg px-3 py-2 text-[13.5px] font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 no-underline"
+                          >
+                            {item.title}
+                          </Link>
+                        ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            <Link
+              to="/whynow"
+              className="py-3 px-1 text-[14.5px] font-semibold text-slate-900 border-b border-slate-100 no-underline"
+            >
+              Why Now
+            </Link>
+
+            <Link
+              to="/tools/quantum-readiness-assessment"
+              className="py-3 px-1 text-[14.5px] font-semibold text-indigo-700 border-b border-slate-100 no-underline"
+            >
+              Readiness Check
+            </Link>
+
+            <Link
+              to="/contact"
+              className="mt-4 flex items-center justify-center gap-2 rounded-full bg-indigo-600 py-3 px-5 text-[14px] font-semibold text-white no-underline shadow-sm"
+            >
+              <span>Request a Demo</span>
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }
