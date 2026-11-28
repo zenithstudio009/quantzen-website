@@ -8,22 +8,22 @@ const MARQUEE_ICONS = [
   {
     src: "/badge-iso9001.png",
     alt: "ISO 9001:2015 Certified",
-    className: "h-[126px] sm:h-36 w-auto",
+    className: "h-[88px] sm:h-[104px] w-auto",
   },
   {
     src: "/badge-iso27001.png",
     alt: "ISO/IEC 27001:2022 Certified",
-    className: "h-[126px] sm:h-36 w-auto",
+    className: "h-[88px] sm:h-[104px] w-auto",
   },
   {
     src: "/badge-patent.png",
     alt: "Indian Patent Pending 202641078837",
-    className: "h-[126px] sm:h-36 w-auto",
+    className: "h-[88px] sm:h-[104px] w-auto",
   },
   {
     src: "/badge-dpiit.png",
     alt: "DPIIT Startup India Recognized (Certificate No. DIPP285619)",
-    className: "h-[126px] sm:h-36 w-auto",
+    className: "h-[88px] sm:h-[104px] w-auto",
   },
 ];
 
@@ -38,7 +38,7 @@ function MarqueeTrackSet({ keyPrefix }) {
           alt={item.alt}
           loading="lazy"
           decoding="async"
-          className={`${item.className} object-contain shrink-0 select-none mix-blend-multiply transition-transform duration-200 hover:scale-105`}
+          className={`${item.className} object-contain shrink-0 select-none transition-transform duration-200 hover:scale-105`}
         />
       ))}
     </div>
