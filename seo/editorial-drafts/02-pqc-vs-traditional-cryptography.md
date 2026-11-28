@@ -21,7 +21,7 @@ target_url: "https://www.quantzenpqc.com/knowledge/pqc-vs-traditional-cryptograp
 | Hardware Required | Classical CPUs / HSMs | Classical CPUs / updated HSMs & PQC libraries |
 
 ## Operational Migration Considerations
-1. Fixed-buffer allocations (`char[]`, `uint8_t[]`, `ByteBuffer`) built for 64B–256B RSA/ECC payloads fail when ML-KEM or ML-DSA artifacts exceed 1 KB–3.3 KB.
+1. Fixed-buffer allocations (`char[]`, `uint8_t[]`, `ByteBuffer`) built for 64B-256B RSA/ECC payloads fail when ML-KEM or ML-DSA artifacts exceed 1 KB-3.3 KB.
 2. Hybrid cryptography pairs classical (X25519/ECDSA) with PQC (ML-KEM-768) during the transition period.
 3. Symmetric algorithms like AES-256 and hashes like SHA-256/SHA-384 remain strong against Grover's quadratic speedup.
 

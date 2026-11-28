@@ -23,15 +23,15 @@ const QUESTIONS = [
     prompt: "What is the required confidentiality lifespan of your sensitive financial, identity, health, or intellectual-property records?",
     options: [
       { label: "15+ years (or permanent national/financial records)", score: 2 },
-      { label: "7–15 years (banking, payment KYC, medical/automotive lifecycles)", score: 4 },
-      { label: "3–7 years", score: 7 },
+      { label: "7-15 years (banking, payment KYC, medical/automotive lifecycles)", score: 4 },
+      { label: "3-7 years", score: 7 },
       { label: "Under 3 years / ephemeral public data only", score: 10 },
     ],
   },
   {
     id: "buffers",
     domain: "Route · Buffer Agility",
-    prompt: "Have your engineering teams checked C/C++, Java, or Node codebases for fixed-size buffers (e.g., 64B–256B arrays) that could overflow under ML-KEM/ML-DSA keys?",
+    prompt: "Have your engineering teams checked C/C++, Java, or Node codebases for fixed-size buffers (e.g., 64B-256B arrays) that could overflow under ML-KEM/ML-DSA keys?",
     options: [
       { label: "Never checked; legacy fixed buffers likely exist", score: 0 },
       { label: "Aware of the risk, no automated AST check run yet", score: 3 },

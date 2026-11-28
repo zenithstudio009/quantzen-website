@@ -298,7 +298,7 @@ export const REGULATIONS_DATA = {
     authorities: [
       {
         name: "RBI Q-SAFE Expert Committee",
-        status: "Advisory / Supervisory Guidance (May–Sept 2026)",
+        status: "Advisory / Supervisory Guidance (May-Sept 2026)",
         statusKind: "guidance",
         date: "May 25, 2026 / Sept 11, 2026",
         summary:
@@ -322,7 +322,7 @@ export const REGULATIONS_DATA = {
         statusKind: "mandatory",
         date: "Active",
         summary:
-          "Level II–IV Urban Co-operative Banks operating UPI/IMPS/mobile/ATM channels face recurring VAPT, API/TLS security governance, and CERT-In 6-hour incident reporting with 180-day forensic log retention.",
+          "Level II-IV Urban Co-operative Banks operating UPI/IMPS/mobile/ATM channels face recurring VAPT, API/TLS security governance, and CERT-In 6-hour incident reporting with 180-day forensic log retention.",
         quantzenFit:
           "Provides recurring API verification, immutable SHA-256 audit hash chains, and on-premises compliance evidence.",
       },
@@ -330,7 +330,7 @@ export const REGULATIONS_DATA = {
         name: "India National Quantum Mission (NQM)",
         status: "National Strategic Programme (₹6,003.65 Cr)",
         statusKind: "guidance",
-        date: "2024–2031",
+        date: "2024-2031",
         summary:
           "Union Cabinet mission accelerating indigenous quantum technologies, quantum-safe communications, and domestic R&D across critical infrastructure.",
         quantzenFit:
@@ -373,9 +373,9 @@ export const REGULATIONS_DATA = {
         name: "NSA Commercial National Security Algorithm Suite (CNSA 2.0)",
         status: "Mandatory NSS Procurement Policy",
         statusKind: "mandatory",
-        date: "Jan 1, 2027 – Dec 31, 2030+",
+        date: "Jan 1, 2027 to Dec 31, 2030+",
         summary:
-          "Mandates CNSA 2.0 readiness gates for National Security Systems (NSS) software, firmware, and networking procurement starting Jan 1, 2027, progressing to full exclusive transition by 2030–2033.",
+          "Mandates CNSA 2.0 readiness gates for National Security Systems (NSS) software, firmware, and networking procurement starting Jan 1, 2027, progressing to full exclusive transition by 2030-2033.",
         quantzenFit:
           "Audits C/C++ firmware, compiled binaries, fixed buffers (/cbom/agility), and CWE-338 entropy against CNSA 2.0 policy rules.",
       },
@@ -406,7 +406,7 @@ export const REGULATIONS_DATA = {
         name: "European PQC Migration Roadmap & Germany BSI / France ANSSI",
         status: "National Recommendations & Certification Rules",
         statusKind: "guidance",
-        date: "2026–2030",
+        date: "2026-2030",
         summary:
           "The EU coordinated roadmap targets high-risk system migration by end of 2030; Germany's BSI recommends hybrid cryptography during transition, while France's ANSSI restricts security certification for non-quantum-resistant products starting 2027.",
         quantzenFit:

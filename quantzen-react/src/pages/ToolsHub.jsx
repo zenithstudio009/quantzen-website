@@ -40,7 +40,7 @@ const CHECKLIST_MD = `# Enterprise Post-Quantum Cryptography Migration Checklist
 
 1. **Governance & Regulatory Scope**
    - [ ] Identify applicable mandates (India RBI Q-SAFE, DPDP Rules May 2027, US NIST IR 8547 / NSA CNSA 2.0, EU CRA Dec 2027, UK NCSC).
-   - [ ] Classify data confidentiality lifespans (10–20+ yr HNDL exposure).
+   - [ ] Classify data confidentiality lifespans (10-20+ yr HNDL exposure).
 
 2. **Verify — Cryptographic Discovery & CycloneDX CBOM**
    - [ ] Scan source repositories across all active languages (C/C++, Java, Kotlin, Go, Python, JS/TS).

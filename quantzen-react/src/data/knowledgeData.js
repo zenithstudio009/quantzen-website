@@ -157,7 +157,7 @@ Priority 3 (Scheduled):      Short-lived internal static assets & non-sensitive 
       {
         heading: "Limitations & Scope Distinction",
         paragraphs: [
-          "HNDL primarily affects confidentiality (key establishment via RSA/ECDH/X25519), whereas digital signatures (ECDSA/RSA signing) cannot be retroactively forged on past verified messages—though long-lived code-signing roots in embedded firmware still require early crypto-agility because firmware stays in the field for 10–15 years.",
+          "HNDL primarily affects confidentiality (key establishment via RSA/ECDH/X25519), whereas digital signatures (ECDSA/RSA signing) cannot be retroactively forged on past verified messages—though long-lived code-signing roots in embedded firmware still require early crypto-agility because firmware stays in the field for 10-15 years.",
         ],
       },
     ],
@@ -207,7 +207,7 @@ FIPS 205 | SLH-DSA-128s | PubKey:    32 B | Signature:  7,856 B | Use: Conservat
       {
         heading: "Implementation Considerations & Limitations",
         paragraphs: [
-          "Adopting ML-KEM or ML-DSA increases handshake and signature byte payloads dramatically compared to 32–64 byte ECC keys. Engineering teams must inspect fixed memory buffers (/cbom/agility), certificate chain sizes, and constrained link MTUs before rollout—and verify library interoperability via OpenSSL 3.5+ self-tests inside isolated sandboxes.",
+          "Adopting ML-KEM or ML-DSA increases handshake and signature byte payloads dramatically compared to 32-64 byte ECC keys. Engineering teams must inspect fixed memory buffers (/cbom/agility), certificate chain sizes, and constrained link MTUs before rollout—and verify library interoperability via OpenSSL 3.5+ self-tests inside isolated sandboxes.",
         ],
       },
     ],
@@ -343,13 +343,13 @@ FIPS 205 | SLH-DSA-128s | PubKey:    32 B | Signature:  7,856 B | Use: Conservat
     diagramSteps: ["1. Scope Mandates & HNDL", "2. Automated CBOM", "3. Agility & Custody", "4. Sandboxed Hybrid Pilot"],
     sections: [
       {
-        heading: "Step 1–2: Scope Exposure & Generate a Multi-Layer CBOM",
+        heading: "Step 1-2: Scope Exposure & Generate a Multi-Layer CBOM",
         paragraphs: [
-          "Begin by mapping business-critical data flows with 7–20+ year confidentiality requirements and binding regulatory dates (RBI Q-SAFE, DPDP Rules May 2027, NSA CNSA 2.0 Jan 2027, EU CRA Dec 2027). Execute automated discovery across source ASTs, third-party binaries, cloud KMS/HSM estates, and live TLS traffic to produce a CycloneDX 1.6 CBOM.",
+          "Begin by mapping business-critical data flows with 7-20+ year confidentiality requirements and binding regulatory dates (RBI Q-SAFE, DPDP Rules May 2027, NSA CNSA 2.0 Jan 2027, EU CRA Dec 2027). Execute automated discovery across source ASTs, third-party binaries, cloud KMS/HSM estates, and live TLS traffic to produce a CycloneDX 1.6 CBOM.",
         ],
       },
       {
-        heading: "Step 3–5: Agility Scoring, Sandboxed Simulation & Continuous Proof",
+        heading: "Step 3-5: Agility Scoring, Sandboxed Simulation & Continuous Proof",
         paragraphs: [
           "Rank assets using both operational readiness (/cbom/agility buffer blockers, CWE-338 PRNGs, key custody) and quantum resource risk modeling (Gidney-Ekera estimates). Rehearse hybrid ML-KEM/ML-DSA patches inside isolated regression sandboxes before engineer review, and archive SHA-256 verification chains for auditors.",
         ],

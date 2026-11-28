@@ -694,12 +694,12 @@ export const TRANSLATIONS = {
         { label: "24/7 Red Agent · SHA-256 & AES-GCM Audit Chain", code: "PROVE", color: "text-emerald-400", dot: "bg-emerald-400" },
       ],
       legal:
-        "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) ist ein Deep-Tech-Cybersicherheitsunternehmen in Bengaluru, das QuantZen™ entwickelt – zertifiziert nach ISO 9001:2015 (E20260852167) und ISO/IEC 27001:2022 (ECI/2608/4684), DPIIT-anerkannt (DIPP285619) mit anhängigem Patent (202641078837).",
+        "QuantNexus Technology Private Limited (CIN : U63999KA2026PTC222762) ist ein Deep-Tech-Cybersicherheitsunternehmen in Bengaluru, das QuantZen™ entwickelt, zertifiziert nach ISO 9001:2015 (E20260852167) und ISO/IEC 27001:2022 (ECI/2608/4684), DPIIT-anerkannt (DIPP285619) mit anhängigem Patent (202641078837).",
     },
     readiness: {
       badge: "Evidenzbasierte Quanten-Bereitschaft",
       heading: "Regulatorische Fristen stehen fest. Bereitschaft beginnt mit Nachweisen.",
-      body: "trennt überprüfbare regulatorische Fristen von CRQC-Ressourcenmodellen – damit Unternehmen Kryptografie inventarisieren und Compliance im eigenen Perimeter nachweisen können.",
+      body: "trennt überprüfbare regulatorische Fristen von CRQC-Ressourcenmodellen, damit Unternehmen Kryptografie inventarisieren und Compliance im eigenen Perimeter nachweisen können.",
       timelineBtn: "Regulierungs-Zeitplan ansehen",
       assessBtn: "Readiness-Assessment planen",
     },

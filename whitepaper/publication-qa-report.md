@@ -23,7 +23,7 @@
   - Accurately distinguishes encryption (confidentiality), authentication (identity), and digital signatures (origin + tamper-evidence).
   - Accurately separates public-key vulnerability (RSA/ECC under sufficiently large fault-tolerant quantum computers) from symmetric cipher behaviour.
   - Strictly confirms current experimental quantum hardware cannot break production RSA/ECC at scale, assigns no fabricated "Q-Day" date, and avoids claiming PQC is "unbreakable."
-  - Clearly labels NIST FIPS 203 (`ML-KEM`), FIPS 204 (`ML-DSA`), and FIPS 205 (`SLH-DSA`) from August 2024, NIST IR 8547 (`2026`), UK NCSC (`2028 / 2031 / 2035` indicative UK policy guidance, March 2025), CISA/NSA/NIST HNDL guidance (Aug 2023), ENISA, ITU, OWASP CycloneDX 1.6 CBOM, and India's National Quantum Mission (`₹6,003.65 crore`, 2023–2031).
+  - Clearly labels NIST FIPS 203 (`ML-KEM`), FIPS 204 (`ML-DSA`), and FIPS 205 (`SLH-DSA`) from August 2024, NIST IR 8547 (`2026`), UK NCSC (`2028 / 2031 / 2035` indicative UK policy guidance, March 2025), CISA/NSA/NIST HNDL guidance (Aug 2023), ENISA, ITU, OWASP CycloneDX 1.6 CBOM, and India's National Quantum Mission (`₹6,003.65 crore`, 2023-2031).
   - Separately clarifies that ISO 9001:2015 (`E20260852167`) and ISO/IEC 27001:2022 (`ECI/2608/4684`) apply to organisational management systems rather than product security certification, and avoids conflating built software modules with future partner-scoped embedded/semiconductor integrations.
 
 ### D. Perspective 4 — Corporate Publication Designer
