@@ -42,22 +42,22 @@ const CHECKLIST_MD = `# Enterprise Post-Quantum Cryptography Migration Checklist
    - [ ] Identify applicable mandates (India RBI Q-SAFE, DPDP Rules May 2027, US NIST IR 8547 / NSA CNSA 2.0, EU CRA Dec 2027, UK NCSC).
    - [ ] Classify data confidentiality lifespans (10-20+ yr HNDL exposure).
 
-2. **Verify — Cryptographic Discovery & CycloneDX CBOM**
+2. **Verify: Cryptographic Discovery & CycloneDX CBOM**
    - [ ] Scan source repositories across all active languages (C/C++, Java, Kotlin, Go, Python, JS/TS).
    - [ ] Inspect compiled third-party binaries (.jar, .war, .class, .so, .dll, .exe).
    - [ ] Perform read-only cloud KMS/HSM/ACM/ELB discovery without extracting secret values.
    - [ ] Correlate static CBOM against live negotiated TLS ciphers (e.g., eBPF libssl telemetry).
 
-3. **Verify — Operational Agility & Key Custody**
+3. **Verify: Operational Agility & Key Custody**
    - [ ] Flag fixed-size buffers (char[], uint8_t[], ByteBuffer, Buffer.alloc) sized < 4 KB.
    - [ ] Eliminate hardcoded private keys and PEM files on disk; migrate to KMS/HSM custody.
    - [ ] Replace non-CSPRNG randomness (MITRE CWE-338) with verified CSPRNGs.
 
-4. **Route — Sandboxed Hybrid PQC Migration**
+4. **Route: Sandboxed Hybrid PQC Migration**
    - [ ] Test hybrid X25519+ML-KEM-768 and ML-DSA-65 upgrades inside isolated sandboxes.
    - [ ] Run OpenSSL 3.5+ roundtrip interoperability and full regression suites before PR review.
 
-5. **Prove — Continuous Verification & Audit Chain**
+5. **Prove: Continuous Verification & Audit Chain**
    - [ ] Enable recurring endpoint/API verification to catch cipher drift.
    - [ ] Archive tamper-evident SHA-256 verification receipts mapped to compliance frameworks.
 `;
@@ -96,7 +96,7 @@ export default function ToolsHub() {
             <p className="mt-4 max-w-[740px] text-[16.5px] leading-relaxed text-slate-300">
               All calculators, questionnaires, and CBOM explorers below execute 100% locally in your
               browser. Never upload confidential proprietary source code or private keys to public
-              web forms—for full repository and air-gapped evaluation, request an on-premises QuantZen™ pilot.
+              web forms. For full repository and air-gapped evaluation, request an on-premises QuantZen™ pilot.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <button

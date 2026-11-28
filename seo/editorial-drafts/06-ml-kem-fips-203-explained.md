@@ -13,7 +13,7 @@ target_url: "https://www.quantzenpqc.com/knowledge/ml-kem-and-fips-203-explained
 
 ## Parameter Sets (FIPS 203)
 - **ML-KEM-512** (Category 1): 800 B public key, 1,632 B secret key, 768 B ciphertext, 32 B shared secret.
-- **ML-KEM-768** (Category 3 — recommended baseline): 1,184 B public key, 2,400 B secret key, 1,088 B ciphertext, 32 B shared secret.
+- **ML-KEM-768** (Category 3, recommended baseline): 1,184 B public key, 2,400 B secret key, 1,088 B ciphertext, 32 B shared secret.
 - **ML-KEM-1024** (Category 5): 1,568 B public key, 3,168 B secret key, 1,568 B ciphertext, 32 B shared secret.
 
 ## Engineering Integration Notes

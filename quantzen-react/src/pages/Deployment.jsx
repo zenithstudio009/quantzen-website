@@ -6,7 +6,7 @@ import { QuantZenMark } from "../components/QuantZenMark";
 const deploymentModels = [
   {
     title: "Air-Gapped & Offline",
-    body: "Designed for isolated banking cores and OEM build pipelines—no external telemetry or source code ever leaves your physical perimeter.",
+    body: "Designed for isolated banking cores and OEM build pipelines: no external telemetry or source code ever leaves your physical perimeter.",
     size: "col-span-4",
   },
   {

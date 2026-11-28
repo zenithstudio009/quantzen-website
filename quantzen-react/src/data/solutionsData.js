@@ -3,7 +3,7 @@ export const SOLUTIONS_DATA = {
     path: "/platform/cbom-cryptographic-discovery",
     eyebrow: "Verify · Cryptographic Discovery",
     h1: "CBOM Scanner & Cryptographic Discovery Across Code, Binaries, Cloud & Wire Traffic",
-    lead: "Generate machine-readable CycloneDX 1.6 Cryptographic Bills of Materials (CBOM) inside your private or air-gapped perimeter—without sending source code or private keys to external servers.",
+    lead: "Generate machine-readable CycloneDX 1.6 Cryptographic Bills of Materials (CBOM) inside your private or air-gapped perimeter, without sending source code or private keys to external servers.",
     primaryCta: { label: "Request a Technical Evaluation", to: "/contact" },
     secondaryCta: { label: "Inspect Sample CycloneDX CBOM", to: "/tools/cbom-explorer" },
     highlights: [
@@ -207,7 +207,7 @@ export const SOLUTIONS_DATA = {
     sections: [
       {
         title: "Why Banking Cryptography Transitions Are Urgent Today",
-        body: "Financial records, KYC archives, and interbank settlements carry 10-to-20+ year confidentiality requirements—making them prime targets for Harvest Now, Decrypt Later capture. In parallel, India's RBI established the Q-SAFE Expert Committee (May 2026) and DPDP Rules 2025 reach full enforcement on May 13, 2027 with statutory penalties up to ₹250 Crore for inadequate security safeguards.",
+        body: "Financial records, KYC archives, and interbank settlements carry 10-to-20+ year confidentiality requirements, making them prime targets for Harvest Now, Decrypt Later capture. In parallel, India's RBI established the Q-SAFE Expert Committee (May 2026) and DPDP Rules 2025 reach full enforcement on May 13, 2027 with statutory penalties up to ₹250 Crore for inadequate security safeguards.",
       },
       {
         title: "Built for Both Cooperative/Mid-Market Banks and Enterprise Fintechs",
@@ -259,7 +259,7 @@ export const SOLUTIONS_DATA = {
       },
       {
         title: "Clear Boundary: Built Firmware Software vs. Partner-Triggered Extensions",
-        body: "Today in software, QuantZen™ inspects C/C++ source code, offline native binaries, weak PRNGs (CWE-338), fixed stack/heap buffers, and Linux eBPF libssl telemetry. Scoped extensions—Device Route v1 (RTOS/ELF RAM, flash, and 128-byte MTU sizing mapped to partner PQC libraries) and telecom DTLS/5G radio profiling—are executed alongside active OEM/PQC partner pilots.",
+        body: "Today in software, QuantZen™ inspects C/C++ source code, offline native binaries, weak PRNGs (CWE-338), fixed stack/heap buffers, and Linux eBPF libssl telemetry. Scoped extensions, including Device Route v1 (RTOS/ELF RAM, flash, and 128-byte MTU sizing mapped to partner PQC libraries) and telecom DTLS/5G radio profiling, are executed alongside active OEM/PQC partner pilots.",
       },
     ],
     capabilitiesTable: [
@@ -360,7 +360,7 @@ export const REGULATIONS_DATA = {
           "Supports ML-KEM-768, ML-DSA-65, and SLH-DSA hybrid migration simulation inside bubblewrap sandboxes with OpenSSL 3.5+ verification.",
       },
       {
-        name: "NIST IR 8547 — Transition to PQC Standards",
+        name: "NIST IR 8547: Transition to PQC Standards",
         status: "Finalized Transition Guidance",
         statusKind: "guidance",
         date: "October 27, 2026",

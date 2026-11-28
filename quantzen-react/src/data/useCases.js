@@ -8,7 +8,7 @@ export const useCases = [
     whyQuantum:
       "RBI Q-SAFE (May 2026), DPDP Rules enforcement (May 13, 2027), SEBI-CSCRF, and multi-decade record retention expose RSA/ECC keys and un-inventoried libraries to both current exploits and HNDL capture.",
     howWeHelp:
-      "Runs locally inside private or air-gapped banking setups—combining 6-language AST & binary CBOM, AWS CloudHSM/KMS discovery, 24/7 Autonomous Red Agent testing, and sandboxed hybrid PQC diffs with SHA-256 audit packs.",
+      "Runs locally inside private or air-gapped banking setups, combining 6-language AST & binary CBOM, AWS CloudHSM/KMS discovery, 24/7 Autonomous Red Agent testing, and sandboxed hybrid PQC diffs with SHA-256 audit packs.",
   },
   {
     title: "Embedded Systems & IoT OEMs",
@@ -41,7 +41,7 @@ export const useCases = [
     whyQuantum:
       "Multi-tenant, multi-hop cloud infrastructure widens secret custody risks and slows down certificate and key-rotation visibility ahead of 2030 federal and regulatory mandates.",
     howWeHelp:
-      "Read-only 11-service AWS discovery (KMS, ACM, ACM-PCA, CloudHSM, EC2/EBS, ELB/ALB, IAM, S3, RDS, Lambda, Secrets Manager—never calling get_secret_value) paired with key custody provenance (/cbom/provenance).",
+      "Read-only 11-service AWS discovery (KMS, ACM, ACM-PCA, CloudHSM, EC2/EBS, ELB/ALB, IAM, S3, RDS, Lambda, Secrets Manager, never calling get_secret_value) paired with key custody provenance (/cbom/provenance).",
   },
   {
     title: "Enterprise APIs & Digital Identity",

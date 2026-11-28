@@ -105,7 +105,7 @@ AES-256 / SHA-256        -> Generally retained with adequate post-quantum securi
         heading: "Limitations & Practical Considerations",
         paragraphs: [
           "No credible authority specifies an exact calendar year when a fault-tolerant CRQC capable of breaking RSA-2048 will arrive. However, enterprise risk does not wait for that date: 'Harvest Now, Decrypt Later' adversaries can capture encrypted traffic today, and regulatory bodies (NIST IR 8547, NSA CNSA 2.0, EU CRA, RBI Q-SAFE) mandate discovery and migration milestones between 2026 and 2031.",
-          "Additionally, implementing NIST-standardized PQC algorithms creates cryptographic readiness—not automatic FIPS 140-3 hardware validation or regulatory certification of an entire production environment.",
+          "Additionally, implementing NIST-standardized PQC algorithms creates cryptographic readiness, not automatic FIPS 140-3 hardware validation or regulatory certification of an entire production environment.",
         ],
       },
     ],
@@ -141,7 +141,7 @@ AES-256 / SHA-256        -> Generally retained with adequate post-quantum securi
       {
         heading: "How HNDL Works in Production Environments",
         paragraphs: [
-          "Encrypted TLS sessions, interbank settlement links, VPN tunnels, and API backups can be recorded passively today at low storage cost. While symmetric session traffic uses AES, the session key is typically established via ECDHE or RSA—meaning future compromise of the asymmetric key exchange exposes recorded ciphertexts.",
+          "Encrypted TLS sessions, interbank settlement links, VPN tunnels, and API backups can be recorded passively today at low storage cost. While symmetric session traffic uses AES, the session key is typically established via ECDHE or RSA, meaning future compromise of the asymmetric key exchange exposes recorded ciphertexts.",
           "Under Mosca's risk equation (X + Y > Z), whenever a dataset's confidentiality shelf-life (X) plus an organization's migration lead time (Y) exceeds the time until quantum decryption capability (Z), that data is already exposed to strategic risk today.",
         ],
       },
@@ -157,7 +157,7 @@ Priority 3 (Scheduled):      Short-lived internal static assets & non-sensitive 
       {
         heading: "Limitations & Scope Distinction",
         paragraphs: [
-          "HNDL primarily affects confidentiality (key establishment via RSA/ECDH/X25519), whereas digital signatures (ECDSA/RSA signing) cannot be retroactively forged on past verified messages—though long-lived code-signing roots in embedded firmware still require early crypto-agility because firmware stays in the field for 10-15 years.",
+          "HNDL primarily affects confidentiality (key establishment via RSA/ECDH/X25519), whereas digital signatures (ECDSA/RSA signing) cannot be retroactively forged on past verified messages, though long-lived code-signing roots in embedded firmware still require early crypto-agility because firmware stays in the field for 10-15 years.",
         ],
       },
     ],
@@ -207,7 +207,7 @@ FIPS 205 | SLH-DSA-128s | PubKey:    32 B | Signature:  7,856 B | Use: Conservat
       {
         heading: "Implementation Considerations & Limitations",
         paragraphs: [
-          "Adopting ML-KEM or ML-DSA increases handshake and signature byte payloads dramatically compared to 32-64 byte ECC keys. Engineering teams must inspect fixed memory buffers (/cbom/agility), certificate chain sizes, and constrained link MTUs before rollout—and verify library interoperability via OpenSSL 3.5+ self-tests inside isolated sandboxes.",
+          "Adopting ML-KEM or ML-DSA increases handshake and signature byte payloads dramatically compared to 32-64 byte ECC keys. Engineering teams must inspect fixed memory buffers (/cbom/agility), certificate chain sizes, and constrained link MTUs before rollout, and verify library interoperability via OpenSSL 3.5+ self-tests inside isolated sandboxes.",
         ],
       },
     ],
@@ -263,7 +263,7 @@ FIPS 205 | SLH-DSA-128s | PubKey:    32 B | Signature:  7,856 B | Use: Conservat
       {
         heading: "Security & Privacy Boundaries",
         paragraphs: [
-          "A CBOM must inventory cryptographic metadata—not raw secrets. QuantZen™ classifies secret custody markers (/cbom/provenance) without ever printing raw key bytes or invoking secretsmanager:GetSecretValue.",
+          "A CBOM must inventory cryptographic metadata, not raw secrets. QuantZen™ classifies secret custody markers (/cbom/provenance) without ever printing raw key bytes or invoking secretsmanager:GetSecretValue.",
         ],
       },
     ],
@@ -392,7 +392,7 @@ FIPS 205 | SLH-DSA-128s | PubKey:    32 B | Signature:  7,856 B | Use: Conservat
       {
         heading: "Air-Gapped Discovery Without Replacing Core Banking Systems",
         paragraphs: [
-          "Banks cannot upload proprietary source code or customer configurations to external SaaS scanners. QuantZen™ deploys inside air-gapped or private bank data centers—scanning Java/Kotlin/C++ repositories, compiled .jar/.so/.dll binaries, and read-only cloud/HSM postures locally, while testing hybrid TLS/API patches in fail-closed bubblewrap sandboxes before CAB approval.",
+          "Banks cannot upload proprietary source code or customer configurations to external SaaS scanners. QuantZen™ deploys inside air-gapped or private bank data centers, scanning Java/Kotlin/C++ repositories, compiled .jar/.so/.dll binaries, and read-only cloud/HSM postures locally, while testing hybrid TLS/API patches in fail-closed bubblewrap sandboxes before CAB approval.",
         ],
       },
     ],
@@ -468,7 +468,7 @@ FIPS 205 | SLH-DSA-128s | PubKey:    32 B | Signature:  7,856 B | Use: Conservat
       {
         heading: "One Control Plane Across Code, Cloud & Firmware",
         paragraphs: [
-          "QuantZen™ (Indian Patent Application No. 202641078837 — Patent Pending) eliminates the fragmentation between source scanners, PKI trackers, migration scripts, and compliance spreadsheets through three tightly coupled phases:",
+          "QuantZen™ (Indian Patent Application No. 202641078837, Patent Pending) eliminates the fragmentation between source scanners, PKI trackers, migration scripts, and compliance spreadsheets through three tightly coupled phases:",
           "VERIFY discovers cryptography across 6-language Tree-sitter ASTs, offline binaries (.jar/.so/.dll/.exe), 11 read-only AWS services, and opt-in Linux eBPF libssl wire probes, computing /cbom/agility buffer scores and /cbom/provenance custody flags.",
           "ROUTE simulates hybrid NIST PQC transitions (ML-KEM-768, ML-DSA-65, SLH-DSA) inside unprivileged bubblewrap namespaces with OpenSSL 3.5+ capability roundtrips and human-approved PR diffs.",
           "PROVE links every verification and migration step into a SHA-256 hash-chained ledger mapped across 19 regulatory catalogs, reinforced by IBM Qiskit CRQC resource modeling and the 24/7 Autonomous Red Agent.",

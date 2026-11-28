@@ -157,7 +157,7 @@ export default function Home() {
 
           <p className="mx-auto mt-14 max-w-[680px] text-center text-[15px] leading-relaxed text-slate-600">
             Post-quantum readiness starts with knowing what cryptography runs inside your code,
-            binaries, cloud, and devices—and proving every upgrade safely inside your own perimeter.
+            binaries, cloud, and devices, and proving every upgrade safely inside your own perimeter.
           </p>
         </Wrap>
       </Section>

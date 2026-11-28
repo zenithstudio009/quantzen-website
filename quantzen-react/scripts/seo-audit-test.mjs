@@ -166,6 +166,7 @@ async function runTests() {
         `Expected verified ISO 9001, ISO 27001, and DPIIT certificate IDs on ${pathname}`
       );
       assert.ok(!/Nayak Credit|Pre-Seed|Sun Icon Ventures/i.test(html), `Confidential fundraising/contract text leaked on ${pathname}`);
+      assert.ok(!/[\u2012\u2013\u2014\u2015]|&[mn]dash;/i.test(html), `Typographic dash (en/em-dash) found on ${pathname}`);
 
       // Check internal <a href="..."> links inside rendered HTML
       const hrefs = [...rootSplit.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)/gi)].map((m) => m[1]);

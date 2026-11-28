@@ -11,7 +11,7 @@ const GLOBE_COLORS = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Continent dot seeds [lat, lon] — orthographic-projected onto a sphere
+// Continent dot seeds [lat, lon]: orthographic-projected onto a sphere
 // ─────────────────────────────────────────────────────────────────────────────
 const CONTINENT_SEEDS = [
   // North America
@@ -231,7 +231,7 @@ function buildHubDots(radius) {
  * This replaces the old solid navy sphere. It writes to the depth buffer
  * (so the far hemisphere of dots is correctly hidden behind the globe,
  * keeping the 3D "sphere" illusion) but never writes color, so no
- * background-colored disc shows through — the footer's own gradient
+ * background-colored disc shows through, so the footer's own gradient
  * is what shows behind the dots.
  */
 function buildCoreSphere(radius) {
@@ -369,7 +369,7 @@ export default function GlobeAnimation({ size = 0.88, className }) {
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setSize(width || 1, height || 1);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      // Fully transparent clear color — the footer's own background
+      // Fully transparent clear color so the footer's own background
       // gradient shows through, the globe never carries its own backdrop.
       renderer.setClearColor(0x000000, 0);
       mount.appendChild(renderer.domElement);
@@ -424,7 +424,7 @@ export default function GlobeAnimation({ size = 0.88, className }) {
       scene.add(group);
 
       // Lights are kept for the ping/arc sprites' feel, but note that
-      // PointsMaterial (the dot cloud) is unlit by design — its "sparkle"
+      // PointsMaterial (the dot cloud) is unlit by design; its "sparkle"
       // comes from the per-vertex color boost baked in buildDotGlobe and
       // the twinkle animation below, not from these lights.
       scene.add(new THREE.AmbientLight(0xffffff, 0.5));
@@ -446,7 +446,7 @@ export default function GlobeAnimation({ size = 0.88, className }) {
 
       const animate = () => {
         tick += 0.012;
-        // No group rotation here — the globe stays completely static.
+        // No group rotation here; the globe stays completely static.
 
         // Flight-path traveler glow (unchanged)
         travelers.forEach(({ curve, colorAttr, numPoints, dot, phase, speed }) => {

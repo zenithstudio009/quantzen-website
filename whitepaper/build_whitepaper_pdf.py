@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-QuantZen Knowledge Series — Whitepaper 001: THE QUANTUM ERA
+QuantZen Knowledge Series: Whitepaper 001: THE QUANTUM ERA
 Understanding the Future of Digital Security
 -----------------------------------------------------------------------------
 Generates the print-ready & web-optimised 15-page A4 educational whitepaper:
@@ -46,7 +46,7 @@ BLOCKED_LEAKS = [
 ]
 
 BOOKMARK_TITLES = [
-    (1, "Cover — The Quantum Era: Understanding the Future of Digital Security"),
+    (1, "Cover: The Quantum Era: Understanding the Future of Digital Security"),
     (2, "01 · Our World Runs on Digital Trust"),
     (3, "02 · What Keeps Our Digital World Safe?"),
     (4, "03 · What Is a Quantum Computer?"),
@@ -1046,7 +1046,7 @@ def build_html() -> tuple[str, list[str]]:
 
     pages: list[str] = []
 
-    # PAGE 01 — COVER
+    # PAGE 01: COVER
     pages.append(f"""
 <div class="page cover-page">
   <div class="cover-logos">
@@ -1083,7 +1083,7 @@ def build_html() -> tuple[str, list[str]]:
   </div>
 </div>""")
 
-    # PAGE 02 — OUR WORLD RUNS ON DIGITAL TRUST
+    # PAGE 02: OUR WORLD RUNS ON DIGITAL TRUST
     h, f = page_chrome(2, "Our World Runs on Digital Trust", qz_b64)
     pages.append(f"""
 <div class="page">
@@ -1113,7 +1113,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 03 — WHAT KEEPS OUR DIGITAL WORLD SAFE?
+    # PAGE 03: WHAT KEEPS OUR DIGITAL WORLD SAFE?
     h, f = page_chrome(3, "What Keeps Our Digital World Safe?", qz_b64)
     pages.append(f"""
 <div class="page">
@@ -1150,7 +1150,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 04 — WHAT IS A QUANTUM COMPUTER?
+    # PAGE 04: WHAT IS A QUANTUM COMPUTER?
     h, f = page_chrome(4, "A New Kind of Computer Is Emerging", qz_b64)
     pages.append(f"""
 <div class="page">
@@ -1161,7 +1161,7 @@ def build_html() -> tuple[str, list[str]]:
     Every smartphone, laptop, and corporate server processes information using microscopic switches called <strong>bits</strong>. Each bit holds one clear value at a time, represented as either a zero or a one. Combinations of billions of those switches allow ordinary computers to run banking ledgers, spreadsheets, and video streams reliably.
   </p>
   <p>
-    A <strong>quantum computer</strong> operates on completely different physical rules. Instead of standard switches, it stores information in <strong>quantum bits</strong>, known as <strong>qubits</strong>, built from subatomic particles governed by quantum physics. Rather than simply testing every possible answer at once—a popular but inaccurate simplification—quantum machines arrange wave-like probabilities so wrong answers cancel out and useful solutions stand out for specific problem types.
+    A <strong>quantum computer</strong> operates on completely different physical rules. Instead of standard switches, it stores information in <strong>quantum bits</strong>, known as <strong>qubits</strong>, built from subatomic particles governed by quantum physics. Rather than simply testing every possible answer at once (a popular but inaccurate simplification), quantum machines arrange wave-like probabilities so wrong answers cancel out and useful solutions stand out for specific problem types.
   </p>
 
   <div class="figure-wrap">
@@ -1189,7 +1189,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 05 — WHY TODAY'S DIGITAL LOCKS MAY NOT BE ENOUGH
+    # PAGE 05: WHY TODAY'S DIGITAL LOCKS MAY NOT BE ENOUGH
     h, f = page_chrome(5, "Why Today's Digital Locks May Not Be Enough", qz_b64)
     pages.append(f"""
 <div class="page">
@@ -1197,7 +1197,7 @@ def build_html() -> tuple[str, list[str]]:
   <div class="kicker">Chapter 04 &middot; The Cryptographic Challenge</div>
   <h1 class="page-title">Why Today's Digital Locks May Not Be Enough</h1>
   <p class="lead">
-    Much of the internet's everyday security depends on a family of techniques called <strong>public-key cryptography</strong>.<a class="cite" href="#ref1">[1]</a> These methods allow two strangers—such as your web browser and a bank website—to verify identities and agree on a private key over an open public network without meeting in person first.
+    Much of the internet's everyday security depends on a family of techniques called <strong>public-key cryptography</strong>.<a class="cite" href="#ref1">[1]</a> These methods allow two strangers, such as your web browser and a bank website, to verify identities and agree on a private key over an open public network without meeting in person first.
   </p>
   <p>
     Public-key cryptography protects data by relying on mathematical puzzles that conventional computers find extraordinarily slow to reverse. Two prominent global standards built on these puzzles are <strong>RSA</strong> (named after researchers Rivest, Shamir, and Adleman) and <strong>Elliptic-Curve Cryptography</strong> (often shortened to <strong>ECC</strong>). Think of a sturdy steel padlock built to withstand every known hand tool: when an entirely new category of power tool is invented years later, the same lock may no longer offer its original margin of safety.
@@ -1209,7 +1209,7 @@ def build_html() -> tuple[str, list[str]]:
   </div>
 
   <p>
-    Established mathematical research shows that a sufficiently large, stable quantum computer—often called a <strong>cryptographically relevant quantum computer</strong>—could solve the specific mathematical puzzles behind RSA and ECC efficiently.<a class="cite" href="#ref1">[1]</a><a class="cite" href="#ref8">[8]</a> Achieving that capability requires monumental engineering scale and error correction; <strong>today's experimental quantum hardware cannot break production banking encryption or ECC at scale</strong>. Furthermore, quantum computers affect different types of cryptography differently: public-key locks face fundamental exposure, while symmetric encryption (using shared secret keys) is generally much easier to reinforce with larger keys.<a class="cite" href="#ref1">[1]</a>
+    Established mathematical research shows that a sufficiently large, stable quantum computer, often called a <strong>cryptographically relevant quantum computer</strong>, could solve the specific mathematical puzzles behind RSA and ECC efficiently.<a class="cite" href="#ref1">[1]</a><a class="cite" href="#ref8">[8]</a> Achieving that capability requires monumental engineering scale and error correction; <strong>today's experimental quantum hardware cannot break production banking encryption or ECC at scale</strong>. Furthermore, quantum computers affect different types of cryptography differently: public-key locks face fundamental exposure, while symmetric encryption (using shared secret keys) is generally much easier to reinforce with larger keys.<a class="cite" href="#ref1">[1]</a>
   </p>
 
   <div class="callout">
@@ -1219,7 +1219,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 06 — STEAL TODAY. DECRYPT TOMORROW.
+    # PAGE 06: STEAL TODAY. DECRYPT TOMORROW.
     h, f = page_chrome(6, "Steal Today. Decrypt Tomorrow.", qz_b64)
     pages.append(f"""
 <div class="page">
@@ -1256,7 +1256,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 07 — WHAT IS POST-QUANTUM CRYPTOGRAPHY?
+    # PAGE 07: WHAT IS POST-QUANTUM CRYPTOGRAPHY?
     h, f = page_chrome(7, "What Is Post-Quantum Cryptography?", qz_b64)
     pages.append(f"""
 <div class="page">
@@ -1267,7 +1267,7 @@ def build_html() -> tuple[str, list[str]]:
     <strong>Post-quantum cryptography</strong> (widely shortened to <strong>PQC</strong>) refers to a new generation of mathematical locks designed to protect data against known attacks from both today's conventional computers and future large-scale quantum computers.<a class="cite" href="#ref1">[1]</a>
   </p>
   <p>
-    Think of upgrading an older front-door lock to a reinforced modern lock built to resist both standard lockpicks and specialised industrial tools—without tearing down or rebuilding the house. Crucially, <strong>post-quantum cryptography runs as software and firmware on ordinary computers</strong>.<a class="cite" href="#ref1">[1]</a> Banks, hospitals, and businesses do not purchase quantum computers to use PQC; their existing laptops, smartphones, and servers perform the upgraded protections.
+    Think of upgrading an older front-door lock to a reinforced modern lock built to resist both standard lockpicks and specialised industrial tools, without tearing down or rebuilding the house. Crucially, <strong>post-quantum cryptography runs as software and firmware on ordinary computers</strong>.<a class="cite" href="#ref1">[1]</a> Banks, hospitals, and businesses do not purchase quantum computers to use PQC; their existing laptops, smartphones, and servers perform the upgraded protections.
   </p>
 
   <div class="figure-wrap">
@@ -1287,7 +1287,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 08 — THE WORLD IS ALREADY PREPARING
+    # PAGE 08: THE WORLD IS ALREADY PREPARING
     h, f = page_chrome(8, "The World Is Already Preparing", qz_b64)
     pages.append(f"""
 <div class="page">
@@ -1327,7 +1327,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 09 — WHO NEEDS TO PREPARE?
+    # PAGE 09: WHO NEEDS TO PREPARE?
     h, f = page_chrome(9, "Who Needs to Prepare?", qz_b64)
     pages.append(f"""
 <div class="page">
@@ -1378,7 +1378,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 10 — YOU CANNOT PROTECT WHAT YOU CANNOT SEE
+    # PAGE 10: YOU CANNOT PROTECT WHAT YOU CANNOT SEE
     h, f = page_chrome(10, "You Cannot Protect What You Cannot See", qz_b64)
     pages.append(f"""
 <div class="page">
@@ -1410,7 +1410,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 11 — HOW AI CAN HELP PROTECT THE DIGITAL WORLD
+    # PAGE 11: HOW AI CAN HELP PROTECT THE DIGITAL WORLD
     h, f = page_chrome(11, "How AI Can Help Protect the Digital World", qz_b64)
     pages.append(f"""
 <div class="page">
@@ -1418,7 +1418,7 @@ def build_html() -> tuple[str, list[str]]:
   <div class="kicker">Chapter 10 &middot; Artificial Intelligence in Security Operations</div>
   <h1 class="page-title">How AI Can Help Protect the Digital World</h1>
   <p class="lead">
-    Many organisations oversee thousands of software updates and security alerts every week—far more than small human teams can sort manually. <strong>Artificial intelligence</strong> (<strong>AI</strong>) helps teams spot patterns across huge piles of technical data in seconds, much like an experienced research assistant organising boxes of paperwork before a manager reviews them.
+    Many organisations oversee thousands of software updates and security alerts every week, far more than small human teams can sort manually. <strong>Artificial intelligence</strong> (<strong>AI</strong>) helps teams spot patterns across huge piles of technical data in seconds, much like an experienced research assistant organising boxes of paperwork before a manager reviews them.
   </p>
   <p>
     A newer capability, known as <strong>Agentic AI</strong>, moves beyond answering one-off questions. Rather than waiting for every tiny instruction, an agentic AI workflow can pursue a defined operational goal through coordinated steps: calling approved diagnostic tools, inspecting what each check found, and adapting its next verification step cleanly under strict rules.
@@ -1429,7 +1429,7 @@ def build_html() -> tuple[str, list[str]]:
     <div class="fig-cap">Figure 10. Multi-step Agentic AI security workflow governed continuously by human authorisation, controls and oversight.</div>
   </div>
 
-  <h2 class="sub">Supporting Security Teams &mdash; With Essential Guardrails</h2>
+  <h2 class="sub">Supporting Security Teams with Essential Guardrails</h2>
   <p>
     When properly controlled, AI workflows support teams by discovering exposed security weaknesses, filtering large technical logs, helping prioritise urgent risks, suggesting remediation steps, preparing structured verification evidence, and maintaining continuous checks across releases.
   </p>
@@ -1439,7 +1439,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 12 — THE JOURNEY TOWARDS QUANTUM-SAFE SECURITY
+    # PAGE 12: THE JOURNEY TOWARDS QUANTUM-SAFE SECURITY
     h, f = page_chrome(12, "The Journey Towards Quantum-Safe Security", qz_b64)
     pages.append(f"""
 <div class="page">
@@ -1447,7 +1447,7 @@ def build_html() -> tuple[str, list[str]]:
   <div class="kicker">Chapter 11 &middot; Practical Organisational Roadmap</div>
   <h1 class="page-title">The Journey Towards Quantum-Safe Security</h1>
   <p class="lead">
-    Preparing an enterprise for the quantum era does not require panic or costly overnight replacements. Following a disciplined, step-by-step sequence—recommended across international readiness guides<a class="cite" href="#ref7">[7]</a><a class="cite" href="#ref8">[8]</a><a class="cite" href="#ref9">[9]</a>—keeps operations steady while reducing long-term exposure. Exact timelines differ across industries depending on size and system age.
+    Preparing an enterprise for the quantum era does not require panic or costly overnight replacements. Following a disciplined, step-by-step sequence (recommended across international readiness guides<a class="cite" href="#ref7">[7]</a><a class="cite" href="#ref8">[8]</a><a class="cite" href="#ref9">[9]</a>) keeps operations steady while reducing long-term exposure. Exact timelines differ across industries depending on size and system age.
   </p>
 
   <div class="figure-wrap">
@@ -1479,7 +1479,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 13 — MYTHS AND FACTS
+    # PAGE 13: MYTHS AND FACTS
     h, f = page_chrome(13, "Myths and Facts", qz_b64)
     myths = [
         ("1", "Quantum computers will replace all ordinary computers.",
@@ -1534,7 +1534,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 14 — BUILDING THE NEXT GENERATION OF DIGITAL TRUST (QUANTZEN)
+    # PAGE 14: BUILDING THE NEXT GENERATION OF DIGITAL TRUST (QUANTZEN)
     h, f = page_chrome(14, "Building the Next Generation of Digital Trust", qz_b64)
     pages.append(f"""
 <div class="page">
@@ -1551,7 +1551,7 @@ def build_html() -> tuple[str, list[str]]:
   </div>
 
   <p style="font-size:10.2pt;">
-    QuantZen's software capabilities—cryptographic asset discovery, structured CBOM generation, agility readiness scoring, isolated upgrade testing, and continuous verification—are designed to integrate without forcing wholesale application replacement. Applicable sectors span <strong>banking, fintech, enterprise software, telecommunications, embedded systems, Internet of Things (IoT) devices, and critical infrastructure</strong>; hardware device sizing and deep semiconductor integrations are developed progressively alongside partner pilot programmes.
+    QuantZen's software capabilities (cryptographic asset discovery, structured CBOM generation, agility readiness scoring, isolated upgrade testing, and continuous verification) are designed to integrate without forcing wholesale application replacement. Applicable sectors span <strong>banking, fintech, enterprise software, telecommunications, embedded systems, Internet of Things (IoT) devices, and critical infrastructure</strong>; hardware device sizing and deep semiconductor integrations are developed progressively alongside partner pilot programmes.
   </p>
 
   <h2 class="sub" style="margin-top:7px;">Verified Corporate Credentials &amp; Scope</h2>
@@ -1572,7 +1572,7 @@ def build_html() -> tuple[str, list[str]]:
   {f}
 </div>""")
 
-    # PAGE 15 — GLOSSARY, REFERENCES & CREDITS
+    # PAGE 15: GLOSSARY, REFERENCES & CREDITS
     h, f = page_chrome(15, "Glossary, Primary References & Publication Credits", qz_b64)
     glossary = [
         ("Cryptography", "Using mathematical rules to keep data confidential, authentic, and tamper-evident."),
@@ -1626,7 +1626,7 @@ def build_html() -> tuple[str, list[str]]:
   </ul>
 
   <div class="scenario-box" style="margin:6px 0; padding:7px 11px; font-size:8.6pt; line-height:1.36;">
-    <strong>Publication Details:</strong> QuantZen Knowledge Series &mdash; Whitepaper 001: <em>The Quantum Era: Understanding the Future of Digital Security</em> (November 2026 Edition). Editorial Authorship &amp; Technical Review: <strong>QuantNexus Technology Private Limited Research Team</strong> &middot; Bengaluru, India &middot; <a class="ext-link" href="https://www.quantzenpqc.com/">www.quantzenpqc.com</a>.<br/>
+    <strong>Publication Details:</strong> QuantZen Knowledge Series · Whitepaper 001: <em>The Quantum Era: Understanding the Future of Digital Security</em> (November 2026 Edition). Editorial Authorship &amp; Technical Review: <strong>QuantNexus Technology Private Limited Research Team</strong> &middot; Bengaluru, India &middot; <a class="ext-link" href="https://www.quantzenpqc.com/">www.quantzenpqc.com</a>.<br/>
     <strong>Educational Disclaimer:</strong> This whitepaper is provided for general educational purposes. It does not constitute legal, regulatory or organisation-specific security advice. Technology standards and security recommendations may evolve over time.
   </div>
 
@@ -1703,7 +1703,7 @@ if doc.pageCount != 15 {{
 var attrs = doc.documentAttributes ?? [:]
 attrs[PDFDocumentAttribute.titleAttribute] = "The Quantum Era: Understanding the Future of Digital Security"
 attrs[PDFDocumentAttribute.authorAttribute] = "QuantNexus Technology Private Limited Research Team"
-attrs[PDFDocumentAttribute.subjectAttribute] = "A non-technical guide to quantum computing, post-quantum cryptography, artificial intelligence and digital trust (QuantZen Knowledge Series — Whitepaper 001)"
+attrs[PDFDocumentAttribute.subjectAttribute] = "A non-technical guide to quantum computing, post-quantum cryptography, artificial intelligence and digital trust (QuantZen Knowledge Series: Whitepaper 001)"
 attrs[PDFDocumentAttribute.creatorAttribute] = "QuantNexus Technology Private Limited"
 attrs[PDFDocumentAttribute.keywordsAttribute] = ["Post-Quantum Cryptography", "Quantum Computing", "Digital Trust", "CBOM", "Agentic AI", "QuantZen"]
 doc.documentAttributes = attrs

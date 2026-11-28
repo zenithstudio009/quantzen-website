@@ -23,7 +23,7 @@ const keyPoints = [
   {
     icon: <Landmark size={17} />,
     title: "Air-Gapped & On-Premises Control",
-    body: "Operates entirely inside client-controlled environments—ideal for offline banking setups and isolated OEM build pipelines with zero secret leakage.",
+    body: "Operates entirely inside client-controlled environments, ideal for offline banking setups and isolated OEM build pipelines with zero secret leakage.",
   },
   {
     icon: <ShieldCheck size={17} />,
@@ -56,7 +56,7 @@ export default function QuantZenSection() {
           </h2>
           <p className="mt-4.5 max-w-[660px] text-lg leading-relaxed text-gray-600">
             <QuantZenMark /> combines cryptographic intelligence, crypto-agile migration routing,
-            and continuous compliance proof—without requiring enterprises to rip-and-replace
+            and continuous compliance proof, without requiring enterprises to rip-and-replace
             existing applications or legacy infrastructure.
           </p>
         </div>

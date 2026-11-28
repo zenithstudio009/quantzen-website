@@ -15,7 +15,7 @@ router.post("/", async (req, res) => {
 
     const existing = await Subscriber.findOne({ email: email.toLowerCase().trim() });
     if (existing) {
-      // Not an error from the user's point of view — just tell them they're already in.
+      // Not an error from the user's point of view; just tell them they're already in.
       return res.status(200).json({ success: true, message: "You're already subscribed." });
     }
 

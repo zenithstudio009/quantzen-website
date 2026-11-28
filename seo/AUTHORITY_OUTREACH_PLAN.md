@@ -1,4 +1,4 @@
-# QuantZen™ — Authority, Research & Manual Outreach Plan
+# QuantZen™: Authority, Research & Manual Outreach Plan
 
 **Prepared For:** Founders & Leadership, QuantNexus Technology Private Limited  
 **Approval Gate:** **All outreach emails, guest pitches, and submissions require explicit founder sign-off prior to sending.**  
@@ -23,13 +23,13 @@
 - Consistent naming across LinkedIn, X (`@quant_zen`), conference bios, and author bylines:
   - **Company:** QuantNexus Technology Private Limited (`CIN: U63999KA2026PTC222762`, HSR Layout, Bengaluru)
   - **Product:** QuantZen™ (`https://www.quantzenpqc.com/`)
-  - **Leadership Profiles:** Ashish Janghel (`Founder & PQC Security Engineer`), Adrian Hernandez (`CTO — Hardware / Semiconductor & Strategic Advisor`), Nitish Naik (`Chief Marketing Officer`).
+  - **Leadership Profiles:** Ashish Janghel (`Founder & PQC Security Engineer`), Adrian Hernandez (`CTO, Hardware / Semiconductor & Strategic Advisor`), Nitish Naik (`Chief Marketing Officer`).
 
 ---
 
 ## 3. Outreach Drafts (For Founder Review & Approval Before Sending)
 
-### Draft A — University / Cryptography Researcher Collaboration
+### Draft A: University / Cryptography Researcher Collaboration
 > **Subject:** Reproducible Synthetic Benchmark & Client-Side FIPS 203/204/205 Buffer Calculator  
 > Hi [Professor / Researcher Name],  
 > I am [Founder Name] at QuantNexus Technology (Bengaluru). While working with banks and embedded engineering teams preparing for NIST FIPS 203/204/205 and EU CRA, we noticed most PQC guidance stops at TLS certificates and rarely quantifies application-level fixed-buffer overflows (`char[]`, `uint8_t[]`, `ByteBuffer`) or `CWE-338` entropy gaps.  
@@ -37,10 +37,10 @@
 > Best regards,  
 > [Founder Name]
 
-### Draft B — Banking / Fintech Editorial Pitch
+### Draft B: Banking / Fintech Editorial Pitch
 > **Subject:** Technical Briefing Proposal: Why PQC Migration Breaks Payment Buffers Before Quantum Computers Arrive  
 > Hi [Editor Name],  
 > With RBI's Q-SAFE committee active and DPDP Rules taking effect in May 2027, banking CISOs are asking practical engineering questions about how to inventory legacy cryptography inside air-gapped cores and compiled `.jar`/`.so` vendor modules without downtime.  
-> I'd love to contribute an original, vendor-neutral technical article outlining 5 engineering lessons from mapping legacy RSA/ECC dependencies to NIST FIPS 203/204/205—covering CycloneDX CBOMs, fixed-buffer truncation risks, and isolated regression sandboxes. Let me know if an 1,100-word draft fits your upcoming security issue.  
+> I'd love to contribute an original, vendor-neutral technical article outlining 5 engineering lessons from mapping legacy RSA/ECC dependencies to NIST FIPS 203/204/205, covering CycloneDX CBOMs, fixed-buffer truncation risks, and isolated regression sandboxes. Let me know if an 1,100-word draft fits your upcoming security issue.  
 > Regards,  
 > [Founder Name]

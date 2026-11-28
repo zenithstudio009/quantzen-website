@@ -109,7 +109,7 @@ export default function ReadinessAssessmentTool() {
   };
 
   const downloadSummary = () => {
-    const md = `# QuantZen™ Quantum Readiness Self-Assessment Summary\n\n- **Readiness Score:** ${result.pct}% (${result.raw}/${totalMax})\n- **Readiness Tier:** ${result.tier}\n- **Recommended Priority:** ${result.nextStep}\n\n*Generated locally in your browser via www.quantzenpqc.com/tools/quantum-readiness-assessment — no confidential data transmitted.*\n`;
+    const md = `# QuantZen™ Quantum Readiness Self-Assessment Summary\n\n- **Readiness Score:** ${result.pct}% (${result.raw}/${totalMax})\n- **Readiness Tier:** ${result.tier}\n- **Recommended Priority:** ${result.nextStep}\n\n*Generated locally in your browser via www.quantzenpqc.com/tools/quantum-readiness-assessment (no confidential data transmitted).*\n`;
     const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

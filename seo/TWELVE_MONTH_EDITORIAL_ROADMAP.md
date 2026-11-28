@@ -1,4 +1,4 @@
-# QuantZen™ — 12-Month International SEO & Editorial Execution Roadmap
+# QuantZen™: 12-Month International SEO & Editorial Execution Roadmap
 
 *Note: Execution phases represent planned engineering and editorial milestones, not guaranteed search engine ranking timelines.*
 

@@ -1,7 +1,7 @@
 {
   "name": "quantzen-backend",
   "version": "1.0.0",
-  "description": "Backend API for QuantZen — stores Contact form submissions and Newsletter subscribers in MongoDB",
+  "description": "Backend API for QuantZen: stores Contact form submissions and Newsletter subscribers in MongoDB",
   "type": "module",
   "main": "src/server.js",
   "scripts": {

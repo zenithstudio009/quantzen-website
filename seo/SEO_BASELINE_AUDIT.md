@@ -1,4 +1,4 @@
-# QuantZen™ — Complete Technical & Content SEO Baseline Audit
+# QuantZen™: Complete Technical & Content SEO Baseline Audit
 
 **Audit Date:** November 27, 2026  
 **Audited Domain:** `https://www.quantzenpqc.com/`  
@@ -65,12 +65,12 @@ Direct HTTP inspection (`curl`) of `https://www.quantzenpqc.com/` and full repos
 
 | Metric Category | Current State | Availability / Action Required |
 |---|---|---|
-| Google Search Console (GSC) | Not verified / No property access in repo | **Unavailable** — Owner must verify `https://www.quantzenpqc.com/` domain property via DNS TXT and grant access. |
-| Bing Webmaster Tools | Not configured | **Unavailable** — Owner must verify domain or import from GSC. |
-| GA4 / Privacy Analytics | No tracking script or measurement ID in `index.html` or React code | **Unavailable** — Owner must provide Measurement ID (`G-...`) or privacy-first analytics token and approve consent copy. |
-| Current Keyword Rankings | No GSC/rank-tracker data connected (`site:quantzenpqc.com` web search surfaces only root domain summary + older Medium references) | **Unavailable** — Do not fabricate positions; establish baseline after GSC verification. |
-| Referring Domains & Backlinks | No third-party backlink API connected; public search surfaces `quantzenpqc.com` and legacy `medium.com` articles | **Unavailable** — Export referring domains from GSC / Ahrefs / Semrush once owner links property. |
-| Core Web Vitals (CrUX Real-User) | Insufficient field traffic / no CrUX report attached | **Unavailable** — Record lab Lighthouse results after build; monitor CrUX in GSC as traffic scales. |
+| Google Search Console (GSC) | Not verified / No property access in repo | **Unavailable**: Owner must verify `https://www.quantzenpqc.com/` domain property via DNS TXT and grant access. |
+| Bing Webmaster Tools | Not configured | **Unavailable**: Owner must verify domain or import from GSC. |
+| GA4 / Privacy Analytics | No tracking script or measurement ID in `index.html` or React code | **Unavailable**: Owner must provide Measurement ID (`G-...`) or privacy-first analytics token and approve consent copy. |
+| Current Keyword Rankings | No GSC/rank-tracker data connected (`site:quantzenpqc.com` web search surfaces only root domain summary + older Medium references) | **Unavailable**: Do not fabricate positions; establish baseline after GSC verification. |
+| Referring Domains & Backlinks | No third-party backlink API connected; public search surfaces `quantzenpqc.com` and legacy `medium.com` articles | **Unavailable**: Export referring domains from GSC / Ahrefs / Semrush once owner links property. |
+| Core Web Vitals (CrUX Real-User) | Insufficient field traffic / no CrUX report attached | **Unavailable**: Record lab Lighthouse results after build; monitor CrUX in GSC as traffic scales. |
 
 ---
 

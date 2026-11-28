@@ -1,4 +1,4 @@
-# QuantZen™ — Automated SEO QA, Bundle & Performance Verification Report
+# QuantZen™: Automated SEO QA, Bundle & Performance Verification Report
 
 **Branch:** `feature/global-seo-authority`  
 **Verification Date:** November 27, 2026  
@@ -22,7 +22,7 @@
 |---|---|---|---|
 | Main App JS Bundle (`index-*.js`) | `1,000+ KB` (`1.0 MB` unsplit monolith) | `287.42 kB` (`76.75 kB` gzip) | `~71%` reduction in initial app JS |
 | React Vendor Chunk (`vendor-react`) | Bundled into monolith | `182.73 kB` (`57.50 kB` gzip) | Long-term vendor caching |
-| Three.js Globe Chunk (`vendor-three`) | Loaded synchronously on initial paint | `536.68 kB` (`134.27 kB` gzip) — **lazy-loaded via `IntersectionObserver`** | Zero Three.js download/parse blocking initial hero/LCP |
+| Three.js Globe Chunk (`vendor-three`) | Loaded synchronously on initial paint | `536.68 kB` (`134.27 kB` gzip), **lazy-loaded via `IntersectionObserver`** | Zero Three.js download/parse blocking initial hero/LCP |
 | Route-Split Pages & Data | Bundled into monolith | `4-31 kB` lazy chunks per page/module | Fast route transitions |
 | External `@tabler/icons-webfont` CDN CSS | Render-blocking external CSS | **Removed** (replaced with tree-shaken `lucide-react` SVGs) | Eliminated third-party render-blocking stylesheet |
 | `public/quantnexus-logo.png` | `262 KB` (`1024×1024`) | `26 KB` (`256×256`) | `90%` image weight reduction |

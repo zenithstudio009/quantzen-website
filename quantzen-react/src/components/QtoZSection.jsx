@@ -15,7 +15,7 @@ const items = [
   { letter: "W", word: "Without Core Rewrites", icon: <Sparkles size={18} />, body: "Fail-closed bubblewrap migration sandboxes and human-in-the-loop diffs let teams modernize cryptography without breaking systems." },
   { letter: "X", word: "eXecution via Agentic AI", icon: <ShieldPlus size={18} />, body: "24/7 SSRF-safe autonomous Red Agent continuously verifies endpoints, APIs, and cryptographic posture alongside encrypted workflows." },
   { letter: "Y", word: "Your Agility Path", icon: <Compass size={18} />, body: "Fixed-buffer friction scoring (/cbom/agility) and key custody provenance (/cbom/provenance) highlight real upgrade blockers first." },
-  { letter: "Z", word: "Zero Infrastructure Replacement", icon: <EyeOff size={18} />, body: "No rip-and-replace required—QuantZen™ layers onto existing banking, enterprise, cloud, and OEM pipelines." },
+  { letter: "Z", word: "Zero Infrastructure Replacement", icon: <EyeOff size={18} />, body: "No rip-and-replace required. QuantZen™ layers onto existing banking, enterprise, cloud, and OEM pipelines." },
 ];
 
 function QtoZRow({ item, index }) {

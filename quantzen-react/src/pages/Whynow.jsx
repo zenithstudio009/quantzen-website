@@ -135,7 +135,7 @@ const threatStats = [
   },
   {
     fig: "<10%",
-    cap: "of global organizations are prepared for quantum-safe cryptography today—leaving a critical execution gap between awareness and deployed CBOM + PQC.",
+    cap: "of global organizations are prepared for quantum-safe cryptography today, leaving a critical execution gap between awareness and deployed CBOM + PQC.",
     src: "Industry readiness warnings (Oct 2026)",
     bg: "#EAF1FF",
     chip: "#D7E4FF",
@@ -144,7 +144,7 @@ const threatStats = [
   },
   {
     fig: "5-15 yrs",
-    cap: "is the typical manual rip-and-replace cycle across PKI, HSMs, APIs, and embedded firmware—longer than 2026-2030 mandates allow.",
+    cap: "is the typical manual rip-and-replace cycle across PKI, HSMs, APIs, and embedded firmware, longer than 2026-2030 mandates allow.",
     src: "Enterprise migration timelines",
     bg: "#E7FBF6",
     chip: "#D2F5EA",
@@ -384,7 +384,7 @@ export default function WhyNow() {
             </h2>
             <p className="mt-4.5 max-w-[680px] text-lg max-[420px]:text-[15px] text-slate-600 leading-relaxed">
               In addition to active API and key-custody vulnerabilities, financial, telecom,
-              and embedded OEM data remains confidential for decades—making cryptographic
+              and embedded OEM data remains confidential for decades, making cryptographic
               discovery and agility urgent today.
             </p>
           </div>
@@ -573,7 +573,7 @@ export default function WhyNow() {
               </div>
               <p className="mt-4 text-[14px] sm:text-[15px] text-indigo-100/90 leading-relaxed break-words">
                 6-language AST, offline binaries, 11-service AWS custody, sandboxed PQC patches,
-                and 24/7 autonomous Red-Team proof—running privately inside your environment.
+                and 24/7 autonomous Red-Team proof, running privately inside your environment.
               </p>
             </div>
           </div>

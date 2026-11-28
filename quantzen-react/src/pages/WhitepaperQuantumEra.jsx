@@ -197,7 +197,7 @@ export default function WhitepaperQuantumEra() {
 
   const linkedinShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(PAGE_URL)}`;
   const xShare = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-    "The Quantum Era: Understanding the Future of Digital Security — Free 15-page non-technical whitepaper from QuantZen"
+    "The Quantum Era: Understanding the Future of Digital Security (Free 15-page non-technical whitepaper from QuantZen)"
   )}&url=${encodeURIComponent(PAGE_URL)}`;
 
   return (
@@ -266,7 +266,7 @@ export default function WhitepaperQuantumEra() {
               </h1>
 
               <p className="mt-4 max-w-[640px] text-[16.5px] leading-relaxed text-slate-200">
-                A free, non-technical guide to quantum computing, post-quantum cryptography, artificial intelligence and the future of digital trust. Written for citizens, executives, banking directors, educators, and policymakers—with no prior technical background required.
+                A free, non-technical guide to quantum computing, post-quantum cryptography, artificial intelligence and the future of digital trust. Written for citizens, executives, banking directors, educators, and policymakers, with no prior technical background required.
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-sky-100/90">
@@ -563,7 +563,7 @@ export default function WhitepaperQuantumEra() {
                   Every smartphone, laptop, and corporate server processes information using microscopic switches called <strong>bits</strong>, each holding either a zero or a one. Combinations of billions of those switches allow ordinary computers to run banking ledgers, spreadsheets, and video streams reliably.
                 </p>
                 <p className="mt-3">
-                  A <strong>quantum computer</strong> operates on completely different physical rules. Instead of standard switches, it stores information in <strong>quantum bits</strong>, known as <strong>qubits</strong>, built from physical systems governed by quantum mechanics. Rather than simply trying every possible answer at once—a common oversimplification—quantum algorithms arrange wave-like probabilities so wrong paths cancel out while useful answers stand out on specialised problem types.
+                  A <strong>quantum computer</strong> operates on completely different physical rules. Instead of standard switches, it stores information in <strong>quantum bits</strong>, known as <strong>qubits</strong>, built from physical systems governed by quantum mechanics. Rather than simply trying every possible answer at once (a common oversimplification), quantum algorithms arrange wave-like probabilities so wrong paths cancel out while useful answers stand out on specialised problem types.
                 </p>
                 <FigureCard caption="Figure 3. Classical computers operate on definite binary bits for everyday work, whereas quantum systems apply qubits to specialised scientific and mathematical tasks.">
                   <svg viewBox="0 0 660 220" className="w-full h-auto" role="img" aria-label="Comparison between classical computer bits and quantum computer qubits">
@@ -605,7 +605,7 @@ export default function WhitepaperQuantumEra() {
                   Why Today&rsquo;s Digital Locks May Not Be Enough
                 </h2>
                 <p>
-                  Much of the internet&rsquo;s everyday security relies on <strong>public-key cryptography</strong>,<Cite id="ref1" label="[1]" /> allowing two strangers—like your browser and a bank website—to verify identity and share a secret key over an open network. Prominent global standards such as <strong>RSA</strong> (Rivest-Shamir-Adleman) and <strong>Elliptic-Curve Cryptography (ECC)</strong> depend on mathematical puzzles that ordinary computers find extraordinarily slow to reverse. Think of a mechanical padlock designed to resist hand tools: if a fundamentally different industrial tool is developed years later, the same lock can lose its protective margin.
+                  Much of the internet&rsquo;s everyday security relies on <strong>public-key cryptography</strong>,<Cite id="ref1" label="[1]" /> allowing two strangers, like your browser and a bank website, to verify identity and share a secret key over an open network. Prominent global standards such as <strong>RSA</strong> (Rivest-Shamir-Adleman) and <strong>Elliptic-Curve Cryptography (ECC)</strong> depend on mathematical puzzles that ordinary computers find extraordinarily slow to reverse. Think of a mechanical padlock designed to resist hand tools: if a fundamentally different industrial tool is developed years later, the same lock can lose its protective margin.
                 </p>
                 <FigureCard caption="Figure 4. The three-stage risk outlook: transitioning public-key safeguards before future large-scale quantum hardware reaches maturity.">
                   <svg viewBox="0 0 660 164" className="w-full h-auto" role="img" aria-label="Three stages: Today's cryptographic protection, future quantum capability, and need for updated protection">
@@ -637,7 +637,7 @@ export default function WhitepaperQuantumEra() {
                   </svg>
                 </FigureCard>
                 <p>
-                  Established science shows that a sufficiently large, error-corrected machine—known as a <strong>cryptographically relevant quantum computer</strong>—could solve RSA and ECC puzzles efficiently.<Cite id="ref1" label="[1]" /><Cite id="ref8" label="[8]" /> <strong>Current experimental quantum hardware cannot break production banking encryption at scale</strong>, and quantum computing affects different cryptographic families differently.<Cite id="ref1" label="[1]" />
+                  Established science shows that a sufficiently large, error-corrected machine, known as a <strong>cryptographically relevant quantum computer</strong>, could solve RSA and ECC puzzles efficiently.<Cite id="ref1" label="[1]" /><Cite id="ref8" label="[8]" /> <strong>Current experimental quantum hardware cannot break production banking encryption at scale</strong>, and quantum computing affects different cryptographic families differently.<Cite id="ref1" label="[1]" />
                 </p>
                 <div className="mt-5 rounded-r-xl border-l-4 border-[#1262C5] bg-[#EAF4FC] p-4 text-[#071B35]">
                   <p className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#1262C5]">Key Takeaway</p>
@@ -691,7 +691,7 @@ export default function WhitepaperQuantumEra() {
                   </svg>
                 </FigureCard>
                 <p>
-                  No invented date predicts when a quantum attack will occur.<Cite id="ref8" label="[8]" /> However, long-confidentiality assets—<strong>medical records, government information, intellectual property, long-term financial archives, and personal identity records</strong>—warrant priority protection today.
+                  No invented date predicts when a quantum attack will occur.<Cite id="ref8" label="[8]" /> However, long-confidentiality assets (<strong>medical records, government information, intellectual property, long-term financial archives, and personal identity records</strong>) warrant priority protection today.
                 </p>
               </section>
 
@@ -704,7 +704,7 @@ export default function WhitepaperQuantumEra() {
                   What Is Post-Quantum Cryptography?
                 </h2>
                 <p>
-                  <strong>Post-quantum cryptography (PQC)</strong> involves mathematical methods designed to resist known attacks from both conventional and quantum computers.<Cite id="ref1" label="[1]" /> Like upgrading a sturdy door lock to a reinforced modern lock built against a wider range of tools, PQC operates cleanly as software on ordinary laptops, smartphones, and servers—organisations do <strong>not</strong> need to purchase quantum computers.<Cite id="ref1" label="[1]" />
+                  <strong>Post-quantum cryptography (PQC)</strong> involves mathematical methods designed to resist known attacks from both conventional and quantum computers.<Cite id="ref1" label="[1]" /> Like upgrading a sturdy door lock to a reinforced modern lock built against a wider range of tools, PQC operates cleanly as software on ordinary laptops, smartphones, and servers; organisations do <strong>not</strong> need to purchase quantum computers.<Cite id="ref1" label="[1]" />
                 </p>
                 <FigureCard caption="Figure 6. Comparing traditional public-key locks with post-quantum cryptography: both operate on conventional hardware, while PQC adds resilience against known quantum algorithms.">
                   <svg viewBox="0 0 660 198" className="w-full h-auto" role="img" aria-label="Comparison between traditional public-key cryptography and post-quantum cryptography">
@@ -764,7 +764,7 @@ export default function WhitepaperQuantumEra() {
                   </svg>
                 </FigureCard>
                 <p>
-                  Alongside NIST IR 8547 transition guidance<Cite id="ref6" label="[6]" /> and NCCoE implementation guides,<Cite id="ref7" label="[7]" /> the <strong>UK National Cyber Security Centre (NCSC)</strong> published illustrative planning milestones in March 2025 targeting discovery and planning by <strong>2028</strong>, priority upgrades by <strong>2031</strong>, and full completion by <strong>2035</strong>—explicitly framed as UK guidance rather than universal deadlines or quantum-attack forecasts.<Cite id="ref9" label="[9]" /> Globally, CISA,<Cite id="ref8" label="[8]" /> ENISA,<Cite id="ref10" label="[10]" /> and ITU<Cite id="ref11" label="[11]" /> coordinate readiness, while India&rsquo;s <strong>National Quantum Mission</strong> commits &#8377;6,003.65 crore (2023 to 2031) toward quantum science and communications.<Cite id="ref12" label="[12]" /> <em>(Public references do not imply endorsement of QuantZen.)</em>
+                  Alongside NIST IR 8547 transition guidance<Cite id="ref6" label="[6]" /> and NCCoE implementation guides,<Cite id="ref7" label="[7]" /> the <strong>UK National Cyber Security Centre (NCSC)</strong> published illustrative planning milestones in March 2025 targeting discovery and planning by <strong>2028</strong>, priority upgrades by <strong>2031</strong>, and full completion by <strong>2035</strong>, explicitly framed as UK guidance rather than universal deadlines or quantum-attack forecasts.<Cite id="ref9" label="[9]" /> Globally, CISA,<Cite id="ref8" label="[8]" /> ENISA,<Cite id="ref10" label="[10]" /> and ITU<Cite id="ref11" label="[11]" /> coordinate readiness, while India&rsquo;s <strong>National Quantum Mission</strong> commits &#8377;6,003.65 crore (2023 to 2031) toward quantum science and communications.<Cite id="ref12" label="[12]" /> <em>(Public references do not imply endorsement of QuantZen.)</em>
                 </p>
               </section>
 
@@ -799,7 +799,7 @@ export default function WhitepaperQuantumEra() {
                   You Cannot Protect What You Cannot See
                 </h2>
                 <p>
-                  Before upgrading locks across a large office building, an operations manager must count every door and inspect each lock. In digital systems, <strong>cryptographic discovery</strong> creates a <strong>Cryptographic Bill of Materials (CBOM)</strong><Cite id="ref13" label="[13]" />—a structured inventory revealing where cryptography runs, which algorithms exist, which services depend on them, what requires investigation, and where priorities sit.<Cite id="ref7" label="[7]" /><Cite id="ref8" label="[8]" />
+                  Before upgrading locks across a large office building, an operations manager must count every door and inspect each lock. In digital systems, <strong>cryptographic discovery</strong> creates a <strong>Cryptographic Bill of Materials (CBOM)</strong><Cite id="ref13" label="[13]" />: a structured inventory revealing where cryptography runs, which algorithms exist, which services depend on them, what requires investigation, and where priorities sit.<Cite id="ref7" label="[7]" /><Cite id="ref8" label="[8]" />
                 </p>
                 <FigureCard caption="Figure 8. Cryptographic Discovery and CBOM Pipeline feeding crypto-agility across modern organisations.">
                   <svg viewBox="0 0 658 108" className="w-full h-auto" role="img" aria-label="Five-stage pipeline: Discover, Inventory CBOM, Assess, Prioritise, Modernise">
@@ -843,7 +843,7 @@ export default function WhitepaperQuantumEra() {
                   How AI Can Help Protect the Digital World
                 </h2>
                 <p>
-                  Modern environments generate far more security logs and updates than teams can sort manually. While ordinary AI answers single prompts, <strong>Agentic AI</strong> pursues defined goals across coordinated steps—using approved diagnostic tools, evaluating intermediate results, and proposing structured next checks.
+                  Modern environments generate far more security logs and updates than teams can sort manually. While ordinary AI answers single prompts, <strong>Agentic AI</strong> pursues defined goals across coordinated steps, using approved diagnostic tools, evaluating intermediate results, and proposing structured next checks.
                 </p>
                 <FigureCard caption="Figure 9. Agentic AI Security Workflow governed by human authorisation, controls and accountability.">
                   <svg viewBox="0 0 658 144" className="w-full h-auto" role="img" aria-label="Discover, Analyse, Recommend, Verify workflow beneath a human oversight and accountability layer">
@@ -936,7 +936,7 @@ export default function WhitepaperQuantumEra() {
                 </div>
               </section>
 
-              {/* Chapter 13 — Dedicated QuantZen Page */}
+              {/* Chapter 13: Dedicated QuantZen Page */}
               <section id="chapter-13" className="scroll-mt-24">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1262C5] mb-1">
                   Chapter 13 &middot; Platform Overview
@@ -1045,7 +1045,7 @@ export default function WhitepaperQuantumEra() {
 
                 <div className="mt-7 rounded-xl border border-[#DCE6F2] bg-[#F8FBFF] p-5 text-[13.5px] leading-relaxed text-[#243247]">
                   <p>
-                    <strong>Publication:</strong> QuantZen Knowledge Series &mdash; Whitepaper 001: <em>The Quantum Era: Understanding the Future of Digital Security</em> (November 2026 Edition) &middot; Authored &amp; Reviewed by <strong>QuantNexus Technology Private Limited Research Team</strong> &middot; <a href="https://www.quantzenpqc.com/" className="text-[#1262C5] underline">www.quantzenpqc.com</a>
+                    <strong>Publication:</strong> QuantZen Knowledge Series · Whitepaper 001: <em>The Quantum Era: Understanding the Future of Digital Security</em> (November 2026 Edition) &middot; Authored &amp; Reviewed by <strong>QuantNexus Technology Private Limited Research Team</strong> &middot; <a href="https://www.quantzenpqc.com/" className="text-[#1262C5] underline">www.quantzenpqc.com</a>
                   </p>
                   <p className="mt-2 text-[#52647D]">
                     <strong>Educational Disclaimer:</strong> This whitepaper is provided for general educational purposes. It does not constitute legal, regulatory or organisation-specific security advice. Technology standards and security recommendations may evolve over time.

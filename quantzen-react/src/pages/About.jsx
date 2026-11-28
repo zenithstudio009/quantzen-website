@@ -20,7 +20,7 @@ const valueMissionCards = [
   },
   {
     title: "Private-Perimeter Operations",
-    body: "Operates locally within client-controlled environments—including offline, air-gapped banking setups and isolated OEM build pipelines—without requiring rip-and-replace of existing systems.",
+    body: "Operates locally within client-controlled environments, including offline, air-gapped banking setups and isolated OEM build pipelines, without requiring rip-and-replace of existing systems.",
   },
 ];
 

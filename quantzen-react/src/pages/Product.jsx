@@ -37,7 +37,7 @@ const builtSubsystems = [
     num: "04",
     status: "Built & Tested",
     title: "AWS 11-Service Read-Only Cloud Discovery",
-    body: "Audits KMS, ACM, ACM-PCA, CloudHSM, EC2/EBS, ELB/ALB, IAM, S3, RDS, Lambda, and Secrets Manager metadata strictly read-only—never calling get_secret_value—plus EBS/EC2 PQC simulation.",
+    body: "Audits KMS, ACM, ACM-PCA, CloudHSM, EC2/EBS, ELB/ALB, IAM, S3, RDS, Lambda, and Secrets Manager metadata strictly read-only (never calling get_secret_value), plus EBS/EC2 PQC simulation.",
   },
   {
     num: "05",
@@ -69,7 +69,7 @@ const roadmapExtensions = [
   {
     tag: "Partner-Triggered Extension",
     title: "Device Route v1 (Constrained Firmware Sizing)",
-    body: "RTOS and ELF RAM, flash, DTLS, and 128-byte IEEE 802.15.4 MTU sizing for ARM Cortex-M and RISC-V targets mapped to partner PQC libraries, plus NIST SP 800-90B entropy validation—scoped only alongside active OEM pilots.",
+    body: "RTOS and ELF RAM, flash, DTLS, and 128-byte IEEE 802.15.4 MTU sizing for ARM Cortex-M and RISC-V targets mapped to partner PQC libraries, plus NIST SP 800-90B entropy validation, scoped only alongside active OEM pilots.",
   },
   {
     tag: "Advisory Lifecycle",
