@@ -81,6 +81,31 @@ function getSourceFilesForRoute(routePath) {
   return [];
 }
 
+let shallowRootsCache = null;
+
+function getShallowRootCommits() {
+  if (shallowRootsCache) return shallowRootsCache;
+  shallowRootsCache = new Set();
+  try {
+    const gitCommonDir = execFileSync(
+      "git",
+      ["rev-parse", "--git-common-dir"],
+      { cwd: rootDir, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    const shallowPath = path.resolve(rootDir, gitCommonDir, "shallow");
+    if (fs.existsSync(shallowPath)) {
+      const lines = fs.readFileSync(shallowPath, "utf-8").split(/\r?\n/);
+      for (const line of lines) {
+        const hash = line.trim();
+        if (hash) shallowRootsCache.add(hash);
+      }
+    }
+  } catch {
+    // Not a git worktree or shallow check unavailable
+  }
+  return shallowRootsCache;
+}
+
 function getGenuineGitDate(files) {
   if (!files.length) return null;
   const key = files.join("|");
@@ -90,11 +115,16 @@ function getGenuineGitDate(files) {
   try {
     const out = execFileSync(
       "git",
-      ["log", "-1", "--format=%cs", "--", ...files],
+      ["log", "-1", "--format=%H %cs", "--", ...files],
       { cwd: rootDir, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }
     ).trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) {
-      resolved = out;
+    const match = out.match(/^([0-9a-f]{7,40})\s+(\d{4}-\d{2}-\d{2})$/);
+    if (match) {
+      const [, commitHash, commitDate] = match;
+      // Ignore shallow-clone graft boundary commits so untouched files do not get the CI graft date
+      if (!getShallowRootCommits().has(commitHash)) {
+        resolved = commitDate;
+      }
     }
   } catch {
     resolved = null;
