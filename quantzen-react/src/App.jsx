@@ -12,7 +12,9 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import WhyNow from "./pages/Whynow";
 import NotFound from "./pages/NotFound";
+import WhitepapersHub from "./pages/WhitepapersHub";
 import WhitepaperQuantumEra from "./pages/WhitepaperQuantumEra";
+import WhitepaperIotCbom from "./pages/WhitepaperIotCbom";
 
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfUse = lazy(() => import("./pages/TermsOfUse"));
@@ -82,7 +84,12 @@ export default function App() {
           <Route path="/tools/cbom-explorer" element={<CbomExplorerTool />} />
           <Route path="/tools/nist-pqc-reference" element={<NistReferenceTool />} />
 
-          {/* Whitepapers */}
+          {/* Whitepapers Hub & Published Whitepapers */}
+          <Route path="/resources/whitepapers" element={<WhitepapersHub />} />
+          <Route
+            path="/resources/whitepapers/why-iot-manufacturers-need-cryptographic-bill-of-materials"
+            element={<WhitepaperIotCbom />}
+          />
           <Route
             path="/resources/whitepapers/understanding-post-quantum-cryptography"
             element={<WhitepaperQuantumEra />}

@@ -76,6 +76,8 @@ export const TRANSLATIONS = {
     },
     hero: {
       paperCta: "QuantNexus & QuantZen™ Cybersecurity Paper",
+      knowledgeHubCta: "Resource Knowledge Hub",
+      whitepapersCta: "Published Whitepapers",
       patentBadge: "Indian Patent App. No.: 202641078837 · Patent Pending",
       headlineLead: "The Autonomous Agentic AI Platform for",
       headlineHighlight: "Post-Quantum Cybersecurity.",
@@ -193,6 +195,8 @@ export const TRANSLATIONS = {
     },
     hero: {
       paperCta: "Documento de Ciberseguridad QuantNexus y QuantZen™",
+      knowledgeHubCta: "Centro de Conocimiento",
+      whitepapersCta: "Whitepapers Publicados",
       patentBadge: "Solicitud de Patente India N.º: 202641078837 · Pendiente",
       headlineLead: "La Plataforma de IA Agéntica Autónoma para",
       headlineHighlight: "Ciberseguridad Post-Cuántica.",
@@ -310,6 +314,8 @@ export const TRANSLATIONS = {
     },
     hero: {
       paperCta: "Paper sulla Cybersecurity QuantNexus & QuantZen™",
+      knowledgeHubCta: "Knowledge Hub Risorse",
+      whitepapersCta: "Whitepaper Pubblicati",
       patentBadge: "Domanda di Brevetto India N.: 202641078837 · In Corso",
       headlineLead: "La Piattaforma AI Agentica Autonoma per la",
       headlineHighlight: "Cybersecurity Post-Quantistica.",
@@ -427,6 +433,8 @@ export const TRANSLATIONS = {
     },
     hero: {
       paperCta: "Paper de Cibersegurança QuantNexus & QuantZen™",
+      knowledgeHubCta: "Hub de Conhecimento",
+      whitepapersCta: "Whitepapers Publicados",
       patentBadge: "Pedido de Patente Índia Nº: 202641078837 · Pendente",
       headlineLead: "A Plataforma de IA Agêntica Autônoma para",
       headlineHighlight: "Cibersegurança Pós-Quântica.",
@@ -544,6 +552,8 @@ export const TRANSLATIONS = {
     },
     hero: {
       paperCta: "Livre Blanc Cybersécurité QuantNexus & QuantZen™",
+      knowledgeHubCta: "Hub de Connaissances",
+      whitepapersCta: "Livres Blancs Publiés",
       patentBadge: "Demande de Brevet Inde N° : 202641078837 · En Cours",
       headlineLead: "La Plateforme d'IA Agentique Autonome pour la",
       headlineHighlight: "Cybersécurité Post-Quantique.",
@@ -661,6 +671,8 @@ export const TRANSLATIONS = {
     },
     hero: {
       paperCta: "QuantNexus & QuantZen™ Cybersicherheits-Whitepaper",
+      knowledgeHubCta: "Wissens-Hub",
+      whitepapersCta: "Veröffentlichte Whitepaper",
       patentBadge: "Indische Patentanmeldung Nr.: 202641078837 · Anhängig",
       headlineLead: "Die Autonome Agentic-AI-Plattform für",
       headlineHighlight: "Post-Quanten-Cybersicherheit.",
@@ -778,6 +790,8 @@ export const TRANSLATIONS = {
     },
     hero: {
       paperCta: "QuantNexus & QuantZen™ サイバーセキュリティ論文",
+      knowledgeHubCta: "ナレッジハブ",
+      whitepapersCta: "公開ホワイトペーパー",
       patentBadge: "インド特許出願番号: 202641078837 · 出願中",
       headlineLead: "耐量子サイバーセキュリティのための",
       headlineHighlight: "自律型 Agentic AI プラットフォーム。",
@@ -895,6 +909,8 @@ export const TRANSLATIONS = {
     },
     hero: {
       paperCta: "QuantNexus & QuantZen™ 사이버보안 백서",
+      knowledgeHubCta: "리소스 지식 허브",
+      whitepapersCta: "발간 백서",
       patentBadge: "인도 특허 출원 번호: 202641078837 · 출원 중",
       headlineLead: "양자 내성 사이버보안을 위한",
       headlineHighlight: "자율형 Agentic AI 플랫폼.",

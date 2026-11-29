@@ -9,6 +9,7 @@ import {
   Share2,
   Check,
   ArrowRight,
+  ArrowLeft,
   ShieldCheck,
 } from "lucide-react";
 import PageMeta from "../components/PageMeta";
@@ -219,8 +220,8 @@ export default function WhitepaperQuantumEra() {
         dateModified="2026-11-28"
         headline="THE QUANTUM ERA: Understanding the Future of Digital Security"
         breadcrumbs={[
-          { name: "Resources", path: "/knowledge" },
-          { name: "Whitepapers · The Quantum Era", path: "/resources/whitepapers/understanding-post-quantum-cryptography" },
+          { name: "Published Whitepapers", path: "/resources/whitepapers" },
+          { name: "Whitepaper 001 · The Quantum Era", path: "/resources/whitepapers/understanding-post-quantum-cryptography" },
         ]}
       />
 
@@ -233,7 +234,7 @@ export default function WhitepaperQuantumEra() {
           >
             <Link to="/" className="hover:text-white no-underline">Home</Link>
             <span>/</span>
-            <Link to="/knowledge" className="hover:text-white no-underline">Resources</Link>
+            <Link to="/resources/whitepapers" className="hover:text-white no-underline">Published Whitepapers</Link>
             <span>/</span>
             <span className="text-[#13BCE5]">Whitepaper 001: The Quantum Era</span>
           </nav>
@@ -366,6 +367,13 @@ export default function WhitepaperQuantumEra() {
             {/* Left Sidebar TOC + Social Sharing */}
             <aside className="lg:col-span-4">
               <div className="lg:sticky lg:top-[92px] space-y-6">
+                <Link
+                  to="/resources/whitepapers"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#DCE6F2] bg-[#F8FBFF] hover:border-[#1262C5] px-4 py-2 text-[13px] font-semibold text-[#071B35] no-underline transition-colors"
+                >
+                  <ArrowLeft size={14} className="text-[#1262C5]" />
+                  All Published Whitepapers
+                </Link>
                 <div className="rounded-2xl border border-[#DCE6F2] bg-[#F8FBFF] p-5">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1262C5] mb-3">
                     Table of Contents
@@ -1066,6 +1074,12 @@ export default function WhitepaperQuantumEra() {
                     Related Educational Resources &amp; Interactive Tools
                   </p>
                   <div className="flex flex-wrap gap-2.5">
+                    <Link to="/resources/whitepapers" className="rounded-lg border border-sky-200 bg-white px-3.5 py-2 text-[13px] font-semibold text-[#071B35] hover:border-[#1262C5] no-underline">
+                      All Published Whitepapers &rarr;
+                    </Link>
+                    <Link to="/resources/whitepapers/why-iot-manufacturers-need-cryptographic-bill-of-materials" className="rounded-lg border border-sky-200 bg-white px-3.5 py-2 text-[13px] font-semibold text-[#071B35] hover:border-[#1262C5] no-underline">
+                      Whitepaper 002: Why IoT Manufacturers Need a CBOM &rarr;
+                    </Link>
                     <Link to="/knowledge/what-is-post-quantum-cryptography" className="rounded-lg border border-sky-200 bg-white px-3.5 py-2 text-[13px] font-semibold text-[#071B35] hover:border-[#1262C5] no-underline">
                       What Is Post-Quantum Cryptography? &rarr;
                     </Link>

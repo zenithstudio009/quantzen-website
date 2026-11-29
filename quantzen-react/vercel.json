@@ -36,6 +36,15 @@
           "value": "<https://www.quantzenpqc.com/resources/whitepapers/understanding-post-quantum-cryptography>; rel=\"canonical\""
         }
       ]
+    },
+    {
+      "source": "/QuantZen_Whitepaper_002_IoT_CBOM.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.quantzenpqc.com/resources/whitepapers/why-iot-manufacturers-need-cryptographic-bill-of-materials>; rel=\"canonical\""
+        }
+      ]
     }
   ]
 }

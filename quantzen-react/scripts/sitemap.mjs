@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { ROUTE_META, SITE_CONFIG } from "../src/seo/routeMeta.js";
 import { KNOWLEDGE_ARTICLES } from "../src/data/knowledgeData.js";
+import { WHITEPAPERS } from "../src/data/whitepapersData.js";
 import { buildCanonicalUrl } from "../src/seo/schema.js";
 import { parseIsoDate } from "../src/seo/dateUtils.js";
 
@@ -38,8 +39,17 @@ const ROUTE_SOURCE_FILES = {
     "src/pages/NistReferenceTool.jsx",
     "src/data/pqcReferenceData.js",
   ],
+  "/resources/whitepapers": [
+    "src/pages/WhitepapersHub.jsx",
+    "src/data/whitepapersData.js",
+  ],
+  "/resources/whitepapers/why-iot-manufacturers-need-cryptographic-bill-of-materials": [
+    "src/pages/WhitepaperIotCbom.jsx",
+    "src/data/whitepapersData.js",
+  ],
   "/resources/whitepapers/understanding-post-quantum-cryptography": [
     "src/pages/WhitepaperQuantumEra.jsx",
+    "src/data/whitepapersData.js",
   ],
   "/knowledge": ["src/pages/KnowledgeHub.jsx", "src/data/knowledgeData.js"],
   "/privacypolicy": ["src/pages/PrivacyPolicy.jsx"],
@@ -77,6 +87,12 @@ function getSourceFilesForRoute(routePath) {
   }
   if (routePath.startsWith("/knowledge/")) {
     return ["src/pages/KnowledgeArticle.jsx", "src/data/knowledgeData.js"];
+  }
+  if (routePath.startsWith("/resources/whitepapers/")) {
+    const wp = WHITEPAPERS.find((w) => normalizeRoutePath(w.path) === routePath);
+    return wp?.sourceFile
+      ? [wp.sourceFile, "src/data/whitepapersData.js"]
+      : ["src/data/whitepapersData.js"];
   }
   return [];
 }
@@ -185,6 +201,31 @@ function buildArticleMetaFromData(article) {
   };
 }
 
+function buildWhitepaperMetaFromData(wp) {
+  const pathStr = normalizeRoutePath(wp.path || `/resources/whitepapers/${wp.slug}`);
+  const pubIso = parseIsoDate(wp.publishedAt);
+  const modIso = parseIsoDate(wp.updatedAt) || pubIso;
+
+  return {
+    path: pathStr,
+    title: wp.seoTitle || `${wp.title} | QuantZen`,
+    exactTitle: true,
+    description: wp.seoDescription || wp.summary,
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    ...(pubIso ? { datePublished: pubIso } : {}),
+    ...(modIso ? { dateModified: modIso } : {}),
+    headline: wp.headline || wp.title,
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      { name: `Whitepaper ${wp.number} · ${wp.shortTitle || wp.title}`, path: pathStr },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  };
+}
+
 function isExcludedRoute(route) {
   if (!route || !route.path) return true;
   if (route.noindex || route.private || route.excludeFromSitemap) return true;
@@ -235,6 +276,31 @@ export function getIndexableRoutes() {
       });
     } else {
       baseByPath.set(clean, articleMeta);
+    }
+  }
+
+  for (const wp of WHITEPAPERS) {
+    const clean = normalizeRoutePath(wp.path || `/resources/whitepapers/${wp.slug}`);
+    const isDraftOrPrivate =
+      wp.private ||
+      wp.noindex ||
+      /draft|private|hidden|unpublished/i.test(String(wp.status || ""));
+
+    if (isDraftOrPrivate) {
+      baseByPath.delete(clean);
+      continue;
+    }
+
+    const wpMeta = buildWhitepaperMetaFromData(wp);
+    if (baseByPath.has(clean)) {
+      const existing = baseByPath.get(clean);
+      baseByPath.set(clean, {
+        ...existing,
+        ...(wpMeta.datePublished ? { datePublished: wpMeta.datePublished } : {}),
+        ...(wpMeta.dateModified ? { dateModified: wpMeta.dateModified } : {}),
+      });
+    } else {
+      baseByPath.set(clean, wpMeta);
     }
   }
 

@@ -92,9 +92,9 @@ function buildMenuGroups(nav) {
           heading: nav.colKnowledge,
           items: [
             {
-              to: "/resources/whitepapers/understanding-post-quantum-cryptography",
-              title: it.whitepaperTitle || "Whitepapers · The Quantum Era",
-              desc: it.whitepaperDesc || "15-page non-technical guide to PQC, AI & digital trust",
+              to: "/resources/whitepapers",
+              title: it.whitepaperTitle || "Published Whitepapers",
+              desc: it.whitepaperDesc || "Open-access 15-page guides on PQC, IoT CBOM & compliance",
               icon: BookOpen,
             },
             { to: "/knowledge", title: it.knowledgeTitle, desc: it.knowledgeDesc, icon: BookOpen },

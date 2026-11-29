@@ -303,7 +303,41 @@ export const ROUTE_META = [
     priority: "0.85",
     changefreq: "monthly",
   },
-  // Whitepapers
+  // Whitepapers Hub & Published Whitepapers
+  {
+    path: "/resources/whitepapers",
+    title: "Published Whitepapers on PQC, CBOM & IoT Security | QuantZen",
+    exactTitle: true,
+    description:
+      "Browse QuantZen's published whitepapers on Post-Quantum Cryptography, CycloneDX CBOM for IoT manufacturers, EU CRA compliance, and enterprise quantum readiness.",
+    schemaType: "WebPage",
+    breadcrumbs: [{ name: "Published Whitepapers", path: "/resources/whitepapers" }],
+    priority: "0.95",
+    changefreq: "weekly",
+  },
+  {
+    path: "/resources/whitepapers/why-iot-manufacturers-need-cryptographic-bill-of-materials",
+    title: "Why IoT Manufacturers Need a Cryptographic Bill of Materials | QuantZen",
+    exactTitle: true,
+    description:
+      "Whitepaper 002: Why IoT and embedded OEMs need a CycloneDX Cryptographic Bill of Materials (CBOM) for firmware visibility, EU CRA compliance, buffer agility, and PQC readiness.",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-11-29",
+    dateModified: "2026-11-29",
+    headline:
+      "WHY IoT MANUFACTURERS NEED A CRYPTOGRAPHIC BILL OF MATERIALS: Visibility, Compliance, and Post-Quantum Readiness Across Connected Hardware Fleets",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 002 · IoT CBOM",
+        path: "/resources/whitepapers/why-iot-manufacturers-need-cryptographic-bill-of-materials",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
   {
     path: "/resources/whitepapers/understanding-post-quantum-cryptography",
     title: "Post-Quantum Cryptography Explained: The Quantum Era | QuantZen",
@@ -317,8 +351,8 @@ export const ROUTE_META = [
     dateModified: "2026-11-28",
     headline: "THE QUANTUM ERA: Understanding the Future of Digital Security",
     breadcrumbs: [
-      { name: "Resources", path: "/knowledge" },
-      { name: "Whitepapers · The Quantum Era", path: "/resources/whitepapers/understanding-post-quantum-cryptography" },
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      { name: "Whitepaper 001 · The Quantum Era", path: "/resources/whitepapers/understanding-post-quantum-cryptography" },
     ],
     priority: "0.95",
     changefreq: "monthly",

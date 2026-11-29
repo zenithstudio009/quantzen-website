@@ -17,7 +17,7 @@ export const FOOTER_I18N = {
       { label: "Use Cases", to: "/use-cases" },
     ],
     knowledge: [
-      { label: "Whitepaper: The Quantum Era", to: "/resources/whitepapers/understanding-post-quantum-cryptography" },
+      { label: "Published Whitepapers", to: "/resources/whitepapers" },
       { label: "PQC Knowledge Hub", to: "/knowledge" },
       { label: "Free PQC & CBOM Tools", to: "/tools" },
       { label: "Readiness Assessment", to: "/tools/quantum-readiness-assessment" },
@@ -63,7 +63,7 @@ export const FOOTER_I18N = {
       { label: "Casos de Uso", to: "/use-cases" },
     ],
     knowledge: [
-      { label: "Whitepaper: La Era Cuántica", to: "/resources/whitepapers/understanding-post-quantum-cryptography" },
+      { label: "Whitepapers Publicados", to: "/resources/whitepapers" },
       { label: "Centro de Conocimiento", to: "/knowledge" },
       { label: "Herramientas PQC y CBOM", to: "/tools" },
       { label: "Evaluación de Preparación", to: "/tools/quantum-readiness-assessment" },
@@ -109,7 +109,7 @@ export const FOOTER_I18N = {
       { label: "Casi d'Uso", to: "/use-cases" },
     ],
     knowledge: [
-      { label: "Whitepaper: L'Era Quantistica", to: "/resources/whitepapers/understanding-post-quantum-cryptography" },
+      { label: "Whitepaper Pubblicati", to: "/resources/whitepapers" },
       { label: "Knowledge Hub PQC", to: "/knowledge" },
       { label: "Strumenti PQC e CBOM", to: "/tools" },
       { label: "Valutazione Prontezza", to: "/tools/quantum-readiness-assessment" },
@@ -155,7 +155,7 @@ export const FOOTER_I18N = {
       { label: "Casos de Uso", to: "/use-cases" },
     ],
     knowledge: [
-      { label: "Whitepaper: A Era Quântica", to: "/resources/whitepapers/understanding-post-quantum-cryptography" },
+      { label: "Whitepapers Publicados", to: "/resources/whitepapers" },
       { label: "Hub de Conhecimento", to: "/knowledge" },
       { label: "Ferramentas PQC e CBOM", to: "/tools" },
       { label: "Avaliação de Prontidão", to: "/tools/quantum-readiness-assessment" },
@@ -201,7 +201,7 @@ export const FOOTER_I18N = {
       { label: "Cas d'Usage", to: "/use-cases" },
     ],
     knowledge: [
-      { label: "Livre Blanc : L'Ère Quantique", to: "/resources/whitepapers/understanding-post-quantum-cryptography" },
+      { label: "Livres Blancs Publiés", to: "/resources/whitepapers" },
       { label: "Hub de Connaissances PQC", to: "/knowledge" },
       { label: "Outils PQC et CBOM", to: "/tools" },
       { label: "Évaluation de Maturité", to: "/tools/quantum-readiness-assessment" },
@@ -247,7 +247,7 @@ export const FOOTER_I18N = {
       { label: "Anwendungsfälle", to: "/use-cases" },
     ],
     knowledge: [
-      { label: "Whitepaper: Quanten-Ära", to: "/resources/whitepapers/understanding-post-quantum-cryptography" },
+      { label: "Veröffentlichte Whitepaper", to: "/resources/whitepapers" },
       { label: "PQC Knowledge Hub", to: "/knowledge" },
       { label: "Kostenlose PQC-Tools", to: "/tools" },
       { label: "Readiness-Assessment", to: "/tools/quantum-readiness-assessment" },
@@ -293,7 +293,7 @@ export const FOOTER_I18N = {
       { label: "ユースケース", to: "/use-cases" },
     ],
     knowledge: [
-      { label: "ホワイトペーパー", to: "/resources/whitepapers/understanding-post-quantum-cryptography" },
+      { label: "公開ホワイトペーパー", to: "/resources/whitepapers" },
       { label: "PQC ナレッジハブ", to: "/knowledge" },
       { label: "無償 PQC・CBOM ツール", to: "/tools" },
       { label: "耐量子準備度診断", to: "/tools/quantum-readiness-assessment" },
@@ -339,7 +339,7 @@ export const FOOTER_I18N = {
       { label: "적용 사례", to: "/use-cases" },
     ],
     knowledge: [
-      { label: "백서: 양자 시대 보안", to: "/resources/whitepapers/understanding-post-quantum-cryptography" },
+      { label: "발간 백서", to: "/resources/whitepapers" },
       { label: "PQC 지식 허브", to: "/knowledge" },
       { label: "무료 PQC · CBOM 도구", to: "/tools" },
       { label: "양자 준비도 평가", to: "/tools/quantum-readiness-assessment" },

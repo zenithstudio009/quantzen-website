@@ -32,10 +32,10 @@ export default function KnowledgeHub() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
-                to="/resources/whitepapers/understanding-post-quantum-cryptography"
+                to="/resources/whitepapers"
                 className="rounded-lg bg-[#13BCE5] px-5 py-2.5 text-sm font-semibold text-[#071B35] no-underline hover:bg-sky-300"
               >
-                Read Whitepaper 001: The Quantum Era →
+                Browse Published Whitepapers →
               </Link>
               <a
                 href="/QuantNexus_QuantZen_Cybersecurity_Paper_v1.0.pdf"

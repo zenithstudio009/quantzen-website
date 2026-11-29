@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, FileText } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, FileText } from "lucide-react";
 import { QuantZenMark } from "./QuantZenMark";
 import FooterSecurityGraphic from "./FooterSecurityGraphic";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -69,15 +69,23 @@ export default function AnimatedHero() {
       />
 
       <div className="relative mx-auto max-w-[1220px] px-4 sm:px-8 pt-3.5 sm:pt-8 pb-6">
-        {/* Top-Right Resource Hub / Paper CTA */}
-        <div className="flex justify-end mb-3 sm:mb-5">
+        {/* Top-Right Separate Resource Knowledge Hub & Published Whitepapers Pill Buttons */}
+        <div className="flex flex-wrap justify-start sm:justify-end items-center gap-2 sm:gap-2.5 mb-3 sm:mb-5">
           <Link
             to="/knowledge"
-            className="inline-flex items-center gap-2 rounded-full border border-indigo-200/90 bg-white/95 hover:border-indigo-500 hover:bg-indigo-50/70 px-3.5 sm:px-4 py-1.5 sm:py-2 text-[12px] sm:text-[12.5px] font-semibold text-indigo-700 no-underline shadow-[0_4px_14px_rgba(79,70,229,0.08)] transition-all hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-indigo-200/90 bg-white/95 hover:border-indigo-500 hover:bg-indigo-50/70 px-3 sm:px-4 py-1.5 sm:py-2 text-[11.5px] sm:text-[12.5px] font-semibold text-indigo-700 no-underline shadow-[0_4px_14px_rgba(79,70,229,0.08)] transition-all hover:-translate-y-0.5"
           >
-            <FileText size={14} className="text-indigo-600 shrink-0" />
-            <span>{h.paperCta}</span>
-            <ArrowRight size={14} className="text-indigo-500 shrink-0" />
+            <BookOpen size={14} className="text-indigo-600 shrink-0" />
+            <span>{h.knowledgeHubCta || "Resource Knowledge Hub"}</span>
+            <ArrowRight size={13} className="text-indigo-500 shrink-0" />
+          </Link>
+          <Link
+            to="/resources/whitepapers"
+            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-sky-300/90 bg-gradient-to-r from-indigo-50/90 to-sky-50/90 hover:border-indigo-500 hover:from-indigo-100/80 hover:to-sky-100/80 px-3 sm:px-4 py-1.5 sm:py-2 text-[11.5px] sm:text-[12.5px] font-semibold text-[#071B35] no-underline shadow-[0_4px_14px_rgba(14,165,233,0.12)] transition-all hover:-translate-y-0.5"
+          >
+            <FileText size={14} className="text-[#1262C5] shrink-0" />
+            <span>{h.whitepapersCta || "Published Whitepapers"}</span>
+            <ArrowRight size={13} className="text-[#1262C5] shrink-0" />
           </Link>
         </div>
 
