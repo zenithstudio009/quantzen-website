@@ -91,7 +91,7 @@ export const TRANSLATIONS = {
       floatBottom: "Zero Code Exfiltration · Private Perimeter",
     },
     footer: {
-      desc: "Autonomous Agentic AI and Post-Quantum Cryptography (PQC) platform designed to help banks, fintechs, telecom operators, semiconductor manufacturers, and critical infrastructure providers discover cryptographic vulnerabilities, automate security assessments, and transition towards quantum-safe security without replacing their existing infrastructure.",
+      desc: "Autonomous Agentic AI and Post-Quantum Cryptography (PQC) platform designed to help banks, fintechs, telecom operators, semiconductor manufacturers and critical infrastructure providers discover cryptographic vulnerabilities, automate security assessments, and transition towards quantum-safe security without replacing their existing infrastructure.",
       patentLine: "Indian Patent Application No.: 202641078837 | Patent Pending",
       headings: {
         platform: "Platform",
