@@ -28,6 +28,45 @@ const CONNECTOR_QUEUE = [
   "06 OEM / Chips",
 ];
 
+const MOBILE_STATIC_STATES = [
+  {
+    step: "01 · PromptReceived",
+    detail: "Parse natural-language prompt and lock scope inside your private perimeter.",
+  },
+  {
+    step: "02 · PlanGenerated",
+    detail: "Build a context-chained discovery plan and queue connectors (Step 1 to 6) in dependency order.",
+  },
+  {
+    step: "03 · AwaitingStepApproval",
+    detail: "Pause at each connector for strict human approval, skip, or fallback handling.",
+  },
+  {
+    step: "Branches A & B · CredentialPrompt / StepSkipped",
+    detail: "If unconfigured, link Fernet vault credentials or attach an offline ELF/config, or skip non-blocking with audit logging.",
+  },
+  {
+    step: "04 · StepRunning",
+    detail: "Execute the approved read-only scanner using upstream endpoints, ARNs, and keys with zero secret reads.",
+  },
+  {
+    step: "05 · ContextMerged (Loop Step 1 to 6)",
+    detail: "Stream non-blocking Critical alerts, append SHA-256 digest, and loop back to State 03 until the final step completes.",
+  },
+  {
+    step: "06 · ArtifactsSigned",
+    detail: "Deliver 4 signed artifacts: CycloneDX 1.6 CBOM, Qiskit Risk Report, SHA-256 Audit Receipt, and Remediation Plan.",
+  },
+  {
+    step: "07 · AwaitingRouteApproval",
+    detail: "Choose either Discovery-Only Export or opt in to sandboxed remediation testing.",
+  },
+  {
+    step: "08 -> 09 · BubblewrapSimulate -> PatchReviewReady",
+    detail: "Run /code-simulate ML-KEM / ML-DSA diffs verified with OpenSSL 3.5+ in --unshare-net sandbox (0 production mutations).",
+  },
+];
+
 function StateNode({
   innerRef,
   indexLabel,
@@ -271,14 +310,29 @@ export default function AutonomousDiscoveryFlowchart() {
             </Link>
           </div>
 
-          {/* Mobile Horizontal Swipe Cue */}
-          <p className="relative z-10 lg:hidden mb-2 text-center font-mono text-[11px] text-[#6D5EF5]">
-            ← Swipe Orchestration State Machine horizontally →
-          </p>
+          {/* Mobile & Tablet (< 1024px): Simple Static Vertical Text Flow */}
+          <ol
+            className="relative z-10 lg:hidden list-none p-0 m-0 space-y-3"
+            aria-label="QuantZen Orchestration State Machine Steps"
+          >
+            {MOBILE_STATIC_STATES.map((item) => (
+              <li
+                key={item.step}
+                className="rounded-xl border border-[#E9EAF3] bg-white px-4 py-3 text-left"
+              >
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#4338CA] m-0">
+                  {item.step}
+                </p>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600 m-0">
+                  {item.detail}
+                </p>
+              </li>
+            ))}
+          </ol>
 
-          {/* Landscape Orchestration State Machine Canvas */}
+          {/* Desktop & Laptop (>= 1024px): Exact Landscape Orchestration State Machine Canvas */}
           <div
-            className="relative z-10 w-full overflow-x-auto pb-2 [-webkit-overflow-scrolling:touch]"
+            className="hidden lg:block relative z-10 w-full overflow-x-auto pb-2"
             aria-label="QuantZen Orchestration State Machine Landscape Diagram"
           >
             <div className="relative mx-auto w-[1140px] h-[676px]">
