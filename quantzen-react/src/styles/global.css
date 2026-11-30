@@ -387,6 +387,19 @@
     animation: qzpDotV 0.45s ease forwards;
   }
 
+  .qzp-svg-edge {
+    stroke: #d9dcea;
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+    fill: none;
+    transition: stroke 0.35s ease, stroke-dasharray 0.35s ease, filter 0.35s ease;
+  }
+  .qzp-svg-edge.lit {
+    stroke: url(#qzpGradStroke);
+    stroke-dasharray: none;
+    filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.45));
+  }
+
   @media (min-width: 640px) {
     .qz-marquee-group {
       animation-duration: 22s;
