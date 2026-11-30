@@ -4,7 +4,7 @@ import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import AnimatedHero from "../components/AnimatedHero";
 import PqcAwarenessVideos from "../components/PqcAwarenessVideos";
-import AutonomousDiscoverySimulator from "../components/AutonomousDiscoverySimulator";
+import AutonomousDiscoveryFlowchart from "../components/AutonomousDiscoveryFlowchart";
 import AtomDivider from "../components/AtomDivider";
 import QtoZSection from "../components/QtoZSection";
 import GlobeSection from "../components/GlobeSection";
@@ -77,7 +77,7 @@ export default function Home() {
 
       <AnimatedHero />
       <PqcAwarenessVideos />
-      <AutonomousDiscoverySimulator />
+      <AutonomousDiscoveryFlowchart />
       <AtomDivider from="#ffffff" to="#ffffff" />
 
       <Section className="relative bg-white">
