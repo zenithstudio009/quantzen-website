@@ -82,6 +82,9 @@ function getSourceFilesForRoute(routePath) {
   if (routePath.startsWith("/platform/") || routePath.startsWith("/solutions/")) {
     return ["src/pages/SolutionPage.jsx", "src/data/solutionsData.js"];
   }
+  if (routePath.startsWith("/products/")) {
+    return ["src/pages/ProductDetailPage.jsx", "src/data/productsData.js"];
+  }
   if (routePath.startsWith("/regulations/")) {
     return ["src/pages/RegulationPage.jsx", "src/data/solutionsData.js"];
   }

@@ -12,7 +12,7 @@ export const LANGUAGES = [
 export const TRANSLATIONS = {
   en: {
     nav: {
-      platform: "Platform",
+      platform: "QuantZen Products",
       solutions: "Solutions",
       resources: "Resources",
       whyNow: "Why Now",
@@ -131,7 +131,7 @@ export const TRANSLATIONS = {
   },
   es: {
     nav: {
-      platform: "Plataforma",
+      platform: "Productos QuantZen",
       solutions: "Soluciones",
       resources: "Recursos",
       whyNow: "Por qué ahora",
@@ -250,7 +250,7 @@ export const TRANSLATIONS = {
   },
   it: {
     nav: {
-      platform: "Piattaforma",
+      platform: "Prodotti QuantZen",
       solutions: "Soluzioni",
       resources: "Risorse",
       whyNow: "Perché Ora",
@@ -369,7 +369,7 @@ export const TRANSLATIONS = {
   },
   pt: {
     nav: {
-      platform: "Plataforma",
+      platform: "Produtos QuantZen",
       solutions: "Soluções",
       resources: "Recursos",
       whyNow: "Por Que Agora",
@@ -488,7 +488,7 @@ export const TRANSLATIONS = {
   },
   fr: {
     nav: {
-      platform: "Plateforme",
+      platform: "Produits QuantZen",
       solutions: "Solutions",
       resources: "Ressources",
       whyNow: "Pourquoi Maintenant",
@@ -607,7 +607,7 @@ export const TRANSLATIONS = {
   },
   de: {
     nav: {
-      platform: "Plattform",
+      platform: "QuantZen Produkte",
       solutions: "Lösungen",
       resources: "Ressourcen",
       whyNow: "Warum Jetzt",
@@ -726,7 +726,7 @@ export const TRANSLATIONS = {
   },
   ja: {
     nav: {
-      platform: "プラットフォーム",
+      platform: "QuantZen 製品",
       solutions: "ソリューション",
       resources: "リソース",
       whyNow: "今なぜ必要か",
@@ -845,7 +845,7 @@ export const TRANSLATIONS = {
   },
   ko: {
     nav: {
-      platform: "플랫폼",
+      platform: "QuantZen 제품",
       solutions: "솔루션",
       resources: "리소스",
       whyNow: "도입 배경",

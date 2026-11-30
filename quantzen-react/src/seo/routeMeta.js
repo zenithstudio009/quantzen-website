@@ -1,6 +1,23 @@
 import { SITE_CONFIG } from "./siteConfig.js";
+import { PRODUCTS_LIST } from "../data/productsData.js";
+
+const PRODUCT_ROUTES = PRODUCTS_LIST.map((p) => ({
+  path: p.path,
+  title: p.seoTitle,
+  exactTitle: true,
+  description: p.seoDescription,
+  schemaType: "SoftwareApplication",
+  softwareName: p.name,
+  breadcrumbs: [
+    { name: "QuantZen Products", path: "/product" },
+    { name: p.name, path: p.path },
+  ],
+  priority: "0.9",
+  changefreq: "weekly",
+}));
 
 export const ROUTE_META = [
+  ...PRODUCT_ROUTES,
   {
     path: "/",
     title: "Post Quantum Cryptography & Agentic AI Platform | QuantZen",

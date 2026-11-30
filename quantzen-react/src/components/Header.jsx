@@ -19,36 +19,71 @@ import {
   Building2,
   Newspaper,
   Mail,
+  Activity,
+  Sparkles,
+  Cloud,
+  LayoutDashboard,
+  MessageSquareCode,
+  Link2,
 } from "lucide-react";
 import { QuantZenMark } from "./QuantZenMark";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLanguage } from "../i18n/LanguageContext";
+import { PRODUCTS_LIST } from "../data/productsData";
+
+const PRODUCT_ICON_BY_SLUG = {
+  "cbom-pqc-scanner": SearchCode,
+  "crypto-agility-key-provenance": RefreshCw,
+  "pqc-migration-verification": Lock,
+  "live-wire-ebpf-probe": Activity,
+  "qiskit-simulation-attack-lab": Sparkles,
+  "cloud-cryptographic-discovery": Cloud,
+  "hardware-hsm-server-security": Cpu,
+  "regulatory-compliance-audit-vault": Link2,
+  "autonomous-red-agent": Bot,
+  "green-agent-auto-fix": Wrench,
+  "unified-ciso-control-plane": LayoutDashboard,
+  "quantzen-ai-copilot": MessageSquareCode,
+};
+
+function toMenuItem(prod) {
+  return {
+    to: prod.path,
+    title: prod.name,
+    desc: prod.shortDesc,
+    icon: PRODUCT_ICON_BY_SLUG[prod.slug] || ShieldCheck,
+  };
+}
 
 function buildMenuGroups(nav) {
   const it = nav.items;
+  const verifyProducts = PRODUCTS_LIST.filter((p) => p.menuGroup === "verify").map(toMenuItem);
+  const routeProducts = PRODUCTS_LIST.filter((p) => p.menuGroup === "route").map(toMenuItem);
+  const proveProducts = PRODUCTS_LIST.filter((p) => p.menuGroup === "prove").map(toMenuItem);
+
   return [
     {
       id: "platform",
       label: nav.platform,
-      matchPrefixes: ["/product", "/platform/", "/security", "/deployment"],
+      matchPrefixes: ["/product", "/products/", "/platform/", "/security", "/deployment"],
       columns: [
         {
-          heading: nav.colVerify,
-          items: [
-            { to: "/product", title: it.productTitle, desc: it.productDesc, icon: ShieldCheck },
-            { to: "/platform/cbom-cryptographic-discovery", title: it.cbomTitle, desc: it.cbomDesc, icon: SearchCode },
-            { to: "/platform/crypto-agility", title: it.agilityTitle, desc: it.agilityDesc, icon: RefreshCw },
-            { to: "/platform/pqc-migration", title: it.pqcTitle, desc: it.pqcDesc, icon: Lock },
-          ],
+          heading: "Verify · Discovery & Cloud",
+          items: verifyProducts,
         },
         {
-          heading: nav.colAssurance,
-          items: [
-            { to: "/platform/agentic-ai-security", title: it.agentTitle, desc: it.agentDesc, icon: Bot },
-            { to: "/security", title: it.securityTitle, desc: it.securityDesc, icon: ShieldCheck },
-            { to: "/deployment", title: it.deploymentTitle, desc: it.deploymentDesc, icon: Server },
-          ],
+          heading: "Route · Migration & Hardware",
+          items: routeProducts,
         },
+        {
+          heading: "Prove · Agents & Control",
+          items: proveProducts,
+        },
+      ],
+      footerLinks: [
+        { to: "/product", label: "All QuantZen Products Overview" },
+        { to: "/security", label: it.securityTitle },
+        { to: "/deployment", label: it.deploymentTitle },
       ],
     },
     {
@@ -61,7 +96,7 @@ function buildMenuGroups(nav) {
           items: [
             { to: "/use-cases", title: it.useCasesTitle, desc: it.useCasesDesc, icon: Cpu },
             { to: "/solutions/banking-fintech", title: it.bankingTitle, desc: it.bankingDesc, icon: Landmark },
-            { to: "/solutions/embedded-iot-telecom", title: it.embeddedTitle, desc: it.embeddedDesc, icon: Cpu },
+            { to: "/solutions/embedded-iot-telecom", title: it.embeddedTitle, desc: it.embeddedDesc, icon: Server },
           ],
         },
         {
@@ -206,26 +241,26 @@ export default function Header() {
           : "bg-white/95 backdrop-blur-md border-b border-slate-100"
       }`}
     >
-      <div className="mx-auto max-w-[1160px] px-3.5 sm:px-6 lg:px-10 h-[68px] sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
+      <div className="mx-auto max-w-[1260px] px-3.5 sm:px-5 lg:px-4 xl:px-10 h-[68px] sm:h-[72px] flex items-center justify-between gap-2 xl:gap-3">
         {/* Left: Brand Wordmark */}
-        <Link to="/" className="flex items-center gap-2 sm:gap-2.5 no-underline shrink-0 min-w-0">
+        <Link to="/" className="flex items-center gap-2 xl:gap-2.5 no-underline shrink-0 min-w-0">
           <img
             src="/Logo.png"
             alt="QuantZen logo"
             className="w-7 h-7 sm:w-8 sm:h-8 object-contain rounded-lg shrink-0"
           />
           <div className="flex flex-col leading-none">
-            <span className="font-disp text-[16px] sm:text-[18px] font-bold tracking-tight text-slate-950 whitespace-nowrap">
+            <span className="font-disp text-[15.5px] xl:text-[18px] font-bold tracking-tight text-slate-950 whitespace-nowrap">
               <QuantZenMark tmClassName="text-indigo-600" />
             </span>
-            <span className="text-[8px] sm:text-[9px] font-semibold tracking-[0.07em] uppercase text-slate-400 mt-0.5 whitespace-nowrap">
+            <span className="text-[7.5px] xl:text-[9px] font-semibold tracking-[0.07em] uppercase text-slate-400 mt-0.5 whitespace-nowrap">
               by QuantNexus
             </span>
           </div>
         </Link>
 
-        {/* Center: Clean Horizontal Wiz-Style Navigation */}
-        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
+        {/* Center: Clean Horizontal Navigation */}
+        <nav className="hidden lg:flex items-center gap-0 xl:gap-0.5" aria-label="Main navigation">
           {menuGroups.slice(0, 3).map((group) => {
             const isOpen = openMenu === group.id;
             const active = isGroupActive(group);
@@ -236,7 +271,7 @@ export default function Header() {
                 onMouseEnter={() => handleMouseEnter(group.id)}
                 onClick={() => handleGroupClick(group.id)}
                 aria-expanded={isOpen}
-                className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-full text-[13px] xl:text-[13.5px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
+                className={`inline-flex items-center gap-0.5 xl:gap-1 whitespace-nowrap px-1.5 xl:px-3 py-2 rounded-full text-[12px] xl:text-[13.5px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
                   isOpen || active
                     ? "text-indigo-600 bg-indigo-50/70"
                     : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -244,7 +279,7 @@ export default function Header() {
               >
                 <span>{group.label}</span>
                 <ChevronDown
-                  size={13}
+                  size={12}
                   className={`transition-transform duration-150 ${isOpen ? "rotate-180 text-indigo-600" : "text-slate-400"}`}
                 />
               </button>
@@ -255,7 +290,7 @@ export default function Header() {
             to="/whynow"
             onMouseEnter={() => setOpenMenu(null)}
             className={({ isActive }) =>
-              `inline-flex items-center whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-full text-[13px] xl:text-[13.5px] font-medium no-underline transition-colors ${
+              `inline-flex items-center whitespace-nowrap px-1.5 xl:px-3 py-2 rounded-full text-[12px] xl:text-[13.5px] font-medium no-underline transition-colors ${
                 isActive
                   ? "text-indigo-600 bg-indigo-50/70"
                   : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -275,7 +310,7 @@ export default function Header() {
                 onMouseEnter={() => handleMouseEnter(group.id)}
                 onClick={() => handleGroupClick(group.id)}
                 aria-expanded={isOpen}
-                className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-full text-[13px] xl:text-[13.5px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
+                className={`inline-flex items-center gap-0.5 xl:gap-1 whitespace-nowrap px-1.5 xl:px-3 py-2 rounded-full text-[12px] xl:text-[13.5px] font-medium transition-colors cursor-pointer bg-transparent border-0 ${
                   isOpen || active
                     ? "text-indigo-600 bg-indigo-50/70"
                     : "text-slate-700 hover:text-slate-950 hover:bg-slate-50"
@@ -283,7 +318,7 @@ export default function Header() {
               >
                 <span>{group.label}</span>
                 <ChevronDown
-                  size={13}
+                  size={12}
                   className={`transition-transform duration-150 ${isOpen ? "rotate-180 text-indigo-600" : "text-slate-400"}`}
                 />
               </button>
@@ -292,20 +327,20 @@ export default function Header() {
         </nav>
 
         {/* Right: Language Switcher + Readiness Pill CTA + Request Demo Pill CTA */}
-        <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
+        <div className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 shrink-0">
           <LanguageSwitcher direction="down" align="right" compact={true} />
           <Link
             to="/tools/quantum-readiness-assessment"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-3.5 xl:px-4.5 py-2 xl:py-2.5 text-[12.5px] xl:text-[13px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-2.5 xl:px-4.5 py-2 xl:py-2.5 text-[11.5px] xl:text-[13px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
           >
             <span>{nav.readinessCheck}</span>
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-3.5 xl:px-4.5 py-2 xl:py-2.5 text-[12.5px] xl:text-[13px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1 xl:gap-1.5 whitespace-nowrap rounded-full bg-indigo-600 hover:bg-indigo-700 px-2.5 xl:px-4.5 py-2 xl:py-2.5 text-[11.5px] xl:text-[13px] font-semibold text-white no-underline shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all hover:-translate-y-0.5"
           >
             <span>{nav.requestDemo}</span>
-            <ArrowRight size={14} />
+            <ArrowRight size={13} />
           </Link>
         </div>
 
@@ -340,38 +375,40 @@ export default function Header() {
       {activeGroupData && (
         <div
           onMouseEnter={() => handleMouseEnter(activeGroupData.id)}
-          className="hidden lg:block absolute left-0 right-0 top-[72px] bg-white border-b border-slate-200 shadow-[0_20px_50px_rgba(15,23,42,0.10)]"
+          className="hidden lg:block absolute left-0 right-0 top-[72px] bg-white border-b border-slate-200 shadow-[0_20px_50px_rgba(15,23,42,0.10)] max-h-[calc(100dvh-84px)] overflow-y-auto"
         >
-          <div className="mx-auto max-w-[1160px] px-8 py-7">
+          <div className="mx-auto max-w-[1220px] px-6 xl:px-8 py-6">
             <div
-              className={`grid gap-8 ${
+              className={`grid gap-6 ${
                 activeGroupData.columns.length === 1
                   ? "grid-cols-1 max-w-[460px] mx-auto"
+                  : activeGroupData.columns.length === 3
+                  ? "grid-cols-3"
                   : "grid-cols-2"
               }`}
             >
               {activeGroupData.columns.map((col) => (
                 <div key={col.heading}>
-                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-slate-400 mb-3 px-2.5">
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-slate-400 mb-2.5 px-2.5">
                     {col.heading}
                   </p>
-                  <div className="grid grid-cols-1 gap-1">
+                  <div className="grid grid-cols-1 gap-0.5">
                     {col.items.map((item) => {
                       const Icon = item.icon;
                       return (
                         <Link
                           key={item.to}
                           to={item.to}
-                          className="group flex items-start gap-3 rounded-xl p-2.5 no-underline hover:bg-slate-50 transition-colors"
+                          className="group flex items-start gap-2.5 rounded-xl p-2 no-underline hover:bg-slate-50 transition-colors"
                         >
-                          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                            <Icon size={16} />
+                          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                            <Icon size={15} />
                           </span>
                           <div className="min-w-0">
-                            <p className="text-[13.5px] font-semibold text-slate-900 group-hover:text-indigo-700 m-0 leading-snug">
+                            <p className="text-[13px] font-semibold text-slate-900 group-hover:text-indigo-700 m-0 leading-snug">
                               {item.title}
                             </p>
-                            <p className="text-[12px] text-slate-500 m-0 mt-0.5 leading-snug">
+                            <p className="text-[11.5px] text-slate-500 m-0 mt-0.5 leading-snug">
                               {item.desc}
                             </p>
                           </div>
@@ -382,6 +419,26 @@ export default function Header() {
                 </div>
               ))}
             </div>
+
+            {activeGroupData.footerLinks && (
+              <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 px-2.5">
+                <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                  Architecture &amp; Deployment
+                </span>
+                <div className="flex flex-wrap items-center gap-4">
+                  {activeGroupData.footerLinks.map((lnk) => (
+                    <Link
+                      key={lnk.to}
+                      to={lnk.to}
+                      className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-indigo-700 no-underline hover:underline"
+                    >
+                      <span>{lnk.label}</span>
+                      <ArrowRight size={12} />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -418,6 +475,15 @@ export default function Header() {
                             {item.title}
                           </Link>
                         ))}
+                      {group.footerLinks?.map((lnk) => (
+                        <Link
+                          key={lnk.to}
+                          to={lnk.to}
+                          className="flex items-center min-h-[44px] rounded-lg px-3 py-2 text-[13.5px] font-semibold text-indigo-700 hover:bg-indigo-50 no-underline"
+                        >
+                          {lnk.label}
+                        </Link>
+                      ))}
                     </div>
                   )}
                 </div>

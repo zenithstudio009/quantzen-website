@@ -1,4 +1,5 @@
 import { useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import PageMeta from "../components/PageMeta";
 import ArchDiagram from "../components/ArchDiagram";
 import CtaBand from "../components/CtaBand";
@@ -6,6 +7,7 @@ import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import AtomDivider from "../components/AtomDivider";
 import { QuantZenMark } from "../components/QuantZenMark";
+import { PRODUCTS_LIST } from "../data/productsData";
 
 const productArchNodes = [
   { id: "source", title: "Source, Binaries & Cloud Estates", detail: "6-language AST · .jar/.so/.dll/.exe · 11 AWS adapters", label: "Verify · Local & private", icon: "ti-code", highlight: false },
@@ -350,6 +352,47 @@ export default function Product() {
                 </div>
               );
             })}
+          </div>
+
+          {/* Dedicated 12 QuantZen Products Directory */}
+          <div className="mt-20">
+            <div className="mb-8 flex flex-col items-center text-center">
+              <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-indigo-500">
+                Complete Product Suite
+              </span>
+              <h2 className="mt-2.5 text-[28px] sm:text-[32px] font-bold text-slate-900">
+                Explore All 12 QuantZen Products
+              </h2>
+            </div>
+            <div className="grid grid-cols-3 gap-4 max-[960px]:grid-cols-2 max-[640px]:grid-cols-1">
+              {PRODUCTS_LIST.map((prod) => (
+                <Link
+                  key={prod.slug}
+                  to={prod.path}
+                  className="group rounded-2xl border border-slate-200 bg-white p-5 no-underline hover:border-indigo-400 hover:shadow-[0_10px_28px_rgba(79,70,229,0.10)] transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="font-mono text-[11px] font-bold text-indigo-600">
+                        {prod.number}
+                      </span>
+                      <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-indigo-700">
+                        {prod.statusBadge}
+                      </span>
+                    </div>
+                    <h3 className="text-[15.5px] font-bold text-slate-950 group-hover:text-indigo-700 leading-snug m-0">
+                      {prod.name}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600 m-0">
+                      {prod.shortDesc}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-[12.5px] font-semibold text-indigo-600">
+                    Explore product →
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         </Wrap>
       </Section>

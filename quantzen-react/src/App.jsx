@@ -15,6 +15,7 @@ import NotFound from "./pages/NotFound";
 import WhitepapersHub from "./pages/WhitepapersHub";
 import WhitepaperQuantumEra from "./pages/WhitepaperQuantumEra";
 import WhitepaperIotCbom from "./pages/WhitepaperIotCbom";
+import ProductDetailPage from "./pages/ProductDetailPage";
 
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfUse = lazy(() => import("./pages/TermsOfUse"));
@@ -54,6 +55,20 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/whynow" element={<WhyNow />} />
+
+          {/* 12 Dedicated QuantZen Product Pages */}
+          <Route path="/products/cbom-pqc-scanner" element={<ProductDetailPage slug="cbom-pqc-scanner" />} />
+          <Route path="/products/crypto-agility-key-provenance" element={<ProductDetailPage slug="crypto-agility-key-provenance" />} />
+          <Route path="/products/pqc-migration-verification" element={<ProductDetailPage slug="pqc-migration-verification" />} />
+          <Route path="/products/live-wire-ebpf-probe" element={<ProductDetailPage slug="live-wire-ebpf-probe" />} />
+          <Route path="/products/qiskit-simulation-attack-lab" element={<ProductDetailPage slug="qiskit-simulation-attack-lab" />} />
+          <Route path="/products/cloud-cryptographic-discovery" element={<ProductDetailPage slug="cloud-cryptographic-discovery" />} />
+          <Route path="/products/hardware-hsm-server-security" element={<ProductDetailPage slug="hardware-hsm-server-security" />} />
+          <Route path="/products/regulatory-compliance-audit-vault" element={<ProductDetailPage slug="regulatory-compliance-audit-vault" />} />
+          <Route path="/products/autonomous-red-agent" element={<ProductDetailPage slug="autonomous-red-agent" />} />
+          <Route path="/products/green-agent-auto-fix" element={<ProductDetailPage slug="green-agent-auto-fix" />} />
+          <Route path="/products/unified-ciso-control-plane" element={<ProductDetailPage slug="unified-ciso-control-plane" />} />
+          <Route path="/products/quantzen-ai-copilot" element={<ProductDetailPage slug="quantzen-ai-copilot" />} />
 
           {/* Commercial Platform & Industry Solutions */}
           <Route
