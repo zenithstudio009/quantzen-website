@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   FileCode2,
@@ -7,71 +7,75 @@ import {
   Cloud,
   KeyRound,
   Cpu,
-  ArrowRight,
-  ArrowDown,
-  ShieldCheck,
   Terminal,
   FileJson,
   BarChart3,
   Link2,
   Boxes,
+  ArrowRight,
 } from "lucide-react";
 import Section from "./Section";
 import { QuantZenMark } from "./QuantZenMark";
 
-const FLOW_STEPS = [
+const PIPELINE_STEPS = [
   {
-    num: "Step 1",
+    id: "source_ast",
+    num: "01",
+    stepTag: "Step 1",
     title: "Source Code AST",
-    detail:
-      "6-language Tree-sitter AST, /cbom/agility fixed buffers, key custody & CWE-338 PRNG checks.",
-    scope: "Built & Tested",
-    scopeTone: "emerald",
+    detail: "6-lang AST · /cbom/agility · CWE-338 PRNG",
+    label: "Local & read-only",
+    highlight: true,
     icon: FileCode2,
   },
   {
-    num: "Step 2",
+    id: "binary_inspect",
+    num: "02",
+    stepTag: "Step 2",
     title: "Compiled Binaries",
-    detail:
-      "Offline inspection of .jar, .war, .so, .dll, .exe & ELF binaries for hidden OIDs and certs.",
-    scope: "Built & Tested",
-    scopeTone: "emerald",
+    detail: ".jar · .so · .dll · .exe · ELF OIDs & certs",
+    label: "Offline binary scan",
+    highlight: false,
     icon: Binary,
   },
   {
-    num: "Step 3",
+    id: "tls_wire",
+    num: "03",
+    stepTag: "Step 3",
     title: "TLS & Live Wire",
-    detail:
-      "Read-only TLS handshake audit plus opt-in Linux eBPF libssl probe for live cipher correlation.",
-    scope: "Built & Tested",
-    scopeTone: "emerald",
+    detail: "TLS handshakes · opt-in Linux eBPF libssl",
+    label: "Cipher correlation",
+    highlight: true,
     icon: Lock,
   },
   {
-    num: "Step 4",
+    id: "cloud_aws",
+    num: "04",
+    stepTag: "Step 4",
     title: "Cloud Servers",
-    detail:
-      "AWS 11-service read-only discovery (KMS, ACM, ALB, EC2, S3, RDS, Lambda); never reads secrets.",
-    scope: "Built & Tested",
-    scopeTone: "emerald",
+    detail: "AWS 11 services · zero secret reads",
+    label: "Read-only metadata",
+    highlight: false,
     icon: Cloud,
   },
   {
-    num: "Step 5",
+    id: "hsm_kms",
+    num: "05",
+    stepTag: "Step 5",
     title: "HSM & KMS",
-    detail:
-      "Audits CloudHSM & KMS key specs and rotation state, with graceful intake for on-prem PKCS#11.",
-    scope: "Built · HSM Intake",
-    scopeTone: "indigo",
+    detail: "CloudHSM & KMS keys · PKCS#11 intake",
+    label: "Built · HSM intake",
+    highlight: true,
     icon: KeyRound,
   },
   {
-    num: "Step 6",
+    id: "oem_firmware",
+    num: "06",
+    stepTag: "Step 6",
     title: "OEM & Chips",
-    detail:
-      "C/C++ & ELF firmware CBOM runs natively; RTOS/MCU 128B MTU & silicon profiling via pilot.",
-    scope: "Built · Pilot Scope",
-    scopeTone: "indigo",
+    detail: "C/C++ & ELF CBOM · Device Route pilot",
+    label: "Built · Pilot scope",
+    highlight: true,
     icon: Cpu,
   },
 ];
@@ -85,182 +89,287 @@ const OUTPUT_DELIVERABLES = [
   {
     icon: BarChart3,
     title: "Risk & Qiskit Report",
-    desc: "19-framework compliance mapping + Gidney-Ekera CRQC context.",
+    desc: "19-framework catalog + Gidney-Ekera CRQC prioritization.",
   },
   {
     icon: Link2,
     title: "SHA-256 Audit Chain",
-    desc: "Tamper-evident record of every operator approval & read-only run.",
+    desc: "Tamper-evident hash chain of every step approval & scan.",
   },
   {
     icon: Boxes,
     title: "Opt-In Route Sandbox",
-    desc: "Human-approved ML-KEM/ML-DSA diffs tested in bubblewrap + OpenSSL 3.5+.",
+    desc: "ML-KEM/ML-DSA diffs tested in bubblewrap + OpenSSL 3.5+.",
   },
 ];
 
 export default function AutonomousDiscoveryFlowchart() {
+  const promptRef = useRef(null);
+  const topLineRef = useRef(null);
+  const topDotRef = useRef(null);
+  const stepRefs = useRef([]);
+  const hLineRefs = useRef([]);
+  const hDotRefs = useRef([]);
+  const botLineRef = useRef(null);
+  const botDotRef = useRef(null);
+  const outRef = useRef(null);
+
+  useEffect(() => {
+    const HOLD = 460;
+    const TRAVEL = 420;
+    const PAUSE = 1100;
+    let cancelled = false;
+    const timers = [];
+
+    function schedule(fn, ms) {
+      const id = setTimeout(() => {
+        if (!cancelled) fn();
+      }, ms);
+      timers.push(id);
+      return id;
+    }
+
+    function clearAll() {
+      promptRef.current?.classList.remove("lit");
+      topLineRef.current?.classList.remove("lit");
+      topDotRef.current?.classList.remove("run");
+      stepRefs.current.forEach((el) => el?.classList.remove("lit"));
+      hLineRefs.current.forEach((el) => el?.classList.remove("lit"));
+      hDotRefs.current.forEach((el) => el?.classList.remove("run"));
+      botLineRef.current?.classList.remove("lit");
+      botDotRef.current?.classList.remove("run");
+      outRef.current?.classList.remove("lit");
+    }
+
+    function lightStep(i) {
+      stepRefs.current[i]?.classList.add("lit");
+      if (i < PIPELINE_STEPS.length - 1) {
+        schedule(() => {
+          hLineRefs.current[i]?.classList.add("lit");
+          hDotRefs.current[i]?.classList.add("run");
+          schedule(() => lightStep(i + 1), TRAVEL);
+        }, HOLD);
+      } else {
+        schedule(() => {
+          botLineRef.current?.classList.add("lit");
+          botDotRef.current?.classList.add("run");
+          schedule(() => {
+            outRef.current?.classList.add("lit");
+            schedule(() => {
+              clearAll();
+              schedule(runSequence, 250);
+            }, PAUSE);
+          }, TRAVEL);
+        }, HOLD);
+      }
+    }
+
+    function runSequence() {
+      promptRef.current?.classList.add("lit");
+      schedule(() => {
+        topLineRef.current?.classList.add("lit");
+        topDotRef.current?.classList.add("run");
+        schedule(() => lightStep(0), TRAVEL);
+      }, HOLD);
+    }
+
+    schedule(runSequence, 450);
+    return () => {
+      cancelled = true;
+      timers.forEach(clearTimeout);
+    };
+  }, []);
+
   return (
-    <Section tight className="relative bg-slate-50/75 border-y border-slate-200/80">
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
-        <div className="mb-7 flex flex-col items-center text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50/90 px-3.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-indigo-700 mb-3.5">
-            <ShieldCheck size={13} className="text-indigo-600 shrink-0" />
-            Autonomous Discovery Workflow
-          </span>
+    <Section tight className="bg-white">
+      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
+        <div className="qzp-wrap">
+          {/* Ambient Animated Radial Blobs (Matching End-to-End Platform Pipeline) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full"
+            style={{
+              background: "radial-gradient(circle, rgba(109,94,245,0.11) 0%, transparent 70%)",
+              animation: "qzpBlob 4.5s ease-in-out infinite",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-14 -bottom-14 h-56 w-56 rounded-full"
+            style={{
+              background: "radial-gradient(circle, rgba(34,211,238,0.09) 0%, transparent 70%)",
+              animation: "qzpBlob 5.5s ease-in-out infinite reverse",
+            }}
+          />
 
-          <h2 className="max-w-[820px] text-[27px] sm:text-[34px] font-bold text-slate-950 leading-tight m-0">
-            How{" "}
-            <span
-              className="bg-clip-text text-transparent"
-              style={{
-                backgroundImage: "linear-gradient(135deg, #4f46e5, #0284c7, #0d9488)",
-              }}
-            >
-              <QuantZenMark /> Executes
-            </span>{" "}
-            End-to-End Cryptographic Discovery
-          </h2>
+          <p className="qzp-eyebrow">End-to-End Autonomous Discovery Pipeline</p>
 
-          <p className="mt-3 max-w-[680px] text-[15px] sm:text-[16px] leading-relaxed text-slate-600">
-            A single prompt triggers a context-chained, strict read-only workflow with human
-            approval before every connector and zero secret extraction.
-          </p>
-        </div>
-
-        {/* Trigger Prompt Node */}
-        <div className="mx-auto max-w-[920px] rounded-2xl border border-[#1262C5]/40 bg-[#071B35] px-4 sm:px-6 py-4 text-white shadow-[0_10px_28px_rgba(7,27,53,0.14)]">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-              <span className="mt-0.5 sm:mt-0 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#1262C5]/40 border border-[#13BCE5]/40 text-[#8DE4FA]">
-                <Terminal size={14} />
-              </span>
-              <p className="text-[13.5px] sm:text-[14.5px] font-medium text-sky-50 leading-snug m-0">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#13BCE5] mr-2">
-                  User Prompt:
-                </span>
-                &ldquo;Discover weak cryptography across my source code, TLS, cloud servers, HSM,
-                binaries, OEM/chips&rdquo;
+          <div className="relative z-10 mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+            <div>
+              <h2 className="font-disp text-[25px] sm:text-[32px] font-bold tracking-[-0.02em] text-[#161B33] leading-tight m-0">
+                How{" "}
+                <span
+                  className="bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage: "linear-gradient(135deg, #4f46e5, #0284c7, #0d9488)",
+                  }}
+                >
+                  <QuantZenMark /> Executes
+                </span>{" "}
+                Multi-Domain Discovery
+              </h2>
+              <p className="mt-2 max-w-[700px] text-[14.5px] sm:text-[15.5px] leading-relaxed text-slate-600 m-0">
+                Each connector flows in dependency order with strict read-only guardrails,
+                step-by-step approval, and zero secret extraction.
               </p>
             </div>
-            <span className="self-start sm:self-center shrink-0 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-emerald-200 whitespace-nowrap">
-              Step-by-Step Approval
-            </span>
-          </div>
-        </div>
-
-        {/* Downward Connector */}
-        <div className="flex flex-col items-center py-2.5" aria-hidden="true">
-          <div className="h-4 w-0.5 bg-indigo-300" />
-          <ArrowDown size={16} className="text-indigo-500 -mt-1" />
-        </div>
-
-        {/* Landscape Flowchart Row (Horizontal 6-Step Flow) */}
-        <p className="lg:hidden mb-2 text-center font-mono text-[11px] text-slate-500">
-          ← Swipe landscape flowchart horizontally →
-        </p>
-
-        <div
-          className="w-full overflow-x-auto pb-2 [-webkit-overflow-scrolling:touch]"
-          aria-label="Six-step cryptographic discovery flowchart"
-        >
-          <div className="flex items-stretch min-w-[1060px] lg:min-w-0 lg:w-full">
-            {FLOW_STEPS.map((step, idx) => {
-              const Icon = step.icon;
-              const isLast = idx === FLOW_STEPS.length - 1;
-              return (
-                <Fragment key={step.num}>
-                  <div className="flex flex-1 min-w-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-3.5 xl:p-4 shadow-[0_6px_20px_rgba(15,23,42,0.05)] hover:border-indigo-300 transition-colors">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-2.5">
-                        <span className="rounded-full bg-[#071B35] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#8DE4FA] whitespace-nowrap">
-                          {step.num}
-                        </span>
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 border border-indigo-100">
-                          <Icon size={14} />
-                        </span>
-                      </div>
-
-                      <h3 className="font-disp text-[14.5px] xl:text-[15px] font-bold text-slate-950 leading-snug m-0">
-                        {step.title}
-                      </h3>
-
-                      <p className="mt-1.5 text-[12px] leading-[1.5] text-slate-600 m-0">
-                        {step.detail}
-                      </p>
-                    </div>
-
-                    <div className="mt-3 pt-2.5 border-t border-slate-100">
-                      <span
-                        className={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[9.5px] font-semibold ${
-                          step.scopeTone === "emerald"
-                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                            : "bg-indigo-50 text-indigo-700 border border-indigo-200"
-                        }`}
-                      >
-                        {step.scope}
-                      </span>
-                    </div>
-                  </div>
-
-                  {!isLast && (
-                    <div
-                      className="flex shrink-0 items-center justify-center px-1 xl:px-1.5 text-indigo-400"
-                      aria-hidden="true"
-                    >
-                      <ArrowRight size={16} strokeWidth={2.4} />
-                    </div>
-                  )}
-                </Fragment>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Downward Connector into Final Signed Output Strip */}
-        <div className="flex flex-col items-center py-2.5" aria-hidden="true">
-          <div className="h-4 w-0.5 bg-indigo-300" />
-          <ArrowDown size={16} className="text-indigo-500 -mt-1" />
-        </div>
-
-        {/* Final Signed Outputs & Opt-In Route Band */}
-        <div className="rounded-2xl border border-indigo-200/90 bg-white p-4 sm:p-5 shadow-[0_8px_28px_rgba(79,70,229,0.07)]">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-indigo-700">
-              Final Output · Unified Evidence &amp; Human-Approved Route Handoff
-            </span>
             <Link
               to="/product"
-              className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-indigo-700 no-underline hover:underline"
+              className="inline-flex items-center gap-1.5 self-start lg:self-auto shrink-0 rounded-full border border-indigo-200/80 bg-white px-4 py-2 text-[12.5px] font-semibold text-[#4338CA] no-underline shadow-sm hover:border-[#6D5EF5] transition-colors"
             >
-              <span>Explore Full Architecture</span>
+              <span>Inspect Verify → Route → Prove</span>
               <ArrowRight size={13} />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {OUTPUT_DELIVERABLES.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3"
-                >
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#071B35] text-[#13BCE5]">
-                    <Icon size={14} />
-                  </span>
+          {/* Stage 00: User Prompt Node */}
+          <div className="relative z-10 mx-auto max-w-[920px]">
+            <div ref={promptRef} className="qzp-node highlight px-4 sm:px-5 py-3.5 sm:py-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="qzp-icon">
+                    <Terminal size={18} color="#4B4FDB" aria-hidden="true" />
+                  </div>
                   <div className="min-w-0">
-                    <p className="text-[13px] font-bold text-slate-950 m-0 leading-snug">
-                      {item.title}
-                    </p>
-                    <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-600 m-0">
-                      {item.desc}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[#6D5EF5]">
+                        00 · Trigger Prompt
+                      </span>
+                      <span className="qzp-badge">Strict Step Approval</span>
+                    </div>
+                    <p className="mt-1 text-[13.5px] sm:text-[14.5px] font-semibold text-[#161B33] leading-snug m-0">
+                      &ldquo;Discover weak cryptography across my source code, TLS, cloud servers,
+                      HSM, binaries, OEM/chips&rdquo;
                     </p>
                   </div>
                 </div>
-              );
-            })}
+              </div>
+            </div>
+          </div>
+
+          {/* Vertical Energized Connector */}
+          <div className="qzp-conn-v relative z-10" aria-hidden="true">
+            <div ref={topLineRef} className="qzp-line-v" />
+            <div ref={topDotRef} className="qzp-dot-v" />
+          </div>
+
+          {/* Mobile Swipe Hint */}
+          <p className="relative z-10 lg:hidden mb-2 text-center font-mono text-[11px] text-[#6D5EF5]">
+            ← Swipe landscape pipeline horizontally →
+          </p>
+
+          {/* Landscape Flowchart Row (Step 1 -> Step 6 with Traveling Dot Animation) */}
+          <div
+            className="relative z-10 w-full overflow-x-auto pb-2 [-webkit-overflow-scrolling:touch]"
+            aria-label="Landscape six-step discovery pipeline flowchart"
+          >
+            <div className="flex items-stretch min-w-[1080px] lg:min-w-0 lg:w-full">
+              {PIPELINE_STEPS.map((step, i) => {
+                const Icon = step.icon;
+                const isLast = i === PIPELINE_STEPS.length - 1;
+                return (
+                  <Fragment key={step.id}>
+                    <div
+                      ref={(el) => (stepRefs.current[i] = el)}
+                      className={`qzp-node flex-1 min-w-0 p-3.5 ${step.highlight ? " highlight" : ""}`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-1.5 mb-2.5">
+                          <span className="font-mono text-[10px] font-bold tracking-[0.06em] text-[#6D5EF5] whitespace-nowrap">
+                            {step.num} · {step.stepTag.toUpperCase()}
+                          </span>
+                          <span className="qzp-badge">QuantZen™</span>
+                        </div>
+
+                        <div className="flex items-start gap-2.5">
+                          <div className="qzp-icon">
+                            <Icon
+                              size={18}
+                              color={step.highlight ? "#4B4FDB" : "#475569"}
+                              aria-hidden="true"
+                            />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <h3 className="text-[13.5px] xl:text-[14px] font-bold text-[#161B33] leading-snug m-0">
+                              {step.title}
+                            </h3>
+                            <p className="mt-1 font-mono text-[10.5px] leading-[1.42] text-[#64748B] [overflow-wrap:anywhere] m-0">
+                              {step.detail}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 pt-2 border-t border-slate-200/70">
+                        <span className={`qzp-caption ${step.highlight ? "highlight" : "neutral"}`}>
+                          {step.label}
+                        </span>
+                      </div>
+                    </div>
+
+                    {!isLast && (
+                      <div className="qzp-conn-h" aria-hidden="true">
+                        <div ref={(el) => (hLineRefs.current[i] = el)} className="qzp-line-h" />
+                        <div ref={(el) => (hDotRefs.current[i] = el)} className="qzp-dot-h" />
+                      </div>
+                    )}
+                  </Fragment>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Vertical Energized Connector to Final Deliverables */}
+          <div className="qzp-conn-v relative z-10" aria-hidden="true">
+            <div ref={botLineRef} className="qzp-line-v" />
+            <div ref={botDotRef} className="qzp-dot-v" />
+          </div>
+
+          {/* Stage 07: Unified Evidence & Route Output Node */}
+          <div ref={outRef} className="qzp-node highlight relative z-10 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#6D5EF5]">
+                  07 · Signed Verify &amp; Prove Output
+                </span>
+                <span className="qzp-badge">Human-Approved Route</span>
+              </div>
+              <span className="qzp-caption highlight">4 Signed Artifacts · 0 Prod Mutations</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {OUTPUT_DELIVERABLES.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="flex items-start gap-2.5 rounded-xl border border-[#E9EAF3] bg-white p-3"
+                  >
+                    <div className="qzp-icon">
+                      <Icon size={16} color="#4B4FDB" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[13px] font-bold text-[#161B33] m-0 leading-snug">
+                        {item.title}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[10.5px] leading-relaxed text-[#64748B] m-0">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
