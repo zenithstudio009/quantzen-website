@@ -1,5 +1,6 @@
 import { SITE_CONFIG } from "./siteConfig.js";
 import { PRODUCTS_LIST } from "../data/productsData.js";
+import { ALL_CATALOG_SOLUTIONS } from "../data/solutionCatalogData.js";
 
 const PRODUCT_ROUTES = PRODUCTS_LIST.map((p) => ({
   path: p.path,
@@ -16,8 +17,22 @@ const PRODUCT_ROUTES = PRODUCTS_LIST.map((p) => ({
   changefreq: "weekly",
 }));
 
+const CATALOG_SOLUTION_ROUTES = ALL_CATALOG_SOLUTIONS.map((s) => ({
+  path: s.path,
+  title: s.seoTitle,
+  exactTitle: true,
+  description: s.seoDescription,
+  breadcrumbs: [
+    { name: "Solutions", path: "/use-cases" },
+    { name: s.name, path: s.path },
+  ],
+  priority: "0.9",
+  changefreq: "weekly",
+}));
+
 export const ROUTE_META = [
   ...PRODUCT_ROUTES,
+  ...CATALOG_SOLUTION_ROUTES,
   {
     path: "/",
     title: "Post Quantum Cryptography & Agentic AI Platform | QuantZen",

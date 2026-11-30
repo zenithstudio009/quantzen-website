@@ -87,6 +87,26 @@ export default function App() {
             element={<SolutionPage slug="embedded-iot-telecom" />}
           />
 
+          {/* Solutions Catalog: By Use Case & By Industry */}
+          <Route path="/solutions/manage-cryptographic-posture" element={<SolutionPage slug="manage-cryptographic-posture" />} />
+          <Route path="/solutions/prevent-outages" element={<SolutionPage slug="prevent-outages" />} />
+          <Route path="/solutions/enable-zero-trust" element={<SolutionPage slug="enable-zero-trust" />} />
+          <Route path="/solutions/modernize-pki" element={<SolutionPage slug="modernize-pki" />} />
+          <Route path="/solutions/secure-devops" element={<SolutionPage slug="secure-devops" />} />
+          <Route path="/solutions/achieve-crypto-agility" element={<SolutionPage slug="achieve-crypto-agility" />} />
+          <Route path="/solutions/build-secure-devices" element={<SolutionPage slug="build-secure-devices" />} />
+          <Route path="/solutions/secure-ai-agents" element={<SolutionPage slug="secure-ai-agents" />} />
+          <Route path="/solutions/ot-security" element={<SolutionPage slug="ot-security" />} />
+          <Route path="/solutions/financial-services" element={<SolutionPage slug="financial-services" />} />
+          <Route path="/solutions/telecom" element={<SolutionPage slug="telecom" />} />
+          <Route path="/solutions/automotive" element={<SolutionPage slug="automotive" />} />
+          <Route path="/solutions/government" element={<SolutionPage slug="government" />} />
+          <Route path="/solutions/medical" element={<SolutionPage slug="medical" />} />
+          <Route path="/solutions/industrial-iot" element={<SolutionPage slug="industrial-iot" />} />
+          <Route path="/solutions/consumer-iot" element={<SolutionPage slug="consumer-iot" />} />
+          <Route path="/solutions/smart-meters" element={<SolutionPage slug="smart-meters" />} />
+          <Route path="/solutions/software-it" element={<SolutionPage slug="software-it" />} />
+
           {/* Regional Regulatory Guides */}
           <Route path="/regulations/india-rbi-dpdp" element={<RegulationPage slug="india-rbi-dpdp" />} />
           <Route path="/regulations/us-nist-cnsa" element={<RegulationPage slug="us-nist-cnsa" />} />

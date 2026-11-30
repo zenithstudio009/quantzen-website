@@ -80,7 +80,11 @@ export function normalizeRoutePath(pathname) {
 function getSourceFilesForRoute(routePath) {
   if (ROUTE_SOURCE_FILES[routePath]) return ROUTE_SOURCE_FILES[routePath];
   if (routePath.startsWith("/platform/") || routePath.startsWith("/solutions/")) {
-    return ["src/pages/SolutionPage.jsx", "src/data/solutionsData.js"];
+    return [
+      "src/pages/SolutionPage.jsx",
+      "src/data/solutionsData.js",
+      "src/data/solutionCatalogData.js",
+    ];
   }
   if (routePath.startsWith("/products/")) {
     return ["src/pages/ProductDetailPage.jsx", "src/data/productsData.js"];

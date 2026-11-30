@@ -10,8 +10,6 @@ import {
   RefreshCw,
   Bot,
   Lock,
-  Server,
-  Landmark,
   Cpu,
   BookOpen,
   Wrench,
@@ -30,6 +28,7 @@ import { QuantZenMark } from "./QuantZenMark";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLanguage } from "../i18n/LanguageContext";
 import { PRODUCTS_LIST } from "../data/productsData";
+import { USE_CASE_SOLUTIONS, INDUSTRY_SOLUTIONS } from "../data/solutionCatalogData";
 
 const PRODUCT_ICON_BY_SLUG = {
   "cbom-pqc-scanner": SearchCode,
@@ -89,24 +88,24 @@ function buildMenuGroups(nav) {
     {
       id: "solutions",
       label: nav.solutions,
+      simpleTextList: true,
       matchPrefixes: ["/use-cases", "/solutions/", "/regulations/"],
       columns: [
         {
-          heading: nav.colIndustries,
-          items: [
-            { to: "/use-cases", title: it.useCasesTitle, desc: it.useCasesDesc, icon: Cpu },
-            { to: "/solutions/banking-fintech", title: it.bankingTitle, desc: it.bankingDesc, icon: Landmark },
-            { to: "/solutions/embedded-iot-telecom", title: it.embeddedTitle, desc: it.embeddedDesc, icon: Server },
-          ],
+          heading: "By Use Case",
+          items: USE_CASE_SOLUTIONS.map((s) => ({ to: s.path, title: s.name })),
         },
         {
-          heading: nav.colRegulations,
-          items: [
-            { to: "/regulations/india-rbi-dpdp", title: it.indiaTitle, desc: it.indiaDesc, icon: FileCheck2 },
-            { to: "/regulations/us-nist-cnsa", title: it.usTitle, desc: it.usDesc, icon: FileCheck2 },
-            { to: "/regulations/eu-uk-cra-ncsc", title: it.euTitle, desc: it.euDesc, icon: FileCheck2 },
-          ],
+          heading: "By Industry",
+          items: INDUSTRY_SOLUTIONS.map((s) => ({ to: s.path, title: s.name })),
         },
+      ],
+      footerLabel: "Overview & Regional Regulatory Guides",
+      footerLinks: [
+        { to: "/use-cases", label: it.useCasesTitle },
+        { to: "/regulations/india-rbi-dpdp", label: it.indiaTitle },
+        { to: "/regulations/us-nist-cnsa", label: it.usTitle },
+        { to: "/regulations/eu-uk-cra-ncsc", label: it.euTitle },
       ],
     },
     {
@@ -378,52 +377,75 @@ export default function Header() {
           className="hidden lg:block absolute left-0 right-0 top-[72px] bg-white border-b border-slate-200 shadow-[0_20px_50px_rgba(15,23,42,0.10)] max-h-[calc(100dvh-84px)] overflow-y-auto"
         >
           <div className="mx-auto max-w-[1220px] px-6 xl:px-8 py-6">
-            <div
-              className={`grid gap-6 ${
-                activeGroupData.columns.length === 1
-                  ? "grid-cols-1 max-w-[460px] mx-auto"
-                  : activeGroupData.columns.length === 3
-                  ? "grid-cols-3"
-                  : "grid-cols-2"
-              }`}
-            >
-              {activeGroupData.columns.map((col) => (
-                <div key={col.heading}>
-                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-slate-400 mb-2.5 px-2.5">
-                    {col.heading}
-                  </p>
-                  <div className="grid grid-cols-1 gap-0.5">
-                    {col.items.map((item) => {
-                      const Icon = item.icon;
-                      return (
+            {activeGroupData.simpleTextList ? (
+              <div className="max-w-[680px] mx-auto grid grid-cols-2 gap-12 py-2">
+                {activeGroupData.columns.map((col) => (
+                  <div key={col.heading}>
+                    <p className="text-[15px] font-semibold text-slate-900 mb-3.5 m-0">
+                      {col.heading}
+                    </p>
+                    <div className="flex flex-col gap-2.5">
+                      {col.items.map((item) => (
                         <Link
                           key={item.to}
                           to={item.to}
-                          className="group flex items-start gap-2.5 rounded-xl p-2 no-underline hover:bg-slate-50 transition-colors"
+                          className="text-[15px] font-normal text-slate-600 hover:text-indigo-700 no-underline transition-colors leading-snug"
                         >
-                          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                            <Icon size={15} />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-[13px] font-semibold text-slate-900 group-hover:text-indigo-700 m-0 leading-snug">
-                              {item.title}
-                            </p>
-                            <p className="text-[11.5px] text-slate-500 m-0 mt-0.5 leading-snug">
-                              {item.desc}
-                            </p>
-                          </div>
+                          {item.title}
                         </Link>
-                      );
-                    })}
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div
+                className={`grid gap-6 ${
+                  activeGroupData.columns.length === 1
+                    ? "grid-cols-1 max-w-[460px] mx-auto"
+                    : activeGroupData.columns.length === 3
+                    ? "grid-cols-3"
+                    : "grid-cols-2"
+                }`}
+              >
+                {activeGroupData.columns.map((col) => (
+                  <div key={col.heading}>
+                    <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-slate-400 mb-2.5 px-2.5">
+                      {col.heading}
+                    </p>
+                    <div className="grid grid-cols-1 gap-0.5">
+                      {col.items.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <Link
+                            key={item.to}
+                            to={item.to}
+                            className="group flex items-start gap-2.5 rounded-xl p-2 no-underline hover:bg-slate-50 transition-colors"
+                          >
+                            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                              <Icon size={15} />
+                            </span>
+                            <div className="min-w-0">
+                              <p className="text-[13px] font-semibold text-slate-900 group-hover:text-indigo-700 m-0 leading-snug">
+                                {item.title}
+                              </p>
+                              <p className="text-[11.5px] text-slate-500 m-0 mt-0.5 leading-snug">
+                                {item.desc}
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {activeGroupData.footerLinks && (
               <div className="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 px-2.5">
                 <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-                  Architecture &amp; Deployment
+                  {activeGroupData.footerLabel || "Architecture & Deployment"}
                 </span>
                 <div className="flex flex-wrap items-center gap-4">
                   {activeGroupData.footerLinks.map((lnk) => (
@@ -464,17 +486,36 @@ export default function Header() {
                   </button>
                   {expanded && (
                     <div className="pb-2 pl-2 flex flex-col gap-0.5">
-                      {group.columns
-                        .flatMap((c) => c.items)
-                        .map((item) => (
-                          <Link
-                            key={item.to}
-                            to={item.to}
-                            className="flex items-center min-h-[44px] rounded-lg px-3 py-2 text-[14px] font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 no-underline"
-                          >
-                            {item.title}
-                          </Link>
-                        ))}
+                      {group.simpleTextList ? (
+                        group.columns.map((col) => (
+                          <div key={col.heading} className="mt-1.5 first:mt-0.5">
+                            <p className="px-3 py-1 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-slate-400 m-0">
+                              {col.heading}
+                            </p>
+                            {col.items.map((item) => (
+                              <Link
+                                key={item.to}
+                                to={item.to}
+                                className="flex items-center min-h-[44px] rounded-lg px-3 py-2 text-[14px] font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 no-underline"
+                              >
+                                {item.title}
+                              </Link>
+                            ))}
+                          </div>
+                        ))
+                      ) : (
+                        group.columns
+                          .flatMap((c) => c.items)
+                          .map((item) => (
+                            <Link
+                              key={item.to}
+                              to={item.to}
+                              className="flex items-center min-h-[44px] rounded-lg px-3 py-2 text-[14px] font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 no-underline"
+                            >
+                              {item.title}
+                            </Link>
+                          ))
+                      )}
                       {group.footerLinks?.map((lnk) => (
                         <Link
                           key={lnk.to}
