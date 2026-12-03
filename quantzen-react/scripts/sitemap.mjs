@@ -43,6 +43,10 @@ const ROUTE_SOURCE_FILES = {
     "src/pages/WhitepapersHub.jsx",
     "src/data/whitepapersData.js",
   ],
+  "/whitepapers/connected-device-lifecycle-security": [
+    "src/pages/WhitepaperConnectedDeviceLifecycle.jsx",
+    "src/data/whitepapersData.js",
+  ],
   "/resources/whitepapers/why-iot-manufacturers-need-cryptographic-bill-of-materials": [
     "src/pages/WhitepaperIotCbom.jsx",
     "src/data/whitepapersData.js",
@@ -218,6 +222,7 @@ function buildWhitepaperMetaFromData(wp) {
     title: wp.seoTitle || `${wp.title} | QuantZen`,
     exactTitle: true,
     description: wp.seoDescription || wp.summary,
+    ...(wp.ogImage ? { ogImage: wp.ogImage } : {}),
     schemaType: "Article",
     ogType: "article",
     authorKey: "researchTeam",

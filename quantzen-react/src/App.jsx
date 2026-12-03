@@ -15,6 +15,7 @@ import NotFound from "./pages/NotFound";
 import WhitepapersHub from "./pages/WhitepapersHub";
 import WhitepaperQuantumEra from "./pages/WhitepaperQuantumEra";
 import WhitepaperIotCbom from "./pages/WhitepaperIotCbom";
+import WhitepaperConnectedDeviceLifecycle from "./pages/WhitepaperConnectedDeviceLifecycle";
 import ProductDetailPage from "./pages/ProductDetailPage";
 
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -121,6 +122,10 @@ export default function App() {
 
           {/* Whitepapers Hub & Published Whitepapers */}
           <Route path="/resources/whitepapers" element={<WhitepapersHub />} />
+          <Route
+            path="/whitepapers/connected-device-lifecycle-security"
+            element={<WhitepaperConnectedDeviceLifecycle />}
+          />
           <Route
             path="/resources/whitepapers/why-iot-manufacturers-need-cryptographic-bill-of-materials"
             element={<WhitepaperIotCbom />}

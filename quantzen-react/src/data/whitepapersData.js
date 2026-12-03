@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "003",
+    slug: "connected-device-lifecycle-security",
+    path: "/whitepapers/connected-device-lifecycle-security",
+    sourceFile: "src/pages/WhitepaperConnectedDeviceLifecycle.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 003",
+    shortTitle: "Securing the Connected Device Lifecycle",
+    title: "Securing the Connected Device Lifecycle",
+    subtitle:
+      "An End-to-End Approach to Supply Chain Security, Cryptographic Trust and Post-Quantum Readiness",
+    headline:
+      "Securing the Connected Device Lifecycle: An End-to-End Approach to Supply Chain Security, Cryptographic Trust and Post-Quantum Readiness",
+    seoTitle: "Connected Device Lifecycle Security | QuantZen",
+    seoDescription:
+      "Learn how manufacturers can secure connected devices across complex supply chains using secure design, SBOM, CBOM, crypto-agility and post-quantum readiness.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_003_Cover.png",
+    summary:
+      "An original 15-page educational whitepaper guiding product manufacturers, engineering leaders, and policymakers through connected device lifecycle security: covering multi-tier supply chains, hardware-backed identity, SBOM vs. CBOM visibility, OTA maintenance, EU CRA and NIST alignment, and post-quantum agility.",
+    audience:
+      "IoT & Embedded OEMs, Semiconductor & Telecom Leaders, Engineering Managers, CISOs & Policymakers",
+    edition: "December 2026 Edition",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    readTime: "16 min read",
+    pageCount: 15,
+    pdfUrl: "/QuantZen_Whitepaper_003_Connected_Device_Lifecycle.pdf",
+    pdfFilename: "QuantZen_Whitepaper_003_Connected_Device_Lifecycle.pdf",
+    pdfSizeLabel: "1.0 MB",
+    topics: [
+      "Device Lifecycle",
+      "Supply Chain",
+      "SBOM & CBOM",
+      "Crypto-Agility",
+      "PQC Readiness",
+    ],
+    highlights: [
+      "Six-layer product anatomy and seven-tier supply-chain dependency flows from silicon makers to cloud operators",
+      "Hardware root of trust, Secure Elements, X.509 certificates, and Secure Boot explained through a passport analogy",
+      "SBOM vs. CBOM (CycloneDX v1.6/v1.7 / ECMA-424) with an illustrative smart gateway inventory containing zero secrets",
+      "Authenticated A/B OTA updates, crypto-agility constraints, and EU CRA / NIST IR 8259 Rev. 1 / CSWP 39 clarity",
+    ],
+    status: "published",
+  },
+  {
     number: "002",
     slug: "why-iot-manufacturers-need-cryptographic-bill-of-materials",
     path: "/resources/whitepapers/why-iot-manufacturers-need-cryptographic-bill-of-materials",

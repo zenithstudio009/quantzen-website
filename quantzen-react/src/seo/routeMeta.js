@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/connected-device-lifecycle-security",
+    title: "Connected Device Lifecycle Security | QuantZen",
+    exactTitle: true,
+    description:
+      "Learn how manufacturers can secure connected devices across complex supply chains using secure design, SBOM, CBOM, crypto-agility and post-quantum readiness.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_003_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-03",
+    dateModified: "2026-12-03",
+    headline:
+      "Securing the Connected Device Lifecycle: An End-to-End Approach to Supply Chain Security, Cryptographic Trust and Post-Quantum Readiness",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 003 · Connected Device Lifecycle",
+        path: "/whitepapers/connected-device-lifecycle-security",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/resources/whitepapers/why-iot-manufacturers-need-cryptographic-bill-of-materials",
     title: "Why IoT Manufacturers Need a Cryptographic Bill of Materials | QuantZen",
     exactTitle: true,

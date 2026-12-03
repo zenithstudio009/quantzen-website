@@ -40,6 +40,7 @@ export default function PageMeta({
   description,
   path = "/",
   ogType = "website",
+  ogImage,
   noindex = false,
   breadcrumbs = [],
   schemaType = "WebPage",
@@ -60,6 +61,7 @@ export default function PageMeta({
       "Discover cryptographic risks, assess quantum readiness and plan PQC migration with QuantZen's agentic AI cybersecurity and cryptographic intelligence platform.";
     const canonical = buildCanonicalUrl(path);
     const robotsValue = noindex ? "noindex, nofollow" : "index, follow";
+    const resolvedOgImage = ogImage || SITE_CONFIG.defaultOgImage;
 
     document.title = fullTitle;
     upsertCanonical(canonical);
@@ -69,15 +71,16 @@ export default function PageMeta({
     upsertMeta("property", "og:url", canonical);
     upsertMeta("property", "og:title", fullTitle);
     upsertMeta("property", "og:description", desc);
-    upsertMeta("property", "og:image", SITE_CONFIG.defaultOgImage);
+    upsertMeta("property", "og:image", resolvedOgImage);
     upsertMeta("name", "twitter:title", fullTitle);
     upsertMeta("name", "twitter:description", desc);
-    upsertMeta("name", "twitter:image", SITE_CONFIG.defaultOgImage);
+    upsertMeta("name", "twitter:image", resolvedOgImage);
 
     const schemas = buildPageSchemas({
       title: fullTitle,
       description: desc,
       path,
+      ogImage: resolvedOgImage,
       breadcrumbs,
       schemaType,
       authorKey,
@@ -91,6 +94,7 @@ export default function PageMeta({
     description,
     path,
     ogType,
+    ogImage,
     noindex,
     breadcrumbs,
     schemaType,
