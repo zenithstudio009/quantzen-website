@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "004",
+    slug: "adding-pqc-to-firmware-embedded-designs",
+    path: "/whitepapers/adding-pqc-to-firmware-embedded-designs",
+    sourceFile: "src/pages/WhitepaperFirmwareEmbeddedPqc.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 004",
+    shortTitle: "Adding PQC to Firmware & Embedded Designs",
+    title: "Adding Post-Quantum Cryptography to Firmware and Embedded Designs",
+    subtitle:
+      "A Practical Engineering Guide to Bootloaders, Memory Budgets, Silicon Roots of Trust, and Crypto-Agile Firmware Architecture",
+    headline:
+      "Adding Post-Quantum Cryptography to Firmware and Embedded Designs: A Practical Engineering Guide to Bootloaders, Memory Budgets, Silicon Roots of Trust, and Crypto-Agile Firmware Architecture",
+    seoTitle: "How to Add PQC to Firmware & Embedded Designs | QuantZen",
+    seoDescription:
+      "Practical 15-page engineering guide to adding post-quantum cryptography (ML-KEM, ML-DSA, LMS SP 800-208) to embedded firmware, bootloaders, RTOS memory budgets, and constrained links.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_004_Cover.png",
+    summary:
+      "An open-access 15-page architectural handbook for embedded engineers and OEM product teams integrating NIST-standardized PQC (FIPS 203/204/205 and SP 800-208 LMS) into constrained microcontrollers: covering CBOM audits, MCU memory tiers, quantum-safe Secure Boot, TLV buffers, low-MTU radios, side-channel defenses, PSA Crypto abstraction, and safe canary OTA rollouts.",
+    audience:
+      "Embedded Systems Architects, Firmware Engineers, Silicon & IoT OEMs, RTOS & Bootloader Developers, Security Leads",
+    edition: "December 2026 Edition",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    readTime: "18 min read",
+    pageCount: 15,
+    pdfUrl: "/QuantZen_Whitepaper_004_Firmware_Embedded_PQC.pdf",
+    pdfFilename: "QuantZen_Whitepaper_004_Firmware_Embedded_PQC.pdf",
+    pdfSizeLabel: "1.4 MB",
+    topics: [
+      "Embedded PQC",
+      "Secure Boot",
+      "Firmware Architecture",
+      "Crypto-Agility",
+      "IoT Security",
+    ],
+    highlights: [
+      "Exact NIST FIPS 203/204/205 & SP 800-208 (LMS) byte footprints mapped across Tier 1, Tier 2 Cortex-M4/M33, and Tier 3 Linux silicon",
+      "Quantum-safe Secure Boot architecture (LMS vs. ML-DSA), OTP key-hash storage, TLV image trailers, and dual-bank A/B flash sizing",
+      "Low-MTU radio mitigations (127-byte IEEE 802.15.4 & DTLS 1.3), NTT/Keccak hardware offload, SP 800-90B TRNG health tests, and DPA masking",
+      "Production embedded toolchains (wolfSSL/wolfBoot, mbedTLS + PSA Crypto, pqm4), five-gate HIL verification, and CNSA 2.0 / EU CRA alignment",
+    ],
+    status: "published",
+  },
+  {
     number: "003",
     slug: "connected-device-lifecycle-security",
     path: "/whitepapers/connected-device-lifecycle-security",

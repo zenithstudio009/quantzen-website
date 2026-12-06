@@ -16,6 +16,7 @@ import WhitepapersHub from "./pages/WhitepapersHub";
 import WhitepaperQuantumEra from "./pages/WhitepaperQuantumEra";
 import WhitepaperIotCbom from "./pages/WhitepaperIotCbom";
 import WhitepaperConnectedDeviceLifecycle from "./pages/WhitepaperConnectedDeviceLifecycle";
+import WhitepaperFirmwareEmbeddedPqc from "./pages/WhitepaperFirmwareEmbeddedPqc";
 import ProductDetailPage from "./pages/ProductDetailPage";
 
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -122,6 +123,10 @@ export default function App() {
 
           {/* Whitepapers Hub & Published Whitepapers */}
           <Route path="/resources/whitepapers" element={<WhitepapersHub />} />
+          <Route
+            path="/whitepapers/adding-pqc-to-firmware-embedded-designs"
+            element={<WhitepaperFirmwareEmbeddedPqc />}
+          />
           <Route
             path="/whitepapers/connected-device-lifecycle-security"
             element={<WhitepaperConnectedDeviceLifecycle />}

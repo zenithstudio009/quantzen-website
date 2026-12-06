@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/adding-pqc-to-firmware-embedded-designs",
+    title: "How to Add PQC to Firmware & Embedded Designs | QuantZen",
+    exactTitle: true,
+    description:
+      "Practical 15-page engineering guide to adding post-quantum cryptography (ML-KEM, ML-DSA, LMS SP 800-208) to embedded firmware, bootloaders, RTOS memory budgets, and constrained links.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_004_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-07",
+    dateModified: "2026-12-07",
+    headline:
+      "Adding Post-Quantum Cryptography to Firmware and Embedded Designs: A Practical Engineering Guide to Bootloaders, Memory Budgets, Silicon Roots of Trust, and Crypto-Agile Firmware Architecture",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 004 · Firmware & Embedded PQC",
+        path: "/whitepapers/adding-pqc-to-firmware-embedded-designs",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/whitepapers/connected-device-lifecycle-security",
     title: "Connected Device Lifecycle Security | QuantZen",
     exactTitle: true,
