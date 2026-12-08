@@ -4,6 +4,17 @@ import { execSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { buildCanonicalUrl, buildPageSchemas } from "../src/seo/schema.js";
 import { getIndexableRoutes, writeSitemapFile, SITE_CONFIG } from "./sitemap.mjs";
+import { SOLUTIONS_DATA } from "../src/data/solutionsData.js";
+import { PRODUCTS_LIST } from "../src/data/productsData.js";
+import { ALL_CATALOG_SOLUTIONS } from "../src/data/solutionCatalogData.js";
+
+// Visible FAQ blocks rendered by SolutionPage.jsx / ProductDetailPage.jsx, keyed by route path.
+// Used to emit matching FAQPage JSON-LD in the prerendered HTML.
+const FAQS_BY_PATH = new Map(
+  [...Object.values(SOLUTIONS_DATA), ...PRODUCTS_LIST, ...ALL_CATALOG_SOLUTIONS]
+    .filter((entry) => entry?.path && Array.isArray(entry.faqs) && entry.faqs.length > 0)
+    .map((entry) => [entry.path, entry.faqs])
+);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -27,7 +38,9 @@ function injectHeadAndBody(template, meta, appHtml, { isNotFound = false } = {})
   const ogType = meta.ogType || "website";
   const ogImage = meta.ogImage || SITE_CONFIG.defaultOgImage;
 
-  const schemas = isNotFound ? [] : buildPageSchemas({ ...meta, title: fullTitle });
+  const schemas = isNotFound
+    ? []
+    : buildPageSchemas({ ...meta, title: fullTitle, faqs: FAQS_BY_PATH.get(meta.path) });
   const schemaTags = schemas
     .map(
       (s) =>

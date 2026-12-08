@@ -119,6 +119,7 @@ export default function SolutionPage({ slug }) {
         breadcrumbs={meta.breadcrumbs}
         schemaType={meta.schemaType}
         softwareName={meta.softwareName}
+        faqs={data.faqs}
       />
 
       <Section className="bg-[#07071a] text-white border-b border-indigo-500/20">

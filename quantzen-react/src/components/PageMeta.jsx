@@ -49,6 +49,7 @@ export default function PageMeta({
   dateModified,
   headline,
   exactTitle = false,
+  faqs,
 }) {
   useEffect(() => {
     const fullTitle = exactTitle
@@ -87,6 +88,7 @@ export default function PageMeta({
       datePublished,
       dateModified,
       headline,
+      faqs,
     });
     upsertSchemaScripts(schemas);
   }, [
@@ -103,6 +105,7 @@ export default function PageMeta({
     dateModified,
     headline,
     exactTitle,
+    faqs,
   ]);
 
   return null;

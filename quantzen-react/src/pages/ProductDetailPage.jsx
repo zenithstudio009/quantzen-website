@@ -123,6 +123,7 @@ export default function ProductDetailPage({ slug }) {
         breadcrumbs={meta.breadcrumbs}
         schemaType="SoftwareApplication"
         softwareName={data.name}
+        faqs={data.faqs}
       />
 
       {/* Executive Hero + Custom Product Animated Visual */}

@@ -142,6 +142,30 @@ export function buildWebPageSchema(meta) {
   };
 }
 
+// FAQPage JSON-LD mirrors the visible "Frequently Asked Questions" block rendered by
+// SolutionPage.jsx and ProductDetailPage.jsx. Only emit when Q&A pairs are rendered on-page.
+export function buildFaqPageSchema(meta) {
+  const faqs = (meta.faqs || []).filter(
+    (f) => f && typeof f.q === "string" && typeof f.a === "string" && f.q.trim() && f.a.trim()
+  );
+  if (faqs.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${buildCanonicalUrl(meta.path)}#faq`,
+    url: buildCanonicalUrl(meta.path),
+    inLanguage: "en",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q.trim(),
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a.trim(),
+      },
+    })),
+  };
+}
+
 export function buildPageSchemas(meta) {
   const schemas = [buildOrganizationSchema(), buildWebsiteSchema(), buildWebPageSchema(meta)];
   if (meta.breadcrumbs && meta.breadcrumbs.length > 0) {
@@ -162,6 +186,10 @@ export function buildPageSchemas(meta) {
       url: SITE_CONFIG.authors.ashish.url,
       worksFor: { "@id": `${SITE_CONFIG.domain}/#organization` },
     });
+  }
+  const faqSchema = buildFaqPageSchema(meta);
+  if (faqSchema) {
+    schemas.push(faqSchema);
   }
   return schemas;
 }

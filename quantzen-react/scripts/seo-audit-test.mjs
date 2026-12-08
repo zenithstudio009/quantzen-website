@@ -60,6 +60,18 @@ function stripTags(html) {
     .trim();
 }
 
+function decodeHtmlEntities(text) {
+  return text
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&");
+}
+
 async function runTests() {
   assert.ok(fs.existsSync(distDir), "dist/ directory must exist. Run npm run build first.");
   const publicRobotsPath = path.join(rootDir, "public", "robots.txt");
@@ -158,6 +170,27 @@ async function runTests() {
       assert.ok(jsonLdMatches.length >= 3, `Expected JSON-LD schemas on ${pathname}`);
       for (const m of jsonLdMatches) {
         JSON.parse(m[1]);
+      }
+
+      // Verify visible FAQ sections ship matching FAQPage JSON-LD (and vice versa)
+      const parsedSchemas = jsonLdMatches.map((m) => JSON.parse(m[1]));
+      const faqSchemas = parsedSchemas.filter((s) => s["@type"] === "FAQPage");
+      const hasVisibleFaq = />\s*Frequently Asked Questions\s*</.test(rootSplit);
+      if (hasVisibleFaq) {
+        assert.equal(faqSchemas.length, 1, `Expected exactly 1 FAQPage JSON-LD on ${pathname} (visible FAQ section found)`);
+      }
+      for (const faq of faqSchemas) {
+        assert.ok(hasVisibleFaq, `FAQPage JSON-LD on ${pathname} without a visible FAQ section`);
+        assert.ok(Array.isArray(faq.mainEntity) && faq.mainEntity.length > 0, `Empty FAQPage mainEntity on ${pathname}`);
+        const visibleText = decodeHtmlEntities(stripTags(rootSplit)).replace(/\s+/g, " ");
+        for (const q of faq.mainEntity) {
+          assert.equal(q["@type"], "Question", `Invalid FAQ Question type on ${pathname}`);
+          assert.ok(q.acceptedAnswer?.["@type"] === "Answer" && q.acceptedAnswer.text, `Missing FAQ answer on ${pathname}`);
+          assert.ok(
+            visibleText.includes(q.name.replace(/\s+/g, " ").trim()),
+            `FAQPage question not visible on ${pathname}: "${q.name}"`
+          );
+        }
       }
 
       // Verify verified certificate IDs appear in footer and no confidential markers leak into HTML
