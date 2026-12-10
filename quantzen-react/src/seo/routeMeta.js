@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/securing-agentic-ai-post-quantum-era",
+    title: "Securing Agentic AI Systems in the Post-Quantum Era | QuantZen",
+    exactTitle: true,
+    description:
+      "15-page technical whitepaper on securing autonomous AI agents, MCP tool buses, SPIFFE/ML-DSA identity, AEAD secret isolation, bubblewrap sandboxes, and hybrid X25519MLKEM768 transport.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_005_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-10",
+    dateModified: "2026-12-10",
+    headline:
+      "Securing Agentic AI Systems in the Post-Quantum Era: Cryptographic Identity, Ephemeral Credentials, Zero-Trust Tool Execution, and Quantum-Safe Governance for Autonomous Workflows",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 005 · Agentic AI & PQC Security",
+        path: "/whitepapers/securing-agentic-ai-post-quantum-era",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/whitepapers/adding-pqc-to-firmware-embedded-designs",
     title: "How to Add PQC to Firmware & Embedded Designs | QuantZen",
     exactTitle: true,

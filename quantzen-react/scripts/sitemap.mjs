@@ -43,6 +43,10 @@ const ROUTE_SOURCE_FILES = {
     "src/pages/WhitepapersHub.jsx",
     "src/data/whitepapersData.js",
   ],
+  "/whitepapers/securing-agentic-ai-post-quantum-era": [
+    "src/pages/WhitepaperAgenticAiSecurity.jsx",
+    "src/data/whitepapersData.js",
+  ],
   "/whitepapers/adding-pqc-to-firmware-embedded-designs": [
     "src/pages/WhitepaperFirmwareEmbeddedPqc.jsx",
     "src/data/whitepapersData.js",

@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "005",
+    slug: "securing-agentic-ai-post-quantum-era",
+    path: "/whitepapers/securing-agentic-ai-post-quantum-era",
+    sourceFile: "src/pages/WhitepaperAgenticAiSecurity.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 005",
+    shortTitle: "Securing Agentic AI in the Post-Quantum Era",
+    title: "Securing Agentic AI Systems in the Post-Quantum Era",
+    subtitle:
+      "Cryptographic Identity, Ephemeral Credentials, Zero-Trust Tool Execution, and Quantum-Safe Governance for Autonomous Workflows",
+    headline:
+      "Securing Agentic AI Systems in the Post-Quantum Era: Cryptographic Identity, Ephemeral Credentials, Zero-Trust Tool Execution, and Quantum-Safe Governance for Autonomous Workflows",
+    seoTitle: "Securing Agentic AI Systems in the Post-Quantum Era | QuantZen",
+    seoDescription:
+      "15-page technical whitepaper on securing autonomous AI agents, MCP tool buses, SPIFFE/ML-DSA identity, AEAD secret isolation, bubblewrap sandboxes, and hybrid X25519MLKEM768 transport.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_005_Cover.png",
+    summary:
+      "An open-access 15-page architectural guide for AI security architects and CISOs uniting zero-trust agentic execution with NIST post-quantum cryptography: covering prompt-injection threat models, SPIFFE/ML-DSA workload identity, capability brokers, X25519MLKEM768 MCP security, bubblewrap sandboxing, ML-BOM + CBOM provenance, and SHA-256 audit chains.",
+    audience:
+      "AI Security Architects, CISOs, Platform & DevSecOps Leads, Sovereign Cloud Engineers",
+    edition: "December 10, 2026 Edition",
+    publishedAt: "2026-12-10",
+    updatedAt: "2026-12-10",
+    readTime: "18 min read",
+    pageCount: 15,
+    pdfUrl: "/QuantZen_Whitepaper_005_Agentic_AI_PQC_Security.pdf",
+    pdfFilename: "QuantZen_Whitepaper_005_Agentic_AI_PQC_Security.pdf",
+    pdfSizeLabel: "1.1 MB",
+    topics: [
+      "Agentic AI",
+      "Post-Quantum Cryptography",
+      "Zero-Trust Identity",
+      "MCP Security",
+      "Crypto-Agility",
+    ],
+    highlights: [
+      "Threat model of multi-agent workflows: indirect prompt injection, confused deputy token abuse, SSRF pivoting, and HNDL capture",
+      "SPIFFE/SPIRE workload identity with FIPS 204 ML-DSA-65 SVIDs and attenuated human-plus-agent delegation tokens",
+      "AEAD capability-broker pattern keeping raw OAuth/API secrets outside LLM prompts alongside X25519MLKEM768 MCP transport",
+      "Fail-closed bubblewrap sandboxes, CycloneDX 1.6 ML-BOM + CBOM convergence, SSRF-safe Red Agents, and SHA-256 audit receipts",
+    ],
+    status: "published",
+  },
+  {
     number: "004",
     slug: "adding-pqc-to-firmware-embedded-designs",
     path: "/whitepapers/adding-pqc-to-firmware-embedded-designs",
