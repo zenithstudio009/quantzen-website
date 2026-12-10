@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/pqc-migration-banking-payment-sovereign-cloud",
+    title: "Zero-Downtime PQC Migration for Banking & Sovereign Cloud | QuantZen",
+    exactTitle: true,
+    description:
+      "15-page technical whitepaper on zero-downtime post-quantum migration for core banking, payment switches, hybrid X25519MLKEM768 TLS 1.3, eBPF live-wire telemetry, KMS/HSM envelopes, and air-gapped perimeters.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_006_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-10",
+    dateModified: "2026-12-10",
+    headline:
+      "Zero-Downtime Post-Quantum Migration for Banking, Payment Rails, and Sovereign Cloud Infrastructure: Hybrid TLS 1.3, HSM & KMS Envelope Modernization, eBPF Live-Wire Telemetry, Fixed-Buffer Agility, and Sandboxed Verification",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 006 · Banking & Sovereign Cloud PQC",
+        path: "/whitepapers/pqc-migration-banking-payment-sovereign-cloud",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/whitepapers/securing-agentic-ai-post-quantum-era",
     title: "Securing Agentic AI Systems in the Post-Quantum Era | QuantZen",
     exactTitle: true,

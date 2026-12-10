@@ -18,6 +18,7 @@ import WhitepaperIotCbom from "./pages/WhitepaperIotCbom";
 import WhitepaperConnectedDeviceLifecycle from "./pages/WhitepaperConnectedDeviceLifecycle";
 import WhitepaperFirmwareEmbeddedPqc from "./pages/WhitepaperFirmwareEmbeddedPqc";
 import WhitepaperAgenticAiSecurity from "./pages/WhitepaperAgenticAiSecurity";
+import WhitepaperBankingSovereignPqc from "./pages/WhitepaperBankingSovereignPqc";
 import ProductDetailPage from "./pages/ProductDetailPage";
 
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -124,6 +125,10 @@ export default function App() {
 
           {/* Whitepapers Hub & Published Whitepapers */}
           <Route path="/resources/whitepapers" element={<WhitepapersHub />} />
+          <Route
+            path="/whitepapers/pqc-migration-banking-payment-sovereign-cloud"
+            element={<WhitepaperBankingSovereignPqc />}
+          />
           <Route
             path="/whitepapers/securing-agentic-ai-post-quantum-era"
             element={<WhitepaperAgenticAiSecurity />}

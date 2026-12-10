@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "006",
+    slug: "pqc-migration-banking-payment-sovereign-cloud",
+    path: "/whitepapers/pqc-migration-banking-payment-sovereign-cloud",
+    sourceFile: "src/pages/WhitepaperBankingSovereignPqc.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 006",
+    shortTitle: "Zero-Downtime PQC for Banking & Sovereign Cloud",
+    title: "Zero-Downtime Post-Quantum Migration for Banking, Payment Rails, and Sovereign Cloud Infrastructure",
+    subtitle:
+      "Hybrid TLS 1.3, HSM & KMS Envelope Modernization, eBPF Live-Wire Telemetry, Fixed-Buffer Agility, and Sandboxed Verification",
+    headline:
+      "Zero-Downtime Post-Quantum Migration for Banking, Payment Rails, and Sovereign Cloud Infrastructure: Hybrid TLS 1.3, HSM & KMS Envelope Modernization, eBPF Live-Wire Telemetry, Fixed-Buffer Agility, and Sandboxed Verification",
+    seoTitle: "Zero-Downtime PQC Migration for Banking & Sovereign Cloud | QuantZen",
+    seoDescription:
+      "15-page technical whitepaper on zero-downtime post-quantum migration for core banking, payment switches, hybrid X25519MLKEM768 TLS 1.3, eBPF live-wire telemetry, KMS/HSM envelopes, and air-gapped perimeters.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_006_Cover.png",
+    summary:
+      "An open-access 15-page engineering guide for banking CISOs, payment switch architects, and sovereign cloud operators migrating high-availability systems to NIST PQC without rip-and-replace outages: uniting 6-language AST & binary CBOM discovery, Linux eBPF libssl wire probes, fixed-buffer agility checks, X25519MLKEM768 TLS 1.3, KMS/HSM envelope modernization, bubblewrap sandboxing, and SHA-256 audit trails.",
+    audience:
+      "Banking CISOs, Payment Switch Architects, Sovereign Cloud & PKI/HSM Leads, Core Infrastructure Engineers",
+    edition: "December 10, 2026 Edition",
+    publishedAt: "2026-12-10",
+    updatedAt: "2026-12-10",
+    readTime: "18 min read",
+    pageCount: 15,
+    pdfUrl: "/QuantZen_Whitepaper_006_Banking_Payment_Sovereign_PQC.pdf",
+    pdfFilename: "QuantZen_Whitepaper_006_Banking_Payment_Sovereign_PQC.pdf",
+    pdfSizeLabel: "1.2 MB",
+    topics: [
+      "Banking & Payments",
+      "Post-Quantum Cryptography",
+      "Hybrid TLS 1.3",
+      "Sovereign Cloud",
+      "Crypto-Agility",
+    ],
+    highlights: [
+      "Correlating 6-language Tree-sitter AST and compiled binary CBOMs with read-only Linux eBPF libssl live-wire telemetry",
+      "Eliminating fixed-buffer truncation (/cbom/agility), CWE-338 weak PRNGs, and hardcoded key custody risks before cutover",
+      "Phased X25519MLKEM768 TLS 1.3, ISO 20022/payment switch coexistence, and 11-service cloud KMS/HSM envelope wrapping",
+      "Air-gapped perimeter execution, fail-closed bubblewrap verification, Mosca/Qiskit risk ranking, and RBI Q-SAFE / DPDP / DORA audit trails",
+    ],
+    status: "published",
+  },
+  {
     number: "005",
     slug: "securing-agentic-ai-post-quantum-era",
     path: "/whitepapers/securing-agentic-ai-post-quantum-era",

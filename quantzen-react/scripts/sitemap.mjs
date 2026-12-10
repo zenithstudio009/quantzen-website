@@ -43,6 +43,10 @@ const ROUTE_SOURCE_FILES = {
     "src/pages/WhitepapersHub.jsx",
     "src/data/whitepapersData.js",
   ],
+  "/whitepapers/pqc-migration-banking-payment-sovereign-cloud": [
+    "src/pages/WhitepaperBankingSovereignPqc.jsx",
+    "src/data/whitepapersData.js",
+  ],
   "/whitepapers/securing-agentic-ai-post-quantum-era": [
     "src/pages/WhitepaperAgenticAiSecurity.jsx",
     "src/data/whitepapersData.js",
