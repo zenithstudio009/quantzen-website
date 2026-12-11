@@ -19,10 +19,10 @@ import Section from "../components/Section";
 import CtaBand from "../components/CtaBand";
 import { WHITEPAPERS } from "../data/whitepapersData";
 import { trackEvent } from "../lib/analytics";
+import { useWhitepaperDownload } from "../context/WhitepaperDownloadContext";
 
 const WP = WHITEPAPERS.find((w) => w.number === "005");
 const PAGE_URL = `https://www.quantzenpqc.com${WP.path}`;
-const PDF_URL = WP.pdfUrl;
 
 const TOC_ITEMS = [
   { id: "executive-summary", num: "01", label: "Why Autonomous AI Expands Risk" },
@@ -245,12 +245,15 @@ export default function WhitepaperAgenticAiSecurity() {
     }
   };
 
+  const { openDownloadModal } = useWhitepaperDownload();
+
   const trackDownload = (location) => {
     trackEvent("whitepaper_download", {
       whitepaper_number: WP.number,
       slug: WP.slug,
       location,
     });
+    openDownloadModal(WP, `wp005_${location}`);
   };
 
   const linkedinShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(PAGE_URL)}`;
@@ -348,30 +351,27 @@ export default function WhitepaperAgenticAiSecurity() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <BookOpen size={14} className="text-[#13BCE5]" />
-                  Free open access
+                  Email &amp; PDF edition
                 </span>
               </div>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href={PDF_URL}
-                  download={WP.pdfFilename}
+                <button
+                  type="button"
                   onClick={() => trackDownload("hero_download")}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#13BCE5] hover:bg-[#3ad0f4] px-6 py-3 text-[14px] font-semibold text-[#071B35] no-underline shadow-sm transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#13BCE5] hover:bg-[#3ad0f4] px-6 py-3 text-[14px] font-semibold text-[#071B35] border-0 cursor-pointer shadow-sm transition-colors"
                 >
                   <Download size={16} />
                   <span>Download 15-Page PDF ({WP.pdfSizeLabel})</span>
-                </a>
-                <a
-                  href={PDF_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                </button>
+                <button
+                  type="button"
                   onClick={() => trackDownload("hero_open_tab")}
-                  className="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-white/10 hover:bg-white/20 px-5 py-3 text-[14px] font-semibold text-white no-underline transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-white/10 hover:bg-white/20 px-5 py-3 text-[14px] font-semibold text-white cursor-pointer transition-colors"
                 >
                   <ExternalLink size={15} />
-                  <span>Open PDF in Tab</span>
-                </a>
+                  <span>Email PDF Edition</span>
+                </button>
                 <button
                   type="button"
                   onClick={handleCopy}
@@ -441,15 +441,14 @@ export default function WhitepaperAgenticAiSecurity() {
                 <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#071B35] m-0">
                   Download &amp; Share
                 </p>
-                <a
-                  href={PDF_URL}
-                  download={WP.pdfFilename}
+                <button
+                  type="button"
                   onClick={() => trackDownload("sidebar_download")}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-[#071B35] hover:bg-[#1262C5] px-4 py-2.5 text-[13px] font-semibold text-white no-underline transition-colors"
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#071B35] hover:bg-[#1262C5] px-4 py-2.5 text-[13px] font-semibold text-white border-0 cursor-pointer transition-colors"
                 >
                   <Download size={14} />
                   <span>Download Full PDF</span>
-                </a>
+                </button>
                 <div className="flex gap-2">
                   <a
                     href={linkedinShare}

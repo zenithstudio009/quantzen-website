@@ -17,10 +17,10 @@ import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import CtaBand from "../components/CtaBand";
 import { WHITEPAPERS } from "../data/whitepapersData";
+import { useWhitepaperDownload } from "../context/WhitepaperDownloadContext";
 
 const WP = WHITEPAPERS.find((w) => w.number === "002");
 const PAGE_URL = `https://www.quantzenpqc.com${WP.path}`;
-const PDF_URL = WP.pdfUrl;
 
 const TOC_ITEMS = [
   { id: "chapter-01", num: "01", label: "Connected Products Live Longer Than Their Cryptography" },
@@ -336,6 +336,7 @@ export default function WhitepaperIotCbom() {
   };
 
   const linkedinShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(PAGE_URL)}`;
+  const { openDownloadModal } = useWhitepaperDownload();
   const xShare = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
     "Why IoT Manufacturers Need a Cryptographic Bill of Materials (Whitepaper 002 from QuantZen)"
   )}&url=${encodeURIComponent(PAGE_URL)}`;
@@ -425,28 +426,27 @@ export default function WhitepaperIotCbom() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <BookOpen size={14} className="text-[#13BCE5]" />
-                  Free open access
+                  Email &amp; PDF edition
                 </span>
               </div>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href={PDF_URL}
-                  download={WP.pdfFilename}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#13BCE5] hover:bg-[#3ad0f4] px-6 py-3 text-[14px] font-semibold text-[#071B35] no-underline shadow-sm transition-colors"
+                <button
+                  type="button"
+                  onClick={() => openDownloadModal(WP, "wp002_hero_download")}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#13BCE5] hover:bg-[#3ad0f4] px-6 py-3 text-[14px] font-semibold text-[#071B35] border-0 cursor-pointer shadow-sm transition-colors"
                 >
                   <Download size={16} />
-                  Download 15-Page PDF ({WP.pdfSizeLabel})
-                </a>
-                <a
-                  href={PDF_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-white/10 hover:bg-white/20 px-5 py-3 text-[14px] font-semibold text-white no-underline transition-colors"
+                  <span>Download 15-Page PDF ({WP.pdfSizeLabel})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openDownloadModal(WP, "wp002_hero_email")}
+                  className="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-white/10 hover:bg-white/20 px-5 py-3 text-[14px] font-semibold text-white cursor-pointer transition-colors"
                 >
-                  Open PDF Edition
+                  <span>Email PDF Edition</span>
                   <ExternalLink size={14} />
-                </a>
+                </button>
               </div>
             </div>
 

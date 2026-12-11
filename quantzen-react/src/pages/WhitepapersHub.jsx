@@ -16,11 +16,13 @@ import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import CtaBand from "../components/CtaBand";
 import { WHITEPAPERS } from "../data/whitepapersData";
+import { useWhitepaperDownload } from "../context/WhitepaperDownloadContext";
 
 const ALL_TOPICS = ["All", ...Array.from(new Set(WHITEPAPERS.flatMap((wp) => wp.topics)))];
 
 export default function WhitepapersHub() {
   const [activeTopic, setActiveTopic] = useState("All");
+  const { openDownloadModal } = useWhitepaperDownload();
 
   const latest = WHITEPAPERS[0];
   const filtered =
@@ -61,7 +63,7 @@ export default function WhitepapersHub() {
               Open-access 15-page whitepapers authored by the QuantNexus Technology Research Team on
               Post-Quantum Cryptography, Cryptographic Bills of Materials (CBOM), connected hardware
               security, and global compliance readiness. Read online or download print-ready A4 PDF
-              editions with no registration required.
+              editions via verified email delivery.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -153,14 +155,14 @@ export default function WhitepapersHub() {
                       <span>Read Full Web Edition</span>
                       <ArrowRight size={15} />
                     </Link>
-                    <a
-                      href={latest.pdfUrl}
-                      download={latest.pdfFilename}
-                      className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white hover:border-indigo-400 hover:text-indigo-700 px-5 py-2.5 min-h-[44px] text-[14px] font-semibold text-slate-800 no-underline transition-colors"
+                    <button
+                      type="button"
+                      onClick={() => openDownloadModal(latest, "hub_featured_download")}
+                      className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white hover:border-indigo-400 hover:text-indigo-700 px-5 py-2.5 min-h-[44px] text-[14px] font-semibold text-slate-800 cursor-pointer transition-colors"
                     >
                       <Download size={15} />
                       <span>Download PDF ({latest.pdfSizeLabel})</span>
-                    </a>
+                    </button>
                   </div>
                 </div>
 
@@ -181,14 +183,13 @@ export default function WhitepapersHub() {
                       <Clock size={13} className="text-indigo-500" />
                       {latest.readTime} &middot; {latest.pageCount} pages
                     </span>
-                    <a
-                      href={latest.pdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-[#1262C5] no-underline hover:underline"
+                    <button
+                      type="button"
+                      onClick={() => openDownloadModal(latest, "hub_featured_open")}
+                      className="inline-flex items-center gap-1 font-semibold text-[#1262C5] bg-transparent border-0 p-0 cursor-pointer hover:underline"
                     >
-                      Open PDF <ExternalLink size={12} />
-                    </a>
+                      Get PDF via Email <ExternalLink size={12} />
+                    </button>
                   </div>
                 </div>
               </div>
@@ -284,14 +285,14 @@ export default function WhitepapersHub() {
                       <span>Read Whitepaper</span>
                       <ArrowRight size={14} />
                     </Link>
-                    <a
-                      href={wp.pdfUrl}
-                      download={wp.pdfFilename}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 hover:border-indigo-400 hover:text-indigo-700 px-3.5 py-2 min-h-[40px] text-[12.5px] font-semibold text-slate-700 no-underline transition-colors"
+                    <button
+                      type="button"
+                      onClick={() => openDownloadModal(wp, "hub_card_download")}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 hover:border-indigo-400 hover:text-indigo-700 px-3.5 py-2 min-h-[40px] text-[12.5px] font-semibold text-slate-700 cursor-pointer transition-colors"
                     >
                       <Download size={13} />
                       <span>PDF ({wp.pdfSizeLabel})</span>
-                    </a>
+                    </button>
                   </div>
                 </article>
               ))}

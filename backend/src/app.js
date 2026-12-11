@@ -3,6 +3,7 @@ import cors from "cors";
 
 import contactRoutes from "./routes/contact.routes.js";
 import newsletterRoutes from "./routes/newsletter.routes.js";
+import whitepaperRoutes from "./routes/whitepaper.routes.js";
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/contact", contactRoutes);
 app.use("/api/newsletter", newsletterRoutes);
+app.use("/api/whitepaper-download", whitepaperRoutes);
 
 // 404 fallback
 app.use((req, res) => {

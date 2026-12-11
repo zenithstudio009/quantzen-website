@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "./i18n/LanguageContext";
+import { WhitepaperDownloadProvider } from "./context/WhitepaperDownloadContext";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Product from "./pages/Product";
@@ -48,6 +49,7 @@ function RouteFallback() {
 export default function App() {
   return (
     <LanguageProvider>
+      <WhitepaperDownloadProvider>
       <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route element={<Layout />}>
@@ -171,6 +173,7 @@ export default function App() {
         </Route>
       </Routes>
       </Suspense>
+      </WhitepaperDownloadProvider>
     </LanguageProvider>
   );
 }

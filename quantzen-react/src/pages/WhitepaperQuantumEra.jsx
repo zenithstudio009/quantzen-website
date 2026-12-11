@@ -16,10 +16,12 @@ import PageMeta from "../components/PageMeta";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import CtaBand from "../components/CtaBand";
+import { WHITEPAPERS } from "../data/whitepapersData";
+import { useWhitepaperDownload } from "../context/WhitepaperDownloadContext";
 
+const WP = WHITEPAPERS.find((w) => w.number === "001");
 const PAGE_URL =
   "https://www.quantzenpqc.com/resources/whitepapers/understanding-post-quantum-cryptography";
-const PDF_URL = "/QuantZen_Whitepaper_001_The_Quantum_Era.pdf";
 
 const TOC_ITEMS = [
   { id: "chapter-01", num: "01", label: "Our World Runs on Digital Trust" },
@@ -202,6 +204,7 @@ export default function WhitepaperQuantumEra() {
   };
 
   const linkedinShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(PAGE_URL)}`;
+  const { openDownloadModal } = useWhitepaperDownload();
   const xShare = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
     "The Quantum Era: Understanding the Future of Digital Security (Free 15-page non-technical whitepaper from QuantZen)"
   )}&url=${encodeURIComponent(PAGE_URL)}`;
@@ -286,28 +289,27 @@ export default function WhitepaperQuantumEra() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <BookOpen size={14} className="text-[#13BCE5]" />
-                  No registration required
+                  Email &amp; PDF edition
                 </span>
               </div>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href={PDF_URL}
-                  download="QuantZen_Whitepaper_001_The_Quantum_Era.pdf"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#13BCE5] hover:bg-[#3ad0f4] px-6 py-3 text-[14px] font-semibold text-[#071B35] no-underline shadow-sm transition-colors"
+                <button
+                  type="button"
+                  onClick={() => openDownloadModal(WP, "wp001_hero_download")}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#13BCE5] hover:bg-[#3ad0f4] px-6 py-3 text-[14px] font-semibold text-[#071B35] border-0 cursor-pointer shadow-sm transition-colors"
                 >
                   <Download size={16} />
-                  Download 15-Page PDF (2.2 MB)
-                </a>
-                <a
-                  href={PDF_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-white/10 hover:bg-white/20 px-5 py-3 text-[14px] font-semibold text-white no-underline transition-colors"
+                  <span>Download 15-Page PDF (2.2 MB)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openDownloadModal(WP, "wp001_hero_email")}
+                  className="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-white/10 hover:bg-white/20 px-5 py-3 text-[14px] font-semibold text-white cursor-pointer transition-colors"
                 >
-                  Open PDF Edition
+                  <span>Email PDF Edition</span>
                   <ExternalLink size={14} />
-                </a>
+                </button>
               </div>
             </div>
 
