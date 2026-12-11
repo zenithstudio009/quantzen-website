@@ -12,6 +12,7 @@ import {
   FileText,
 } from "lucide-react";
 import { trackEvent } from "../lib/analytics";
+import { useWhitepaperDownload } from "../context/WhitepaperDownloadContext";
 
 function triggerBrowserDownload(url, filename) {
   if (typeof document === "undefined" || !url) return;
@@ -28,6 +29,7 @@ export default function WhitepaperDownloadModal({ request, onClose }) {
   const whitepaper = request?.whitepaper || null;
   const source = request?.source || "whitepapers";
   const apiBase = import.meta.env.VITE_API_URL || "";
+  const { markUnlocked } = useWhitepaperDownload();
 
   const [form, setForm] = useState({
     name: "",
@@ -174,6 +176,8 @@ export default function WhitepaperDownloadModal({ request, onClose }) {
         whitepaper_slug: whitepaper.slug,
         source,
       });
+
+      markUnlocked(whitepaper.slug);
 
       setUnlockedResult({
         name: cleanName,

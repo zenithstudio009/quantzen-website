@@ -16,6 +16,7 @@ import PageMeta from "../components/PageMeta";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import CtaBand from "../components/CtaBand";
+import WhitepaperContentGate from "../components/WhitepaperContentGate";
 import { WHITEPAPERS } from "../data/whitepapersData";
 import { useWhitepaperDownload } from "../context/WhitepaperDownloadContext";
 
@@ -363,6 +364,7 @@ export default function WhitepaperQuantumEra() {
       </Section>
 
       {/* Main Article + Sticky Table of Contents */}
+      <WhitepaperContentGate whitepaper={WP}>
       <Section className="bg-white">
         <Wrap>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -1104,13 +1106,14 @@ export default function WhitepaperQuantumEra() {
               <CtaBand
                 eyebrow="QuantZen™ by QuantNexus"
                 heading="Ready to explore practical cryptographic discovery?"
-                body="Download the complete 15-page PDF edition or try our free interactive Quantum Readiness Assessment with no registration required."
+                body="Download the complete 15-page PDF edition or try our free interactive Quantum Readiness Assessment via verified email delivery."
                 ctaLabel="Request Enterprise Briefing →"
               />
             </article>
           </div>
         </Wrap>
       </Section>
+      </WhitepaperContentGate>
     </>
   );
 }

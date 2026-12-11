@@ -17,6 +17,7 @@ import PageMeta from "../components/PageMeta";
 import Wrap from "../components/Wrap";
 import Section from "../components/Section";
 import CtaBand from "../components/CtaBand";
+import WhitepaperContentGate from "../components/WhitepaperContentGate";
 import { WHITEPAPERS } from "../data/whitepapersData";
 import { trackEvent } from "../lib/analytics";
 import { useWhitepaperDownload } from "../context/WhitepaperDownloadContext";
@@ -412,6 +413,7 @@ export default function WhitepaperAgenticAiSecurity() {
       </Section>
 
       {/* Main Article & Sticky TOC */}
+      <WhitepaperContentGate whitepaper={WP}>
       <Section className="bg-white">
         <Wrap>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -1016,6 +1018,7 @@ export default function WhitepaperAgenticAiSecurity() {
           </div>
         </Wrap>
       </Section>
+      </WhitepaperContentGate>
     </>
   );
 }
