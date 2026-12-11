@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/post-quantum-software-supply-chain-ci-cd-provenance",
+    title: "Post-Quantum Software Supply Chain & CI/CD Security | QuantZen",
+    exactTitle: true,
+    description:
+      "15-page technical whitepaper on securing software supply chains and CI/CD pipelines with ML-DSA and SLH-DSA signing, ephemeral OIDC identity, CycloneDX 1.6 CBOM gates, and hermetic bubblewrap sandboxes.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_007_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-11",
+    dateModified: "2026-12-11",
+    headline:
+      "Post-Quantum Software Supply Chain Security: Signed Provenance, CycloneDX CBOM Gates, and Hermetic CI/CD Pipelines: ML-DSA and SLH-DSA Artifact Signing, Ephemeral OIDC Build Identity, OCI Registry Sizing, Fixed-Buffer PR Gates, and Tamper-Evident Audit Chains",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 007 · Software Supply Chain PQC",
+        path: "/whitepapers/post-quantum-software-supply-chain-ci-cd-provenance",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/whitepapers/pqc-migration-banking-payment-sovereign-cloud",
     title: "Zero-Downtime PQC Migration for Banking & Sovereign Cloud | QuantZen",
     exactTitle: true,

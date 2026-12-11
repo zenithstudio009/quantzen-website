@@ -43,6 +43,10 @@ const ROUTE_SOURCE_FILES = {
     "src/pages/WhitepapersHub.jsx",
     "src/data/whitepapersData.js",
   ],
+  "/whitepapers/post-quantum-software-supply-chain-ci-cd-provenance": [
+    "src/pages/WhitepaperSoftwareSupplyChainPqc.jsx",
+    "src/data/whitepapersData.js",
+  ],
   "/whitepapers/pqc-migration-banking-payment-sovereign-cloud": [
     "src/pages/WhitepaperBankingSovereignPqc.jsx",
     "src/data/whitepapersData.js",

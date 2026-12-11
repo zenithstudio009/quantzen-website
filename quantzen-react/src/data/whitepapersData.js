@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "007",
+    slug: "post-quantum-software-supply-chain-ci-cd-provenance",
+    path: "/whitepapers/post-quantum-software-supply-chain-ci-cd-provenance",
+    sourceFile: "src/pages/WhitepaperSoftwareSupplyChainPqc.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 007",
+    shortTitle: "Post-Quantum Software Supply Chain & CI/CD",
+    title: "Post-Quantum Software Supply Chain Security: Signed Provenance, CycloneDX CBOM Gates, and Hermetic CI/CD Pipelines",
+    subtitle:
+      "ML-DSA and SLH-DSA Artifact Signing, Ephemeral OIDC Build Identity, OCI Registry Sizing, Fixed-Buffer PR Gates, and Tamper-Evident Audit Chains",
+    headline:
+      "Post-Quantum Software Supply Chain Security: Signed Provenance, CycloneDX CBOM Gates, and Hermetic CI/CD Pipelines: ML-DSA and SLH-DSA Artifact Signing, Ephemeral OIDC Build Identity, OCI Registry Sizing, Fixed-Buffer PR Gates, and Tamper-Evident Audit Chains",
+    seoTitle: "Post-Quantum Software Supply Chain & CI/CD Security | QuantZen",
+    seoDescription:
+      "15-page technical whitepaper on securing software supply chains and CI/CD pipelines with ML-DSA and SLH-DSA signing, ephemeral OIDC identity, CycloneDX 1.6 CBOM gates, and hermetic bubblewrap sandboxes.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_007_Cover.png",
+    summary:
+      "An open-access 15-page architectural guide for Platform, DevSecOps, and AppSec engineers securing software delivery for the post-quantum era: uniting dual-tier ML-DSA-65 and SLH-DSA artifact signing, ephemeral OIDC build identity, 6-language AST and binary CycloneDX 1.6 CBOM PR gates, /cbom/agility fixed-buffer checks, OCI Referrers sizing, hermetic bubblewrap sandboxes, and SHA-256 SLSA v1.0 audit chains.",
+    audience:
+      "Platform & DevSecOps Leads, AppSec Architects, Release Engineers, CISOs",
+    edition: "December 11, 2026 Edition",
+    publishedAt: "2026-12-11",
+    updatedAt: "2026-12-11",
+    readTime: "18 min read",
+    pageCount: 15,
+    pdfUrl: "/QuantZen_Whitepaper_007_Software_Supply_Chain_PQC.pdf",
+    pdfFilename: "QuantZen_Whitepaper_007_Software_Supply_Chain_PQC.pdf",
+    pdfSizeLabel: "1.2 MB",
+    topics: [
+      "Software Supply Chain",
+      "Post-Quantum Cryptography",
+      "CycloneDX CBOM",
+      "CI/CD & DevSecOps",
+      "SLSA Provenance",
+    ],
+    highlights: [
+      "Dual-tier NIST FIPS 204 (ML-DSA-65) CI/CD signing anchored to offline FIPS 205 (SLH-DSA) roots",
+      "Ephemeral OIDC workload certificates and Merkle transparency logs eliminating static runner keys",
+      "Pull-request CycloneDX 1.6 SBOM + CBOM + VEX gates catching fixed-buffer overflows (/cbom/agility) and CWE-338 PRNGs",
+      "Hermetic Linux bubblewrap build isolation, OCI Referrers sizing, air-gapped mirrors, and SHA-256 SLSA v1.0 receipts",
+    ],
+    status: "published",
+  },
+  {
     number: "006",
     slug: "pqc-migration-banking-payment-sovereign-cloud",
     path: "/whitepapers/pqc-migration-banking-payment-sovereign-cloud",
