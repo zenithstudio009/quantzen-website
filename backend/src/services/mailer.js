@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { Resend } from "resend";
 import nodemailer from "nodemailer";
 
-const DEFAULT_NOTIFY_EMAIL = "ashish.janghel@quantzenpqc.com";
+const PUBLIC_SUPPORT_EMAIL = "support@quantzenpqc.com";
+const DEFAULT_NOTIFY_EMAIL = "support@quantzenpqc.com";
 const DEFAULT_PUBLIC_SITE_URL = "https://www.quantzenpqc.com";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -303,7 +304,6 @@ export async function sendNewsletterNotification(subscriber) {
 export async function sendWhitepaperRequestEmails({ record, whitepaper }) {
   const siteOrigin = getPublicSiteOrigin();
   const pdfFullUrl = `${siteOrigin}${whitepaper.pdfUrl}`;
-  const webFullUrl = `${siteOrigin}${whitepaper.path}`;
   const adminEmail = getNotifyRecipient();
   const submittedAtIst = new Date(record.createdAt || Date.now()).toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata",
@@ -330,9 +330,8 @@ export async function sendWhitepaperRequestEmails({ record, whitepaper }) {
       ? `The print-ready PDF (${whitepaper.pdfFilename}, ${whitepaper.pdfSizeLabel}) is attached to this email.`
       : `Download your PDF copy here (${whitepaper.pdfSizeLabel}): ${pdfFullUrl}`,
     `Direct PDF link : ${pdfFullUrl}`,
-    `Online web edition : ${webFullUrl}`,
     "",
-    "If you would like a private briefing on post-quantum cryptography, CBOM discovery, or embedded/cloud readiness, reply to this email or write to ashish.janghel@quantzenpqc.com.",
+    `If you would like a private briefing on post-quantum cryptography, CBOM discovery, or embedded/cloud readiness, reply to this email or write to ${PUBLIC_SUPPORT_EMAIL}.`,
     "",
     "Regards,",
     "QuantZen Research & Engineering Team",
@@ -356,12 +355,9 @@ export async function sendWhitepaperRequestEmails({ record, whitepaper }) {
           }
         </p>
 
-        <div style="margin: 22px 0; display: flex; flex-wrap: wrap; gap: 10px;">
+        <div style="margin: 22px 0;">
           <a href="${escapeHtml(pdfFullUrl)}" style="display: inline-block; background: #13BCE5; color: #071B35; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 22px; border-radius: 999px;">
             Download PDF (${escapeHtml(whitepaper.pdfSizeLabel)})
-          </a>
-          <a href="${escapeHtml(webFullUrl)}" style="display: inline-block; background: #f1f5f9; color: #071B35; text-decoration: none; font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 999px; border: 1px solid #cbd5e1;">
-            Read Web Edition
           </a>
         </div>
 
@@ -372,7 +368,7 @@ export async function sendWhitepaperRequestEmails({ record, whitepaper }) {
 
         <p style="margin: 22px 0 0; font-size: 12.5px; line-height: 1.6; color: #64748b;">
           Questions or enterprise briefing requests? Reply to this email or contact
-          <a href="mailto:${escapeHtml(adminEmail)}" style="color: #1262C5;">${escapeHtml(adminEmail)}</a>.
+          <a href="mailto:${escapeHtml(PUBLIC_SUPPORT_EMAIL)}" style="color: #1262C5;">${escapeHtml(PUBLIC_SUPPORT_EMAIL)}</a>.
         </p>
       </div>
     </div>
@@ -383,7 +379,7 @@ export async function sendWhitepaperRequestEmails({ record, whitepaper }) {
     subject: userSubject,
     text: userText,
     html: userHtml,
-    replyTo: adminEmail,
+    replyTo: PUBLIC_SUPPORT_EMAIL,
     attachments,
     allowSandboxFallback: false,
   });

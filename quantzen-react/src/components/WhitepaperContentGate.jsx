@@ -87,7 +87,7 @@ export default function WhitepaperContentGate({ whitepaper, children }) {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck size={14} className="text-[#1262C5]" />
-                Captcha-protected instant PDF &amp; web edition unlock
+                Captcha-protected instant PDF download &amp; email delivery
               </span>
             </div>
           </div>

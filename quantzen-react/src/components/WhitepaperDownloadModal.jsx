@@ -192,7 +192,7 @@ export default function WhitepaperDownloadModal({ request, onClose }) {
     } catch (err) {
       setSubmitError(
         err.message ||
-          "Unable to process your request right now. Please email ashish.janghel@quantzenpqc.com."
+          "Unable to process your request right now. Please email support@quantzenpqc.com."
       );
     } finally {
       setSubmitting(false);
@@ -252,8 +252,8 @@ export default function WhitepaperDownloadModal({ request, onClose }) {
                   </p>
                   <p className="mt-1 text-[13.5px] text-emerald-900 leading-relaxed m-0">
                     {unlockedResult.userEmailSent
-                      ? `We sent a copy to ${unlockedResult.email} and shared a notification with QuantZen Research (ashish.janghel@quantzenpqc.com). Your PDF download has also started.`
-                      : `Your download is unlocked and QuantZen Research (ashish.janghel@quantzenpqc.com) has been notified for ${unlockedResult.email}. Click below if your browser did not start saving automatically.`}
+                      ? `We sent a copy to ${unlockedResult.email} and shared a notification with QuantZen Research (support@quantzenpqc.com). Your PDF download has also started.`
+                      : `Your download is unlocked and QuantZen Research (support@quantzenpqc.com) has been notified for ${unlockedResult.email}. Click below if your browser did not start saving automatically.`}
                   </p>
                 </div>
               </div>
@@ -460,7 +460,7 @@ export default function WhitepaperDownloadModal({ request, onClose }) {
 
               <p className="text-[11.5px] text-slate-500 text-center m-0 leading-relaxed">
                 By submitting, you receive this PDF by email and a copy of your request is shared
-                with QuantZen Research (ashish.janghel@quantzenpqc.com).
+                with QuantZen Research (support@quantzenpqc.com).
               </p>
             </form>
           )}

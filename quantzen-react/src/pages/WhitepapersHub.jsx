@@ -152,7 +152,7 @@ export default function WhitepapersHub() {
                       to={latest.path}
                       className="inline-flex items-center gap-2 rounded-full bg-indigo-600 hover:bg-indigo-700 px-5 py-2.5 min-h-[44px] text-[14px] font-semibold text-white no-underline shadow-sm transition-colors"
                     >
-                      <span>Read Full Web Edition</span>
+                      <span>View Whitepaper</span>
                       <ArrowRight size={15} />
                     </Link>
                     <button
