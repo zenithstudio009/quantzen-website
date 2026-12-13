@@ -296,23 +296,6 @@ export default function WhitepaperConnectedDeviceLifecycle() {
                 <span className="inline-flex items-center gap-2.5 rounded-full border border-[#13BCE5]/40 bg-[#1262C5]/25 px-3.5 py-1 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#8DE4FA]">
                   QuantZen Knowledge Series &middot; Whitepaper 003
                 </span>
-                <div className="inline-flex items-center gap-2 rounded-lg bg-white px-2.5 py-1">
-                  <img
-                    src="/Logo.png"
-                    alt="QuantZen™ product mark"
-                    width="22"
-                    height="22"
-                    className="h-5 w-5 object-contain"
-                  />
-                  <span className="h-3.5 w-px bg-slate-300" aria-hidden="true" />
-                  <img
-                    src="/quantnexus-logo.png"
-                    alt="QuantNexus Technology Private Limited corporate logo"
-                    width="72"
-                    height="20"
-                    className="h-5 w-auto object-contain"
-                  />
-                </div>
               </div>
 
               <h1 className="font-disp text-[31px] sm:text-[42px] font-bold tracking-[-0.025em] leading-[1.1] text-white">

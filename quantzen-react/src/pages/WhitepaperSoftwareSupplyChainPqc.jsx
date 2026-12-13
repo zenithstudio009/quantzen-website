@@ -323,23 +323,6 @@ export default function WhitepaperSoftwareSupplyChainPqc() {
                   <Shield size={13} className="text-[#13BCE5]" />
                   QuantZen Knowledge Series &middot; Whitepaper 007
                 </span>
-                <div className="inline-flex items-center gap-2 rounded-lg bg-white px-2.5 py-1">
-                  <img
-                    src="/Logo.png"
-                    alt="QuantZen™ product mark"
-                    width="22"
-                    height="22"
-                    className="h-5 w-5 object-contain"
-                  />
-                  <span className="h-3.5 w-px bg-slate-300" aria-hidden="true" />
-                  <img
-                    src="/quantnexus-logo.png"
-                    alt="QuantNexus Technology Private Limited corporate logo"
-                    width="72"
-                    height="20"
-                    className="h-5 w-auto object-contain"
-                  />
-                </div>
               </div>
 
               <h1 className="font-disp text-[29px] sm:text-[39px] font-bold tracking-[-0.025em] leading-[1.1] text-white">
