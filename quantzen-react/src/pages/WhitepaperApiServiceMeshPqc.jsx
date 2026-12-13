@@ -1,13 +1,10 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Download,
-  ExternalLink,
+  Lock,
   BookOpen,
   Clock,
   Calendar,
-  Share2,
-  Check,
   ArrowRight,
   ShieldCheck,
   Shield,
@@ -266,20 +263,6 @@ function DiagramFrame({ caption, children }) {
 }
 
 export default function WhitepaperApiServiceMeshPqc() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      if (typeof navigator !== "undefined" && navigator.clipboard) {
-        await navigator.clipboard.writeText(PAGE_URL);
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 2200);
-      }
-    } catch {
-      // Clipboard API unavailable in restricted contexts
-    }
-  };
-
   const { openDownloadModal } = useWhitepaperDownload();
 
   const trackDownload = (location) => {
@@ -394,36 +377,11 @@ export default function WhitepaperApiServiceMeshPqc() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => trackDownload("hero_download")}
+                  onClick={() => trackDownload("hero_unlock")}
                   className="inline-flex items-center gap-2 rounded-full bg-[#13BCE5] hover:bg-[#3ad0f4] px-6 py-3 text-[14px] font-semibold text-[#071B35] border-0 cursor-pointer shadow-sm transition-colors"
                 >
-                  <Download size={16} />
-                  <span>Download 15-Page PDF ({WP.pdfSizeLabel})</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => trackDownload("hero_open_tab")}
-                  className="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-white/10 hover:bg-white/20 px-5 py-3 text-[14px] font-semibold text-white cursor-pointer transition-colors"
-                >
-                  <ExternalLink size={15} />
-                  <span>Email PDF Edition</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-500/70 bg-transparent hover:border-sky-300 px-4 py-3 text-[13px] font-semibold text-slate-200 hover:text-white cursor-pointer transition-colors"
-                >
-                  {copied ? (
-                    <>
-                      <Check size={14} className="text-emerald-300" />
-                      <span>Link Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Share2 size={14} />
-                      <span>Copy Link</span>
-                    </>
-                  )}
+                  <Lock size={16} />
+                  <span>Unlock Full WhitePaper</span>
                 </button>
               </div>
             </div>

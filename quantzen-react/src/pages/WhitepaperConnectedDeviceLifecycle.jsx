@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  Download,
-  ExternalLink,
+  Lock,
   BookOpen,
   Clock,
   Calendar,
@@ -348,19 +347,11 @@ export default function WhitepaperConnectedDeviceLifecycle() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => trackDownload("hero_download")}
+                  onClick={() => trackDownload("hero_unlock")}
                   className="inline-flex items-center gap-2 rounded-full bg-[#13BCE5] hover:bg-[#3ad0f4] px-6 py-3 text-[14px] font-semibold text-[#071B35] border-0 cursor-pointer shadow-sm transition-colors"
                 >
-                  <Download size={16} />
-                  <span>Download 15-Page PDF ({WP.pdfSizeLabel})</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => trackDownload("hero_open")}
-                  className="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-white/10 hover:bg-white/20 px-5 py-3 text-[14px] font-semibold text-white cursor-pointer transition-colors"
-                >
-                  <span>Email PDF Edition</span>
-                  <ExternalLink size={14} />
+                  <Lock size={16} />
+                  <span>Unlock Full WhitePaper</span>
                 </button>
               </div>
             </div>
