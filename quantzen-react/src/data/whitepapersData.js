@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "008",
+    slug: "post-quantum-api-security-service-mesh-telemetry",
+    path: "/whitepapers/post-quantum-api-security-service-mesh-telemetry",
+    sourceFile: "src/pages/WhitepaperApiServiceMeshPqc.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 008",
+    shortTitle: "Post-Quantum API Security & Service Mesh",
+    title: "Post-Quantum API Security and Service Mesh Architecture: ML-DSA Tokens, Hybrid mTLS, and Runtime Telemetry",
+    subtitle:
+      "PQC JWT and OAuth2 Sizing, East-West X25519MLKEM768 Service Meshes, eBPF Shadow-API Discovery, Fixed-Buffer Header Agility, and Autonomous Red-Agent Verification",
+    headline:
+      "Post-Quantum API Security and Service Mesh Architecture: ML-DSA Tokens, Hybrid mTLS, and Runtime Telemetry: PQC JWT and OAuth2 Sizing, East-West X25519MLKEM768 Service Meshes, eBPF Shadow-API Discovery, Fixed-Buffer Header Agility, and Autonomous Red-Agent Verification",
+    seoTitle: "Post-Quantum API Security & Service Mesh mTLS | QuantZen",
+    seoDescription:
+      "15-page technical whitepaper on securing REST, gRPC, and microservice APIs with ML-DSA JWT/COSE tokens, X25519MLKEM768 service mesh mTLS, eBPF libssl shadow-API telemetry, and fixed-buffer agility.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_008_Cover.png",
+    summary:
+      "An open-access 15-page engineering guide for API architects, platform engineers, and CISOs migrating cloud-native API gateways and east-west service meshes to NIST PQC without HTTP 431 drops: uniting ML-DSA JWT/COSE sizing, hybrid X25519MLKEM768 mTLS, 6-language AST + eBPF libssl shadow-API discovery, /cbom/agility buffer gates, bubblewrap sandboxes, and 24/7 SSRF-safe Red Agent verification.",
+    audience:
+      "API Security Architects, Platform & Service-Mesh Leads, AppSec Engineers, CISOs",
+    edition: "December 12, 2026 Edition",
+    publishedAt: "2026-12-12",
+    updatedAt: "2026-12-12",
+    readTime: "18 min read",
+    pageCount: 15,
+    pdfUrl: "/QuantZen_Whitepaper_008_API_Service_Mesh_PQC.pdf",
+    pdfFilename: "QuantZen_Whitepaper_008_API_Service_Mesh_PQC.pdf",
+    pdfSizeLabel: "1.2 MB",
+    topics: [
+      "API & Mesh Security",
+      "Post-Quantum Cryptography",
+      "eBPF Telemetry",
+      "Crypto-Agility",
+      "Zero-Trust mTLS",
+    ],
+    highlights: [
+      "Exact NIST FIPS 204 ML-DSA-44/65/87 vs. ES256 token byte footprints, 4 KB cookie traps, and binary COSE Sign1 / opaque-edge patterns",
+      "East-west X25519MLKEM768 service mesh mTLS handshake sizing inside TCP IW10 with HTTP/2 pooling and PSK resumption",
+      "Correlating 6-language AST + binary CBOMs against read-only Linux eBPF libssl uprobes to uncover shadow APIs and CWE-338 PRNGs",
+      "/cbom/agility fixed-buffer header gates, bubblewrap /code-simulate patches, SSRF-safe Red Agent probes, and SHA-256 audit chains",
+    ],
+    status: "published",
+  },
+  {
     number: "007",
     slug: "post-quantum-software-supply-chain-ci-cd-provenance",
     path: "/whitepapers/post-quantum-software-supply-chain-ci-cd-provenance",

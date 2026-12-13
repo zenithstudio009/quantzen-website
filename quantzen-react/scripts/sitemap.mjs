@@ -43,6 +43,10 @@ const ROUTE_SOURCE_FILES = {
     "src/pages/WhitepapersHub.jsx",
     "src/data/whitepapersData.js",
   ],
+  "/whitepapers/post-quantum-api-security-service-mesh-telemetry": [
+    "src/pages/WhitepaperApiServiceMeshPqc.jsx",
+    "src/data/whitepapersData.js",
+  ],
   "/whitepapers/post-quantum-software-supply-chain-ci-cd-provenance": [
     "src/pages/WhitepaperSoftwareSupplyChainPqc.jsx",
     "src/data/whitepapersData.js",

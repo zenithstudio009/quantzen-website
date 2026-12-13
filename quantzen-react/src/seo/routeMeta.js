@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/post-quantum-api-security-service-mesh-telemetry",
+    title: "Post-Quantum API Security & Service Mesh mTLS | QuantZen",
+    exactTitle: true,
+    description:
+      "15-page technical whitepaper on securing REST, gRPC, and microservice APIs with ML-DSA JWT/COSE tokens, X25519MLKEM768 service mesh mTLS, eBPF libssl shadow-API telemetry, and fixed-buffer agility.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_008_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-12",
+    dateModified: "2026-12-12",
+    headline:
+      "Post-Quantum API Security and Service Mesh Architecture: ML-DSA Tokens, Hybrid mTLS, and Runtime Telemetry: PQC JWT and OAuth2 Sizing, East-West X25519MLKEM768 Service Meshes, eBPF Shadow-API Discovery, Fixed-Buffer Header Agility, and Autonomous Red-Agent Verification",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 008 · API & Service Mesh PQC",
+        path: "/whitepapers/post-quantum-api-security-service-mesh-telemetry",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/whitepapers/post-quantum-software-supply-chain-ci-cd-provenance",
     title: "Post-Quantum Software Supply Chain & CI/CD Security | QuantZen",
     exactTitle: true,

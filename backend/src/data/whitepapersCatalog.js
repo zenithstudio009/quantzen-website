@@ -1,5 +1,18 @@
 export const WHITEPAPER_CATALOG = [
   {
+    number: "008",
+    slug: "post-quantum-api-security-service-mesh-telemetry",
+    path: "/whitepapers/post-quantum-api-security-service-mesh-telemetry",
+    title:
+      "Post-Quantum API Security and Service Mesh Architecture: ML-DSA Tokens, Hybrid mTLS, and Runtime Telemetry",
+    subtitle:
+      "PQC JWT and OAuth2 Sizing, East-West X25519MLKEM768 Service Meshes, eBPF Shadow-API Discovery, Fixed-Buffer Header Agility, and Autonomous Red-Agent Verification",
+    pdfUrl: "/QuantZen_Whitepaper_008_API_Service_Mesh_PQC.pdf",
+    pdfFilename: "QuantZen_Whitepaper_008_API_Service_Mesh_PQC.pdf",
+    pdfSizeLabel: "1.2 MB",
+    pageCount: 15,
+  },
+  {
     number: "007",
     slug: "post-quantum-software-supply-chain-ci-cd-provenance",
     path: "/whitepapers/post-quantum-software-supply-chain-ci-cd-provenance",
