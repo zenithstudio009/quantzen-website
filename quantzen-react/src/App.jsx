@@ -22,6 +22,7 @@ import WhitepaperAgenticAiSecurity from "./pages/WhitepaperAgenticAiSecurity";
 import WhitepaperBankingSovereignPqc from "./pages/WhitepaperBankingSovereignPqc";
 import WhitepaperSoftwareSupplyChainPqc from "./pages/WhitepaperSoftwareSupplyChainPqc";
 import WhitepaperApiServiceMeshPqc from "./pages/WhitepaperApiServiceMeshPqc";
+import WhitepaperPkiClmPqc from "./pages/WhitepaperPkiClmPqc";
 import ProductDetailPage from "./pages/ProductDetailPage";
 
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -129,6 +130,10 @@ export default function App() {
 
           {/* Whitepapers Hub & Published Whitepapers */}
           <Route path="/resources/whitepapers" element={<WhitepapersHub />} />
+          <Route
+            path="/whitepapers/post-quantum-pki-automated-certificate-lifecycle"
+            element={<WhitepaperPkiClmPqc />}
+          />
           <Route
             path="/whitepapers/post-quantum-api-security-service-mesh-telemetry"
             element={<WhitepaperApiServiceMeshPqc />}

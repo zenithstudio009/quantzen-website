@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/post-quantum-pki-automated-certificate-lifecycle",
+    title: "Post-Quantum PKI & Automated Certificate Lifecycle | QuantZen",
+    exactTitle: true,
+    description:
+      "15-page technical whitepaper on modernizing enterprise PKI with ML-DSA and SLH-DSA CAs, ACME/EST 47-day rotation, HSM custody, ASN.1 buffer agility, and eBPF certificate telemetry.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_009_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-14",
+    dateModified: "2026-12-14",
+    headline:
+      "Post-Quantum PKI and Automated Certificate Lifecycle Management: Hybrid X.509 Chains, HSM Custody, and Zero-Outage Rotation: ML-DSA and SLH-DSA Certificate Sizing, Composite and Dual-Root CA Hierarchies, ACME and EST Protocol Agility, ASN.1 Fixed-Buffer Audits, and Continuous Rotation Proof",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 009 · Post-Quantum PKI & CLM",
+        path: "/whitepapers/post-quantum-pki-automated-certificate-lifecycle",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/whitepapers/post-quantum-api-security-service-mesh-telemetry",
     title: "Post-Quantum API Security & Service Mesh mTLS | QuantZen",
     exactTitle: true,

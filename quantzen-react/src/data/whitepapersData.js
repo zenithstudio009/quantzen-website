@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "009",
+    slug: "post-quantum-pki-automated-certificate-lifecycle",
+    path: "/whitepapers/post-quantum-pki-automated-certificate-lifecycle",
+    sourceFile: "src/pages/WhitepaperPkiClmPqc.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 009",
+    shortTitle: "Post-Quantum PKI & Certificate Lifecycle",
+    title: "Post-Quantum PKI and Automated Certificate Lifecycle Management: Hybrid X.509 Chains, HSM Custody, and Zero-Outage Rotation",
+    subtitle:
+      "ML-DSA and SLH-DSA Certificate Sizing, Composite and Dual-Root CA Hierarchies, ACME and EST Protocol Agility, ASN.1 Fixed-Buffer Audits, and Continuous Rotation Proof",
+    headline:
+      "Post-Quantum PKI and Automated Certificate Lifecycle Management: Hybrid X.509 Chains, HSM Custody, and Zero-Outage Rotation: ML-DSA and SLH-DSA Certificate Sizing, Composite and Dual-Root CA Hierarchies, ACME and EST Protocol Agility, ASN.1 Fixed-Buffer Audits, and Continuous Rotation Proof",
+    seoTitle: "Post-Quantum PKI & Automated Certificate Lifecycle | QuantZen",
+    seoDescription:
+      "15-page technical whitepaper on modernizing enterprise PKI with ML-DSA and SLH-DSA CAs, ACME/EST 47-day rotation, HSM custody, ASN.1 buffer agility, and eBPF certificate telemetry.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_009_Cover.png",
+    summary:
+      "An open-access 15-page engineering guide for PKI architects, IAM leads, and CISOs migrating enterprise Certificate Authorities and automated rotation to NIST PQC without outages: uniting ML-DSA/SLH-DSA X.509 sizing, parallel dual-root hierarchies, ACME/EST 47-day automation, 11-service AWS ACM-PCA/CloudHSM discovery, /cbom/agility ASN.1 checks, bubblewrap simulations, and SSRF-safe Red Agent verification.",
+    audience:
+      "PKI & IAM Architects, Platform & Cloud Security Leads, HSM Engineers, CISOs",
+    edition: "December 14, 2026 Edition",
+    publishedAt: "2026-12-14",
+    updatedAt: "2026-12-14",
+    readTime: "18 min read",
+    pageCount: 15,
+    pdfUrl: "/QuantZen_Whitepaper_009_PKI_Certificate_Lifecycle_PQC.pdf",
+    pdfFilename: "QuantZen_Whitepaper_009_PKI_Certificate_Lifecycle_PQC.pdf",
+    pdfSizeLabel: "1.2 MB",
+    topics: [
+      "Post-Quantum PKI",
+      "Certificate Lifecycle",
+      "Post-Quantum Cryptography",
+      "HSM & Key Custody",
+      "Crypto-Agility",
+    ],
+    highlights: [
+      "Exact NIST FIPS 204/205 X.509 wire chain footprints (ML-DSA-44/65/87 vs. SLH-DSA roots) and OCSP/CRL scaling",
+      "Parallel dual-stack vs. composite CA hierarchies and ACME/EST/CMPv2 protocol readiness for 47-day cert lifetimes",
+      "Unified PKI discovery correlating 6-language AST, binary trust stores, AWS ACM-PCA/CloudHSM, and eBPF libssl probes",
+      "/cbom/agility ASN.1/PEM buffer gates, /cbom/provenance HSM checks, bubblewrap rollovers, and SHA-256 audit receipts",
+    ],
+    status: "published",
+  },
+  {
     number: "008",
     slug: "post-quantum-api-security-service-mesh-telemetry",
     path: "/whitepapers/post-quantum-api-security-service-mesh-telemetry",
