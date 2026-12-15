@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "010",
+    slug: "post-quantum-data-at-rest-database-kms-envelope-security",
+    path: "/whitepapers/post-quantum-data-at-rest-database-kms-envelope-security",
+    sourceFile: "src/pages/WhitepaperDataAtRestKmsPqc.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 010",
+    shortTitle: "Post-Quantum Data-at-Rest & KMS",
+    title: "Post-Quantum Data-at-Rest, Database Encryption, and Sovereign Storage Security",
+    subtitle:
+      "ML-KEM Envelope Re-Wrapping, Fixed-Size DEK Column Agility, Cloud KMS Custody, Air-Gapped Backup Provenance, and Long-Term HNDL Defense",
+    headline:
+      "Post-Quantum Data-at-Rest, Database Encryption, and Sovereign Storage Security: ML-KEM Envelope Re-Wrapping, Fixed-Size DEK Column Agility, Cloud KMS Custody, Air-Gapped Backup Provenance, and Long-Term HNDL Defense",
+    seoTitle: "Post-Quantum Data-at-Rest & KMS Envelope Security | QuantZen",
+    seoDescription:
+      "15-page technical whitepaper on protecting stored databases, S3/EBS volumes, and sovereign backups against HNDL with ML-KEM-1024 envelope re-wrapping, AES-256-GCM, DEK buffer agility, and KMS custody.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_010_Cover.png",
+    summary:
+      "An open-access 15-page engineering guide for data security architects, cloud DBAs, and CISOs defending multi-decade stored data, TDE tablespaces, and air-gapped backups against Harvest Now, Decrypt Later threats: uniting ML-KEM-1024 envelope re-wrapping, Grover vs. Shor cipher selection, 11-service AWS KMS/S3/RDS/EBS discovery, /cbom/agility wrapped-DEK checks, /cbom/provenance CWE-338 audits, bubblewrap simulations, and SHA-256 audit chains.",
+    audience:
+      "Data Security Architects, Cloud & DBAs, KMS/HSM Engineers, CISOs",
+    edition: "December 15, 2026 Edition",
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    readTime: "18 min read",
+    pageCount: 15,
+    pdfUrl: "/QuantZen_Whitepaper_010_Data_At_Rest_KMS_PQC.pdf",
+    pdfFilename: "QuantZen_Whitepaper_010_Data_At_Rest_KMS_PQC.pdf",
+    pdfSizeLabel: "1.2 MB",
+    topics: [
+      "Data-at-Rest Security",
+      "Post-Quantum Cryptography",
+      "KMS & Key Custody",
+      "Database Encryption",
+      "Crypto-Agility",
+    ],
+    highlights: [
+      "Zero-copy ML-KEM-768/1024 DEK envelope re-wrapping paired with AES-256-GCM bulk storage ciphers",
+      "Database TDE, key-ID row referencing, and sovereign WORM backup manifests signed with ML-DSA-87 / SLH-DSA",
+      "Detecting fixed 256-byte wrapped-DEK buffers (/cbom/agility), hardcoded keys, and CWE-338 IVs (/cbom/provenance)",
+      "Read-only 11-service AWS KMS/S3/RDS/EBS discovery, OpenSSL 3.5+ bubblewrap simulations, and SHA-256 audit proof",
+    ],
+    status: "published",
+  },
+  {
     number: "009",
     slug: "post-quantum-pki-automated-certificate-lifecycle",
     path: "/whitepapers/post-quantum-pki-automated-certificate-lifecycle",

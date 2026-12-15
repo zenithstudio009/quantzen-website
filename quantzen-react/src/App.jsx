@@ -22,6 +22,7 @@ import WhitepaperAgenticAiSecurity from "./pages/WhitepaperAgenticAiSecurity";
 import WhitepaperBankingSovereignPqc from "./pages/WhitepaperBankingSovereignPqc";
 import WhitepaperSoftwareSupplyChainPqc from "./pages/WhitepaperSoftwareSupplyChainPqc";
 import WhitepaperApiServiceMeshPqc from "./pages/WhitepaperApiServiceMeshPqc";
+import WhitepaperDataAtRestKmsPqc from "./pages/WhitepaperDataAtRestKmsPqc";
 import WhitepaperPkiClmPqc from "./pages/WhitepaperPkiClmPqc";
 import ProductDetailPage from "./pages/ProductDetailPage";
 
@@ -130,6 +131,10 @@ export default function App() {
 
           {/* Whitepapers Hub & Published Whitepapers */}
           <Route path="/resources/whitepapers" element={<WhitepapersHub />} />
+          <Route
+            path="/whitepapers/post-quantum-data-at-rest-database-kms-envelope-security"
+            element={<WhitepaperDataAtRestKmsPqc />}
+          />
           <Route
             path="/whitepapers/post-quantum-pki-automated-certificate-lifecycle"
             element={<WhitepaperPkiClmPqc />}

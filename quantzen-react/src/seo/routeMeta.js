@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/post-quantum-data-at-rest-database-kms-envelope-security",
+    title: "Post-Quantum Data-at-Rest & KMS Envelope Security | QuantZen",
+    exactTitle: true,
+    description:
+      "15-page technical whitepaper on protecting stored databases, S3/EBS volumes, and sovereign backups against HNDL with ML-KEM-1024 envelope re-wrapping, AES-256-GCM, DEK buffer agility, and KMS custody.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_010_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-15",
+    dateModified: "2026-12-15",
+    headline:
+      "Post-Quantum Data-at-Rest, Database Encryption, and Sovereign Storage Security: ML-KEM Envelope Re-Wrapping, Fixed-Size DEK Column Agility, Cloud KMS Custody, Air-Gapped Backup Provenance, and Long-Term HNDL Defense",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 010 · Data-at-Rest & KMS PQC",
+        path: "/whitepapers/post-quantum-data-at-rest-database-kms-envelope-security",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/whitepapers/post-quantum-pki-automated-certificate-lifecycle",
     title: "Post-Quantum PKI & Automated Certificate Lifecycle | QuantZen",
     exactTitle: true,
