@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "011",
+    slug: "post-quantum-network-vpn-sovereign-wan-security",
+    path: "/whitepapers/post-quantum-network-vpn-sovereign-wan-security",
+    sourceFile: "src/pages/WhitepaperNetworkVpnSovereignPqc.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 011",
+    shortTitle: "Post-Quantum Network, VPN & Sovereign WAN",
+    title: "Post-Quantum Network, VPN, and Sovereign WAN Security",
+    subtitle:
+      "RFC 9370 IKEv2 ML-KEM Key Exchange, Hybrid WireGuard Tunnels, QUIC Packet Agility, eBPF Live-Wire Telemetry, and Zero-Trust Backbone Provenance",
+    headline:
+      "Post-Quantum Network, VPN, and Sovereign WAN Security: RFC 9370 IKEv2 ML-KEM Key Exchange, Hybrid WireGuard Tunnels, QUIC Packet Agility, eBPF Live-Wire Telemetry, and Zero-Trust Backbone Provenance",
+    seoTitle: "Post-Quantum Network, VPN & Sovereign WAN Security | QuantZen",
+    seoDescription:
+      "15-page technical whitepaper on migrating IPsec IKEv2 (RFC 9370), hybrid WireGuard, QUIC/HTTP3, and AWS edge gateways to NIST ML-KEM and ML-DSA with eBPF telemetry and socket-buffer agility.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_011_Cover.png",
+    summary:
+      "An open-access 15-page engineering guide for network security architects, WAN and cloud infrastructure leads, VPN engineers, and CISOs defending carrier links and edge gateways against Harvest Now, Decrypt Later threats: uniting RFC 9370 IKEv2 ML-KEM and fragmentation controls, hybrid WireGuard PQ-PSK rotation, QUIC 3x amplification tuning, 11-service AWS ELB/ACM discovery, /cbom/agility socket-buffer checks, eBPF libssl telemetry, bubblewrap simulations, and SHA-256 audit chains.",
+    audience:
+      "Network Security Architects, WAN & Cloud Infrastructure Leads, VPN Engineers, CISOs",
+    edition: "December 16, 2026 Edition",
+    publishedAt: "2026-12-16",
+    updatedAt: "2026-12-16",
+    readTime: "18 min read",
+    pageCount: 15,
+    pdfUrl: "/QuantZen_Whitepaper_011_Network_VPN_Sovereign_WAN_PQC.pdf",
+    pdfFilename: "QuantZen_Whitepaper_011_Network_VPN_Sovereign_WAN_PQC.pdf",
+    pdfSizeLabel: "1.2 MB",
+    topics: [
+      "Network & VPN Security",
+      "Post-Quantum Cryptography",
+      "eBPF Telemetry",
+      "Sovereign WAN",
+      "Crypto-Agility",
+    ],
+    highlights: [
+      "RFC 9370 IKEv2 IKE_INTERMEDIATE ML-KEM-768/1024 exchange paired with RFC 7383 fragmentation and TCP/4500 fallback",
+      "Hybrid WireGuard Noise_IKpsk2 architecture using rotating 256-bit ML-KEM PQ-PSKs without breaking kernel fast paths",
+      "QUIC/HTTP3 3,600-byte anti-amplification tuning, X25519MLKEM768 ClientHello sizing, and /cbom/agility socket buffer gates",
+      "Read-only 11-service AWS ELB/ALB/ACM discovery, eBPF libssl wire probes, bubblewrap self-tests, and SHA-256 audit receipts",
+    ],
+    status: "published",
+  },
+  {
     number: "010",
     slug: "post-quantum-data-at-rest-database-kms-envelope-security",
     path: "/whitepapers/post-quantum-data-at-rest-database-kms-envelope-security",

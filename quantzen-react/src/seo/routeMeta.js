@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/post-quantum-network-vpn-sovereign-wan-security",
+    title: "Post-Quantum Network, VPN & Sovereign WAN Security | QuantZen",
+    exactTitle: true,
+    description:
+      "15-page technical whitepaper on migrating IPsec IKEv2 (RFC 9370), hybrid WireGuard, QUIC/HTTP3, and AWS edge gateways to NIST ML-KEM and ML-DSA with eBPF telemetry and socket-buffer agility.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_011_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-16",
+    dateModified: "2026-12-16",
+    headline:
+      "Post-Quantum Network, VPN, and Sovereign WAN Security: RFC 9370 IKEv2 ML-KEM Key Exchange, Hybrid WireGuard Tunnels, QUIC Packet Agility, eBPF Live-Wire Telemetry, and Zero-Trust Backbone Provenance",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 011 · Network, VPN & Sovereign WAN PQC",
+        path: "/whitepapers/post-quantum-network-vpn-sovereign-wan-security",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/whitepapers/post-quantum-data-at-rest-database-kms-envelope-security",
     title: "Post-Quantum Data-at-Rest & KMS Envelope Security | QuantZen",
     exactTitle: true,

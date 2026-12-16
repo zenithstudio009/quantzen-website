@@ -43,6 +43,10 @@ const ROUTE_SOURCE_FILES = {
     "src/pages/WhitepapersHub.jsx",
     "src/data/whitepapersData.js",
   ],
+  "/whitepapers/post-quantum-network-vpn-sovereign-wan-security": [
+    "src/pages/WhitepaperNetworkVpnSovereignPqc.jsx",
+    "src/data/whitepapersData.js",
+  ],
   "/whitepapers/post-quantum-data-at-rest-database-kms-envelope-security": [
     "src/pages/WhitepaperDataAtRestKmsPqc.jsx",
     "src/data/whitepapersData.js",
