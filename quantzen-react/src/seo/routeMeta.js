@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/post-quantum-identity-iam-passkeys-zero-trust-federation",
+    title: "Post-Quantum Identity, IAM, Passkeys & Federation | QuantZen",
+    exactTitle: true,
+    description:
+      "15-page technical whitepaper on migrating FIDO2 passkeys, OpenSSH mlkem768x25519 bastions, Kerberos PKINIT, SAML/OIDC IdPs, and AWS IAM trusts to NIST ML-KEM and ML-DSA with buffer agility and provenance gates.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_012_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-18",
+    dateModified: "2026-12-18",
+    headline:
+      "Post-Quantum Identity, IAM, Passkeys, and Zero-Trust Federation: Hybrid FIDO2 WebAuthn Attestation, OpenSSH ML-KEM Bastions, Kerberos PKINIT, SAML and OIDC Token Agility, and Privileged Credential Provenance",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 012 · Identity, IAM & Federation PQC",
+        path: "/whitepapers/post-quantum-identity-iam-passkeys-zero-trust-federation",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/whitepapers/post-quantum-network-vpn-sovereign-wan-security",
     title: "Post-Quantum Network, VPN & Sovereign WAN Security | QuantZen",
     exactTitle: true,

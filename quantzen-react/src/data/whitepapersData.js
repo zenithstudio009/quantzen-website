@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "012",
+    slug: "post-quantum-identity-iam-passkeys-zero-trust-federation",
+    path: "/whitepapers/post-quantum-identity-iam-passkeys-zero-trust-federation",
+    sourceFile: "src/pages/WhitepaperIdentityIamFederationPqc.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 012",
+    shortTitle: "Post-Quantum Identity, IAM & Federation",
+    title: "Post-Quantum Identity, IAM, Passkeys, and Zero-Trust Federation",
+    subtitle:
+      "Hybrid FIDO2 WebAuthn Attestation, OpenSSH ML-KEM Bastions, Kerberos PKINIT, SAML and OIDC Token Agility, and Privileged Credential Provenance",
+    headline:
+      "Post-Quantum Identity, IAM, Passkeys, and Zero-Trust Federation: Hybrid FIDO2 WebAuthn Attestation, OpenSSH ML-KEM Bastions, Kerberos PKINIT, SAML and OIDC Token Agility, and Privileged Credential Provenance",
+    seoTitle: "Post-Quantum Identity, IAM, Passkeys & Federation | QuantZen",
+    seoDescription:
+      "15-page technical whitepaper on migrating FIDO2 passkeys, OpenSSH mlkem768x25519 bastions, Kerberos PKINIT, SAML/OIDC IdPs, and AWS IAM trusts to NIST ML-KEM and ML-DSA with buffer agility and provenance gates.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_012_Cover.png",
+    summary:
+      "An open-access 15-page engineering guide for IAM architects, zero-trust security leads, PAM and directory engineers, and CISOs modernizing authentication and federation against quantum threats: uniting FIDO2 passkey RP agility, OpenSSH mlkem768x25519-sha256 bastions, Kerberos TCP/88 PKINIT, SAML/OIDC opaque-cookie patterns, 11-service AWS IAM discovery, /cbom/agility buffer checks, /cbom/provenance CWE-338 audits, bubblewrap sandboxes, and SHA-256 audit chains.",
+    audience:
+      "IAM & Zero-Trust Architects, PAM & Directory Leads, AppSec Engineers, CISOs",
+    edition: "December 18, 2026 Edition",
+    publishedAt: "2026-12-18",
+    updatedAt: "2026-12-18",
+    readTime: "18 min read",
+    pageCount: 15,
+    pdfUrl: "/QuantZen_Whitepaper_012_Identity_IAM_Federation_PQC.pdf",
+    pdfFilename: "QuantZen_Whitepaper_012_Identity_IAM_Federation_PQC.pdf",
+    pdfSizeLabel: "1.2 MB",
+    topics: [
+      "Identity & IAM",
+      "Post-Quantum Cryptography",
+      "FIDO2 Passkeys",
+      "Zero-Trust Federation",
+      "Crypto-Agility",
+    ],
+    highlights: [
+      "FIDO2/WebAuthn passkey RP schema sizing, CTAP2 transport headroom, and dual-passkey PQC negotiation paths",
+      "OpenSSH mlkem768x25519-sha256 bastion KEX and Kerberos TCP/88 PKINIT / AES-256 ticket modernization",
+      "Eliminating 4 KB cookie and HTTP 431 SSO drops via SAML Artifact bindings and /cbom/agility claim-buffer gates",
+      "Read-only 11-service AWS IAM/KMS discovery, /cbom/provenance CWE-338 PKCE checks, bubblewrap tests, and SHA-256 proof",
+    ],
+    status: "published",
+  },
+  {
     number: "011",
     slug: "post-quantum-network-vpn-sovereign-wan-security",
     path: "/whitepapers/post-quantum-network-vpn-sovereign-wan-security",

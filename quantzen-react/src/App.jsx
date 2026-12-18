@@ -22,6 +22,7 @@ import WhitepaperAgenticAiSecurity from "./pages/WhitepaperAgenticAiSecurity";
 import WhitepaperBankingSovereignPqc from "./pages/WhitepaperBankingSovereignPqc";
 import WhitepaperSoftwareSupplyChainPqc from "./pages/WhitepaperSoftwareSupplyChainPqc";
 import WhitepaperApiServiceMeshPqc from "./pages/WhitepaperApiServiceMeshPqc";
+import WhitepaperIdentityIamFederationPqc from "./pages/WhitepaperIdentityIamFederationPqc";
 import WhitepaperNetworkVpnSovereignPqc from "./pages/WhitepaperNetworkVpnSovereignPqc";
 import WhitepaperDataAtRestKmsPqc from "./pages/WhitepaperDataAtRestKmsPqc";
 import WhitepaperPkiClmPqc from "./pages/WhitepaperPkiClmPqc";
@@ -132,6 +133,10 @@ export default function App() {
 
           {/* Whitepapers Hub & Published Whitepapers */}
           <Route path="/resources/whitepapers" element={<WhitepapersHub />} />
+          <Route
+            path="/whitepapers/post-quantum-identity-iam-passkeys-zero-trust-federation"
+            element={<WhitepaperIdentityIamFederationPqc />}
+          />
           <Route
             path="/whitepapers/post-quantum-network-vpn-sovereign-wan-security"
             element={<WhitepaperNetworkVpnSovereignPqc />}

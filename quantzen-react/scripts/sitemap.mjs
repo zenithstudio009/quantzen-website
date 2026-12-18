@@ -43,6 +43,10 @@ const ROUTE_SOURCE_FILES = {
     "src/pages/WhitepapersHub.jsx",
     "src/data/whitepapersData.js",
   ],
+  "/whitepapers/post-quantum-identity-iam-passkeys-zero-trust-federation": [
+    "src/pages/WhitepaperIdentityIamFederationPqc.jsx",
+    "src/data/whitepapersData.js",
+  ],
   "/whitepapers/post-quantum-network-vpn-sovereign-wan-security": [
     "src/pages/WhitepaperNetworkVpnSovereignPqc.jsx",
     "src/data/whitepapersData.js",
