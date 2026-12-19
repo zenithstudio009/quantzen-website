@@ -43,6 +43,10 @@ const ROUTE_SOURCE_FILES = {
     "src/pages/WhitepapersHub.jsx",
     "src/data/whitepapersData.js",
   ],
+  "/whitepapers/post-quantum-ot-ics-critical-infrastructure-security": [
+    "src/pages/WhitepaperOtIcsCriticalInfrastructurePqc.jsx",
+    "src/data/whitepapersData.js",
+  ],
   "/whitepapers/post-quantum-identity-iam-passkeys-zero-trust-federation": [
     "src/pages/WhitepaperIdentityIamFederationPqc.jsx",
     "src/data/whitepapersData.js",

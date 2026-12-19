@@ -14,6 +14,7 @@ import Contact from "./pages/Contact";
 import WhyNow from "./pages/Whynow";
 import NotFound from "./pages/NotFound";
 import WhitepapersHub from "./pages/WhitepapersHub";
+import WhitepaperOtIcsCriticalInfrastructurePqc from "./pages/WhitepaperOtIcsCriticalInfrastructurePqc";
 import WhitepaperQuantumEra from "./pages/WhitepaperQuantumEra";
 import WhitepaperIotCbom from "./pages/WhitepaperIotCbom";
 import WhitepaperConnectedDeviceLifecycle from "./pages/WhitepaperConnectedDeviceLifecycle";
@@ -133,6 +134,10 @@ export default function App() {
 
           {/* Whitepapers Hub & Published Whitepapers */}
           <Route path="/resources/whitepapers" element={<WhitepapersHub />} />
+          <Route
+            path="/whitepapers/post-quantum-ot-ics-critical-infrastructure-security"
+            element={<WhitepaperOtIcsCriticalInfrastructurePqc />}
+          />
           <Route
             path="/whitepapers/post-quantum-identity-iam-passkeys-zero-trust-federation"
             element={<WhitepaperIdentityIamFederationPqc />}

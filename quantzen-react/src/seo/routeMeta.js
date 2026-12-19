@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/post-quantum-ot-ics-critical-infrastructure-security",
+    title: "Post-Quantum OT, ICS & Critical Infrastructure Security | QuantZen",
+    exactTitle: true,
+    description:
+      "15-page technical whitepaper on securing SCADA, substations, OPC UA, IEC 62351, DNP3, and air-gapped industrial control systems with NIST ML-KEM and ML-DSA, fixed PLC buffer agility, and eBPF telemetry.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_013_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    headline:
+      "Post-Quantum OT, ICS, and Critical Infrastructure Security: IEC 62443 Purdue-Zone Defense, OPC UA and IEC 62351 Modernization, Fixed PLC Buffer Agility, Air-Gapped Telemetry, and Long-Lifecycle Grid Resilience",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 013 · OT, ICS & Critical Infrastructure PQC",
+        path: "/whitepapers/post-quantum-ot-ics-critical-infrastructure-security",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/whitepapers/post-quantum-identity-iam-passkeys-zero-trust-federation",
     title: "Post-Quantum Identity, IAM, Passkeys & Federation | QuantZen",
     exactTitle: true,

@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "013",
+    slug: "post-quantum-ot-ics-critical-infrastructure-security",
+    path: "/whitepapers/post-quantum-ot-ics-critical-infrastructure-security",
+    sourceFile: "src/pages/WhitepaperOtIcsCriticalInfrastructurePqc.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 013",
+    shortTitle: "Post-Quantum OT, ICS & Critical Infrastructure",
+    title: "Post-Quantum OT, ICS, and Critical Infrastructure Security",
+    subtitle:
+      "IEC 62443 Purdue-Zone Defense, OPC UA and IEC 62351 Modernization, Fixed PLC Buffer Agility, Air-Gapped Telemetry, and Long-Lifecycle Grid Resilience",
+    headline:
+      "Post-Quantum OT, ICS, and Critical Infrastructure Security: IEC 62443 Purdue-Zone Defense, OPC UA and IEC 62351 Modernization, Fixed PLC Buffer Agility, Air-Gapped Telemetry, and Long-Lifecycle Grid Resilience",
+    seoTitle: "Post-Quantum OT, ICS & Critical Infrastructure Security | QuantZen",
+    seoDescription:
+      "15-page technical whitepaper on securing SCADA, substations, OPC UA, IEC 62351, DNP3, and air-gapped industrial control systems with NIST ML-KEM and ML-DSA, fixed PLC buffer agility, and eBPF telemetry.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_013_Cover.png",
+    summary:
+      "An open-access 15-page engineering guide for OT/ICS security architects, SCADA and substation leads, and critical infrastructure CISOs modernizing 15-to-30-year industrial assets against quantum threats: uniting IEC 62443 Purdue-zone PQC proxies, OPC UA and IEC 62351 sizing, air-gapped AST and vendor binary CBOMs, /cbom/agility PLC buffer gates, /cbom/provenance CWE-338 audits, eBPF DMZ telemetry, bubblewrap sandboxes, and SHA-256 audit chains.",
+    audience:
+      "OT & ICS Security Architects, SCADA & Substation Leads, Plant CISOs, Critical Infrastructure Operators",
+    edition: "December 19, 2026 Edition",
+    publishedAt: "2026-12-19",
+    updatedAt: "2026-12-19",
+    readTime: "18 min read",
+    pageCount: 15,
+    pdfUrl: "/QuantZen_Whitepaper_013_OT_ICS_Critical_Infrastructure_PQC.pdf",
+    pdfFilename: "QuantZen_Whitepaper_013_OT_ICS_Critical_Infrastructure_PQC.pdf",
+    pdfSizeLabel: "1.2 MB",
+    topics: [
+      "OT & ICS Security",
+      "Post-Quantum Cryptography",
+      "Critical Infrastructure",
+      "Air-Gapped Security",
+      "Crypto-Agility",
+    ],
+    highlights: [
+      "IEC 62443 Purdue Level 3/3.5 PQC proxies protecting legacy Level 0-2 PLCs and sub-4 ms GOOSE/SV loops",
+      "OPC UA (IEC 62541) and IEC 62351 / DNP3 SAv6 certificate sizing and chunk-buffer modernization",
+      "Air-gapped 6-language AST, offline vendor binary (.so/.dll/.exe), AWS IIoT, and passive DMZ eBPF CBOMs",
+      "/cbom/agility fixed PLC/HMI buffer gates, /cbom/provenance CWE-338 checks, bubblewrap tests, and SHA-256 receipts",
+    ],
+    status: "published",
+  },
+  {
     number: "012",
     slug: "post-quantum-identity-iam-passkeys-zero-trust-federation",
     path: "/whitepapers/post-quantum-identity-iam-passkeys-zero-trust-federation",
