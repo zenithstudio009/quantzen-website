@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/post-quantum-telecom-5g-core-open-ran-esim-security",
+    title: "Post-Quantum Telecom, 5G Core, Open RAN & eSIM | QuantZen",
+    exactTitle: true,
+    description:
+      "15-page technical whitepaper on securing 5G Core SBA, SUPI/SUCI subscriber privacy, Open RAN interfaces, GSMA SGP.32 eSIMs, and SEPP roaming with NIST ML-KEM and ML-DSA, fixed-buffer agility, and eBPF telemetry.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_014_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-20",
+    dateModified: "2026-12-20",
+    headline:
+      "Post-Quantum Telecom, 5G Core, Open RAN, and eSIM Infrastructure Security: 5G Service-Based Architecture mTLS, SUCI Quantum-Safe Subscriber Privacy, GSMA SGP.32 eSIM Sizing, Fixed ASN.1 Buffer Agility, and Sovereign Carrier Resilience",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 014 · Telecom, 5G Core, Open RAN & eSIM PQC",
+        path: "/whitepapers/post-quantum-telecom-5g-core-open-ran-esim-security",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/whitepapers/post-quantum-ot-ics-critical-infrastructure-security",
     title: "Post-Quantum OT, ICS & Critical Infrastructure Security | QuantZen",
     exactTitle: true,

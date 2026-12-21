@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "014",
+    slug: "post-quantum-telecom-5g-core-open-ran-esim-security",
+    path: "/whitepapers/post-quantum-telecom-5g-core-open-ran-esim-security",
+    sourceFile: "src/pages/WhitepaperTelecom5gOpenRanEsimPqc.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 014",
+    shortTitle: "Post-Quantum Telecom, 5G & eSIM",
+    title: "Post-Quantum Telecom, 5G Core, Open RAN, and eSIM Infrastructure Security",
+    subtitle:
+      "5G Service-Based Architecture mTLS, SUCI Quantum-Safe Subscriber Privacy, GSMA SGP.32 eSIM Sizing, Fixed ASN.1 Buffer Agility, and Sovereign Carrier Resilience",
+    headline:
+      "Post-Quantum Telecom, 5G Core, Open RAN, and eSIM Infrastructure Security: 5G Service-Based Architecture mTLS, SUCI Quantum-Safe Subscriber Privacy, GSMA SGP.32 eSIM Sizing, Fixed ASN.1 Buffer Agility, and Sovereign Carrier Resilience",
+    seoTitle: "Post-Quantum Telecom, 5G Core, Open RAN & eSIM | QuantZen",
+    seoDescription:
+      "15-page technical whitepaper on securing 5G Core SBA, SUPI/SUCI subscriber privacy, Open RAN interfaces, GSMA SGP.32 eSIMs, and SEPP roaming with NIST ML-KEM and ML-DSA, fixed-buffer agility, and eBPF telemetry.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_014_Cover.png",
+    summary:
+      "An open-access 15-page engineering guide for telecom security architects, 5G core and Open RAN leads, eSIM vendors, and carrier CISOs migrating SBA mTLS, SUCI privacy, SEPP N32 roaming, and SGP.32 provisioning to NIST PQC: uniting 6-language CNF AST and offline binary CBOMs, AWS Telco discovery, /cbom/agility 3GPP ASN.1 buffer gates, /cbom/provenance CWE-338 audits, eBPF libssl probes, bubblewrap sandboxes, and SHA-256 audit chains.",
+    audience:
+      "Telecom Security Architects, 5G Core & Open RAN Leads, eSIM & SIM Vendors, Carrier CISOs",
+    edition: "December 20, 2026 Edition",
+    publishedAt: "2026-12-20",
+    updatedAt: "2026-12-20",
+    readTime: "18 min read",
+    pageCount: 15,
+    pdfUrl: "/QuantZen_Whitepaper_014_Telecom_5G_OpenRAN_eSIM_PQC.pdf",
+    pdfFilename: "QuantZen_Whitepaper_014_Telecom_5G_OpenRAN_eSIM_PQC.pdf",
+    pdfSizeLabel: "1.2 MB",
+    topics: [
+      "Telecom & 5G Security",
+      "Post-Quantum Cryptography",
+      "Open RAN & eSIM",
+      "eBPF Telemetry",
+      "Crypto-Agility",
+    ],
+    highlights: [
+      "5G SBA (NRF/AUSF/UDM) X25519MLKEM768 mTLS, ML-DSA-65 NF OAuth2 tokens, and inter-PLMN SEPP N32 roaming",
+      "SUPI/SUCI quantum-safe subscriber identity, GSMA SGP.32 eSIM sizing, and 128-byte NB-IoT / APDU fragmentation control",
+      "Open RAN (O1/E2/F1) PQC control planes preserving 100-250 us eCPRI fronthaul MACsec determinism",
+      "Unified 6-lang AST, .so/.dll/.jar CNF binary CBOM, /cbom/agility 3GPP ASN.1 gates, eBPF libssl probes, and SHA-256 receipts",
+    ],
+    status: "published",
+  },
+  {
     number: "013",
     slug: "post-quantum-ot-ics-critical-infrastructure-security",
     path: "/whitepapers/post-quantum-ot-ics-critical-infrastructure-security",

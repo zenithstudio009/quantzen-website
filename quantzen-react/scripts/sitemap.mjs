@@ -43,6 +43,10 @@ const ROUTE_SOURCE_FILES = {
     "src/pages/WhitepapersHub.jsx",
     "src/data/whitepapersData.js",
   ],
+  "/whitepapers/post-quantum-telecom-5g-core-open-ran-esim-security": [
+    "src/pages/WhitepaperTelecom5gOpenRanEsimPqc.jsx",
+    "src/data/whitepapersData.js",
+  ],
   "/whitepapers/post-quantum-ot-ics-critical-infrastructure-security": [
     "src/pages/WhitepaperOtIcsCriticalInfrastructurePqc.jsx",
     "src/data/whitepapersData.js",
