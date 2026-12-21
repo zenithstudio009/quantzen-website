@@ -43,6 +43,10 @@ const ROUTE_SOURCE_FILES = {
     "src/pages/WhitepapersHub.jsx",
     "src/data/whitepapersData.js",
   ],
+  "/whitepapers/global-cyber-incident-pqc-threat-briefing-december-2026": [
+    "src/pages/WhitepaperCyberIncidentPqcBriefDec2026.jsx",
+    "src/data/whitepapersData.js",
+  ],
   "/whitepapers/post-quantum-telecom-5g-core-open-ran-esim-security": [
     "src/pages/WhitepaperTelecom5gOpenRanEsimPqc.jsx",
     "src/data/whitepapersData.js",

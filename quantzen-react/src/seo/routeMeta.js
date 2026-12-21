@@ -348,6 +348,30 @@ export const ROUTE_META = [
     changefreq: "weekly",
   },
   {
+    path: "/whitepapers/global-cyber-incident-pqc-threat-briefing-december-2026",
+    title: "Cyber Incident & Post-Quantum Threat Briefing Dec 2026 | QuantZen",
+    exactTitle: true,
+    description:
+      "5-page plain-language awareness report covering December 2026 ransomware tracking on ransomware.live, major global breaches, urgent NSA/NIST/CERT-In/RBI PQC advisories, and how QuantZen protects organizations.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_015_Cover.png",
+    schemaType: "Article",
+    ogType: "article",
+    authorKey: "researchTeam",
+    datePublished: "2026-12-21",
+    dateModified: "2026-12-21",
+    headline:
+      "Global Cyber Incident and Post-Quantum Threat Briefing: December 2026: A Plain-Language Guide to Active Ransomware Attacks, Major Data Breaches, Urgent Quantum Security Reports, and Practical Protection",
+    breadcrumbs: [
+      { name: "Published Whitepapers", path: "/resources/whitepapers" },
+      {
+        name: "Whitepaper 015 · Cyber Incident & PQC Briefing (Dec 2026)",
+        path: "/whitepapers/global-cyber-incident-pqc-threat-briefing-december-2026",
+      },
+    ],
+    priority: "0.95",
+    changefreq: "monthly",
+  },
+  {
     path: "/whitepapers/post-quantum-telecom-5g-core-open-ran-esim-security",
     title: "Post-Quantum Telecom, 5G Core, Open RAN & eSIM | QuantZen",
     exactTitle: true,

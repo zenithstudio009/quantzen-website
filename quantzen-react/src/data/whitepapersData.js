@@ -1,5 +1,48 @@
 export const WHITEPAPERS = [
   {
+    number: "015",
+    slug: "global-cyber-incident-pqc-threat-briefing-december-2026",
+    path: "/whitepapers/global-cyber-incident-pqc-threat-briefing-december-2026",
+    sourceFile: "src/pages/WhitepaperCyberIncidentPqcBriefDec2026.jsx",
+    seriesLabel: "QuantZen Knowledge Series · Whitepaper 015",
+    shortTitle: "Cyber Incident & PQC Briefing (Dec 2026)",
+    title: "Global Cyber Incident and Post-Quantum Threat Briefing: December 2026",
+    subtitle:
+      "A Plain-Language Guide to Active Ransomware Attacks, Major Data Breaches, Urgent Quantum Security Reports, and Practical Protection",
+    headline:
+      "Global Cyber Incident and Post-Quantum Threat Briefing: December 2026: A Plain-Language Guide to Active Ransomware Attacks, Major Data Breaches, Urgent Quantum Security Reports, and Practical Protection",
+    seoTitle: "Cyber Incident & Post-Quantum Threat Briefing Dec 2026 | QuantZen",
+    seoDescription:
+      "5-page plain-language awareness report covering December 2026 ransomware tracking on ransomware.live, major global breaches, urgent NSA/NIST/CERT-In/RBI PQC advisories, and how QuantZen protects organizations.",
+    ogImage: "https://www.quantzenpqc.com/QuantZen_Whitepaper_015_Cover.png",
+    summary:
+      "A short 5-page plain-English awareness guide summarizing live ransomware trends from ransomware.live, major December 2026 corporate breaches, urgent post-quantum advisories from the US NSA, NIST, CERT-In (CIAD-2026-0063), and RBI Q-SAFE, and how QuantZen helps teams find weak locks, test fixes safely in a sandbox, and keep audit proof ready.",
+    audience:
+      "Business Leaders, IT Managers, Security Teams, Banking & Compliance Leads, Everyday Readers",
+    edition: "December 21, 2026 Edition",
+    publishedAt: "2026-12-21",
+    updatedAt: "2026-12-21",
+    readTime: "6 min read",
+    pageCount: 5,
+    pdfUrl: "/QuantZen_Whitepaper_015_Cyber_Incident_PQC_Brief_Dec_2026.pdf",
+    pdfFilename: "QuantZen_Whitepaper_015_Cyber_Incident_PQC_Brief_Dec_2026.pdf",
+    pdfSizeLabel: "0.7 MB",
+    topics: [
+      "Threat Intelligence",
+      "Ransomware Awareness",
+      "Post-Quantum Cryptography",
+      "CERT-In & RBI",
+      "Crypto-Agility",
+    ],
+    highlights: [
+      "Live ransomware.live snapshot: 100 new claims in 4 days (Dec 17-20, 2026) and 12,000+ claims across 2026",
+      "Plain-language breakdown of major December 2026 incidents (Woolworths, LG Energy Solution, Deloitte, Quest, Akira takedown)",
+      "What December 2026 NSA, NIST, CERT-In (CIAD-2026-0063), and RBI Q-SAFE reports mean for everyday teams",
+      "How QuantZen Verify -> Route -> Prove helps teams find hidden weak locks, prevent upgrade crashes, and maintain audit logs",
+    ],
+    status: "published",
+  },
+  {
     number: "014",
     slug: "post-quantum-telecom-5g-core-open-ran-esim-security",
     path: "/whitepapers/post-quantum-telecom-5g-core-open-ran-esim-security",

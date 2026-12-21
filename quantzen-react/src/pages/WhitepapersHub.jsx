@@ -60,10 +60,10 @@ export default function WhitepapersHub() {
             </h1>
 
             <p className="mt-4 max-w-[740px] text-[16.5px] leading-relaxed text-slate-200">
-              Open-access 15-page whitepapers authored by the QuantNexus Technology Research Team on
-              Post-Quantum Cryptography, Cryptographic Bills of Materials (CBOM), connected hardware
-              security, and global compliance readiness. Read online or download print-ready A4 PDF
-              editions via verified email delivery.
+              Open-access technical whitepapers and 5-page threat briefings authored by the
+              QuantNexus Technology Research Team on Post-Quantum Cryptography, Cryptographic Bills
+              of Materials (CBOM), connected hardware security, and live cyber threat awareness.
+              Read online or download print-ready A4 PDF editions via verified email delivery.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
